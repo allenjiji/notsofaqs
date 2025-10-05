@@ -1,0 +1,146 @@
+# =============================================================================
+# MONOREPO ROOT IGNORES
+# =============================================================================
+# This file contains only monorepo-level ignores.
+# Technology-specific ignores are handled by individual .gitignore files
+# in each app/package directory.
+
+# =============================================================================
+# MONOREPO-SPECIFIC IGNORES
+# =============================================================================
+
+# Vector database storage (shared across services)
+qdrant_storage/
+*.qdrant
+
+# Data files (shared across services)
+data/
+datasets/
+*.csv
+*.json
+*.jsonl
+*.parquet
+*.feather
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# API keys and secrets (additional protection)
+secrets/
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+
+# Local development overrides
+docker-compose.override.yml
+docker-compose.local.yml
+
+# =============================================================================
+# DOCKER
+# =============================================================================
+
+# Docker ignore files
+.dockerignore
+
+# =============================================================================
+# LOGS
+# =============================================================================
+
+# General log files
+logs/
+*.log
+
+# =============================================================================
+# IDE & EDITOR FILES
+# =============================================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# =============================================================================
+# OS GENERATED FILES
+# =============================================================================
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+.AppleDouble
+.LSOverride
+Icon
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# =============================================================================
+# ENVIRONMENT FILES
+# =============================================================================
+
+# Environment variables (root level)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local

@@ -1,0 +1,217 @@
+<template>
+  <div class="min-h-screen gradient-bg">
+    <!-- Loading state for tenant initialization -->
+    <div v-if="tenantStore.loading" class="min-h-screen flex items-center justify-center">
+      <div class="text-center">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+        <p class="text-gray-600">Loading tenant configuration...</p>
+      </div>
+    </div>
+
+    <!-- Error state for tenant initialization -->
+    <div v-else-if="tenantStore.error" class="min-h-screen flex items-center justify-center">
+      <div class="text-center max-w-md mx-auto px-4">
+        <div class="bg-red-50 border border-red-200 rounded-lg p-6">
+          <div class="text-red-600 mb-2">
+            <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-medium text-red-800 mb-2">Configuration Error</h3>
+          <p class="text-red-700 mb-4">{{ tenantStore.error }}</p>
+          <button
+            @click="retryInitialization"
+            class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main app content -->
+    <template v-else>
+      <!-- Header -->
+      <HeaderBar :tenant="tenantStore.tenantName" />
+
+      <!-- Main content -->
+      <main class="pb-8">
+        <!-- Ask bar -->
+        <AskBar
+          v-model:question="chatStore.question"
+          :loading="chatStore.loading"
+          :error="chatStore.error"
+          @submit="handleAsk"
+          @dev-config-change="handleDevConfigChange"
+        />
+
+        <!-- Messages -->
+        <div v-if="chatStore.loading" class="max-w-4xl mx-auto px-4 pb-6">
+          <LoadingSkeleton />
+        </div>
+
+        <div v-else-if="chatStore.hasMessages" class="max-w-4xl mx-auto px-4 pb-6 space-y-6">
+          <div
+            v-for="message in chatStore.messages"
+            :key="message.id"
+            class="flex"
+            :class="message.role === 'user' ? 'justify-end' : 'justify-start'"
+          >
+            <div
+              class="max-w-3xl rounded-lg px-4 py-3"
+              :class="message.role === 'user'
+                ? 'bg-blue-600 text-white'
+                : 'bg-gray-100 text-gray-900'"
+            >
+              <div v-if="message.role === 'assistant'" class="prose prose-sm max-w-none">
+                <div v-html="message.content"></div>
+              </div>
+              <div v-else>
+                {{ message.content }}
+              </div>
+              <div
+                class="text-xs mt-2 opacity-70"
+                :class="message.role === 'user' ? 'text-blue-100' : 'text-gray-500'"
+              >
+                {{ formatTime(message.created_at) }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <EmptyState v-else @ask-sample="handleSampleQuestion" />
+      </main>
+    </template>
+
+
+    <!-- Theme toggle (dev only) -->
+    <div v-if="showThemeToggle" class="fixed top-4 right-4 z-50">
+      <div class="bg-white/90 backdrop-blur-sm rounded-lg shadow-lg p-3 border border-white/20">
+        <h3 class="text-sm font-medium mb-2">Theme</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            v-for="(theme, name) in themePresets"
+            :key="name"
+            @click="applyTheme(theme)"
+            class="w-8 h-8 rounded border-2 border-gray-200 hover:border-gray-400 transition-colors"
+            :style="{ backgroundColor: theme.primary }"
+            :title="name"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, onMounted, computed, watch } from 'vue'
+import { useChatStore } from '@/stores/chat'
+import { useWidgetStore } from '@/stores/widget'
+import { useTenantStore } from '@/stores/tenant'
+import { getRuntimeConfig, getInitialQuestion, isDevThemeMode } from '@/lib/config'
+import { applyTheme, getThemePresets } from '@/lib/theme'
+import type { RuntimeConfig } from '@/lib/types'
+
+// Components
+import HeaderBar from '@/components/HeaderBar.vue'
+import AskBar from '@/components/AskBar.vue'
+import AnswerCard from '@/components/AnswerCard.vue'
+import EmptyState from '@/components/EmptyState.vue'
+import LoadingSkeleton from '@/components/LoadingSkeleton.vue'
+
+interface Props {
+  tenant?: string
+}
+
+const _props = withDefaults(defineProps<Props>(), {
+  tenant: 'demo',
+})
+
+// Stores
+const chatStore = useChatStore()
+const widgetStore = useWidgetStore()
+const tenantStore = useTenantStore()
+
+// Configuration
+const runtimeConfig = ref<RuntimeConfig>(getRuntimeConfig())
+const showThemeToggle = computed(() => isDevThemeMode())
+const themePresets = getThemePresets()
+
+// Format time for display
+function formatTime(timestamp: string): string {
+  const date = new Date(timestamp)
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+// Handle ask submission
+async function handleAsk(_question: string) {
+  if (!tenantStore.canUseChat) {
+    console.error('Cannot use chat: tenant not validated')
+    return
+  }
+  await chatStore.askQuestion(runtimeConfig.value)
+}
+
+// Handle sample question
+async function handleSampleQuestion(_question: string) {
+  chatStore.setQuestion(_question)
+  await handleAsk(_question)
+}
+
+// Handle dev config changes
+function handleDevConfigChange(config: RuntimeConfig) {
+  runtimeConfig.value = config
+  // Re-initialize stores with new config
+  initializeStores()
+}
+
+// Retry initialization
+async function retryInitialization() {
+  tenantStore.clearError()
+  await initializeStores()
+}
+
+// Initialize all stores
+async function initializeStores() {
+  try {
+    // Load tenant information first
+    await tenantStore.loadTenant(runtimeConfig.value)
+
+    // If tenant is valid, load widget configuration
+    if (tenantStore.isValid) {
+      await widgetStore.loadConfig(runtimeConfig.value)
+    }
+  } catch (error) {
+    console.error('Failed to initialize stores:', error)
+  }
+}
+
+// Watch for runtime config changes
+watch(runtimeConfig, () => {
+  initializeStores()
+}, { deep: true })
+
+// Initialize app
+onMounted(async () => {
+  // Initialize theme
+  applyTheme()
+
+  // Initialize stores
+  await initializeStores()
+
+  // Initialize chat session and load conversation history
+  if (tenantStore.canUseChat) {
+    chatStore.initializeSession()
+    await chatStore.loadConversation(runtimeConfig.value)
+  }
+
+  // Prefill question from URL
+  const initialQuestion = getInitialQuestion()
+  if (initialQuestion && tenantStore.canUseChat) {
+    chatStore.prefillFromURL(initialQuestion)
+    // Auto-ask if question is provided in URL
+    await chatStore.askQuestion(runtimeConfig.value)
+  }
+})
+</script>

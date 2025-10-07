@@ -44,5 +44,8 @@ module WebRails
     # Jobs & cache
     config.active_job.queue_adapter = :solid_queue
     config.cache_store = :solid_cache_store
+
+    # Add tenant resolver middleware
+    # config.middleware.use 'TenantResolver'
   end
 end

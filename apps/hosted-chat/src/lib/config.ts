@@ -1,0 +1,161 @@
+import type { RuntimeConfig } from './types'
+
+/**
+ * Environment configuration
+ */
+export const ENV_CONFIG = {
+  // API Configuration
+  API_BASE_URL: import.meta.env.VITE_API_BASE || 'http://localhost:3000/api/v1',
+
+  // Development settings
+  IS_DEVELOPMENT: import.meta.env.DEV,
+  IS_PRODUCTION: import.meta.env.PROD,
+
+  // Default values
+  DEFAULT_TENANT: 'demo',
+  DEFAULT_PUBKEY: 'pub_demo',
+} as const
+
+/**
+ * API Endpoints configuration
+ */
+export const API_ENDPOINTS = {
+  CHAT: {
+    QUERY: '/chat/query',
+  },
+  WIDGET_CONFIG: {
+    SHOW: '/widget_config',
+    UPDATE: '/widget_config',
+  },
+  TENANT: {
+    VALIDATE: '/tenants/:id/validate',
+    SHOW: '/tenants/:id',
+  },
+  KB_SOURCES: {
+    INDEX: '/kb_sources',
+    CREATE: '/kb_sources',
+    DESTROY: '/kb_sources/:id',
+    INGEST: '/kb_sources/:id/ingest',
+  },
+} as const
+
+/**
+ * URL patterns for tenant mapping
+ */
+export const URL_PATTERNS = {
+  // Extract tenant from subdomain: tenant.notsofaqs.com
+  SUBDOMAIN: /^https?:\/\/([^.]+)\./,
+
+  // Extract tenant from path: notsofaqs.com/c/tenant
+  PATH: /^https?:\/\/[^\/]+\/c\/([^\/]+)/,
+
+  // Extract tenant from query param: notsofaqs.com/chat?tenant=tenant
+  QUERY_PARAM: /[?&]tenant=([^&]+)/,
+} as const
+
+/**
+ * Get runtime configuration from environment and URL params
+ */
+export function getRuntimeConfig(): RuntimeConfig {
+  const urlParams = getUrlParams()
+
+  // Try to extract tenant from URL if not provided in params
+  const tenantFromUrl = extractTenantFromUrl()
+  const tenant = urlParams.tenant || tenantFromUrl || ENV_CONFIG.DEFAULT_TENANT
+
+  const config = {
+    apiBase: ENV_CONFIG.API_BASE_URL,
+    tenant,
+    pubKey: urlParams.pubkey || ENV_CONFIG.DEFAULT_PUBKEY,
+    mock: urlParams.mock,
+  }
+
+  // Debug logging
+  console.log('Runtime config:', config)
+  console.log('ENV_CONFIG.API_BASE_URL:', ENV_CONFIG.API_BASE_URL)
+
+  return config
+}
+
+/**
+ * Extract tenant from current URL using various patterns
+ */
+export function extractTenantFromUrl(): string | null {
+  const url = window.location.href
+  const hostname = window.location.hostname
+
+  // Priority 1: Try localhost.localdomain subdomain pattern (development)
+  if (hostname.includes('.localhost.localdomain')) {
+    const subdomain = hostname.split('.localhost.localdomain')[0]
+    if (subdomain && subdomain !== 'www' && subdomain !== 'localhost') {
+      return subdomain
+    }
+  }
+
+  // Priority 2: Try production subdomain pattern
+  if (hostname.includes('.notsofaq.com')) {
+    const subdomain = hostname.split('.notsofaq.com')[0]
+    if (subdomain && subdomain !== 'www' && !['app', 'platform', 'dashboard', 'api'].includes(subdomain)) {
+      return subdomain
+    }
+  }
+
+  // Priority 3: Try generic subdomain pattern
+  const subdomainMatch = url.match(URL_PATTERNS.SUBDOMAIN)
+  if (subdomainMatch && subdomainMatch[1] !== 'www') {
+    return subdomainMatch[1] || null
+  }
+
+  // Priority 4: Try path pattern
+  const pathMatch = url.match(URL_PATTERNS.PATH)
+  if (pathMatch) {
+    return pathMatch[1] || null
+  }
+
+  // Priority 5: Try query param pattern (development fallback)
+  const queryMatch = url.match(URL_PATTERNS.QUERY_PARAM)
+  if (queryMatch) {
+    return queryMatch[1] || null
+  }
+
+  return null
+}
+
+/**
+ * Get URL parameters for dev mode
+ */
+export function getUrlParams() {
+  const params = new URLSearchParams(window.location.search)
+  return {
+    tenant: params.get('tenant') || 'demo',
+    pubkey: params.get('pubkey') || 'pub_demo',
+    q: params.get('q') || '',
+    mock: params.get('mock') === '1',
+    dev: params.get('dev') === '1',
+    devTheme: params.get('devTheme') === '1',
+  }
+}
+
+/**
+ * Get initial question from URL
+ */
+export function getInitialQuestion(): string {
+  const params = new URLSearchParams(window.location.search)
+  return params.get('q') || ''
+}
+
+/**
+ * Check if dev mode is enabled
+ */
+export function isDevMode(): boolean {
+  const params = new URLSearchParams(window.location.search)
+  return params.get('dev') === '1'
+}
+
+/**
+ * Check if dev theme mode is enabled
+ */
+export function isDevThemeMode(): boolean {
+  const params = new URLSearchParams(window.location.search)
+  return params.get('devTheme') === '1'
+}

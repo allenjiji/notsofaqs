@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  hosted-chat:
+    build:
+      context: ./apps/hosted-chat
+      dockerfile: Dockerfile.prod
+    container_name: notsofaq-hosted-chat-prod
+    environment:
+      VITE_API_BASE: ${VITE_API_BASE:-http://rails:3000/api/v1}
+    ports: ["80:80"]
+    depends_on:
+      rails:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 3 bash -c '</dev/tcp/localhost/80' || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  rails:
+    environment:
+      RAILS_ENV: production
+      DATABASE_URL: ${DATABASE_URL}
+      AI_BASE_URL: ${AI_BASE_URL:-http://ai:8000}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+    restart: unless-stopped
+
+  ai:
+    restart: unless-stopped
+
+  db:
+    restart: unless-stopped
+
+  qdrant:
+    restart: unless-stopped

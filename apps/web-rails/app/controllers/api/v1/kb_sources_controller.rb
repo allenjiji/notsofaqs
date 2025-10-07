@@ -26,8 +26,8 @@ class Api::V1::KbSourcesController < ApplicationController
   private
 
   def set_tenant
-    # For dashboard-authenticated routes, you’d derive tenant from current_user
-    @tenant = Tenant.find_by!(slug: params[:tenant_id] || params[:tenant_slug] || "demo")
+    # Use the tenant resolved by middleware, fallback to params for backward compatibility
+    @tenant = current_tenant || Tenant.find_by!(slug: params[:tenant_id] || params[:tenant_slug] || "demo")
   end
 
   def kb_source_params

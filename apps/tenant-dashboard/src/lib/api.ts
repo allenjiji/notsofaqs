@@ -1,0 +1,114 @@
+import axios, { type AxiosInstance, type AxiosResponse } from 'axios'
+import type {
+  User,
+  Tenant,
+  KBSource,
+  WidgetConfig,
+  DashboardStats,
+  LoginRequest,
+  LoginResponse,
+  ApiResponse,
+  PaginatedResponse
+} from '@/types'
+
+class ApiClient {
+  private client: AxiosInstance
+
+  constructor() {
+    this.client = axios.create({
+      baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api/v1',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    // Add request interceptor to include auth token
+    this.client.interceptors.request.use((config) => {
+      const token = localStorage.getItem('auth_token')
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`
+      }
+      return config
+    })
+
+    // Add response interceptor to handle auth errors
+    this.client.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (error.response?.status === 401) {
+          localStorage.removeItem('auth_token')
+          window.location.href = '/login'
+        }
+        return Promise.reject(error)
+      }
+    )
+  }
+
+  // Auth endpoints
+  async login(credentials: LoginRequest): Promise<LoginResponse> {
+    const response: AxiosResponse<LoginResponse> = await this.client.post('/auth/login', credentials)
+    return response.data
+  }
+
+  async logout(): Promise<void> {
+    await this.client.post('/auth/logout')
+  }
+
+  async me(): Promise<{ user: User; tenant: Tenant | null }> {
+    const response: AxiosResponse<{ user: User; tenant: Tenant | null }> = await this.client.get('/auth/me')
+    return response.data
+  }
+
+  // Tenant dashboard endpoints
+  async getDashboard(): Promise<{
+    tenant: Tenant
+    stats: DashboardStats
+    recent_conversations: any[]
+    widget_config: WidgetConfig
+  }> {
+    const response = await this.client.get('/tenant/dashboard')
+    return response.data
+  }
+
+  async getKBSources(): Promise<{ kb_sources: KBSource[] }> {
+    const response = await this.client.get('/tenant/kb_sources')
+    return response.data
+  }
+
+  async createKBSource(kbSource: Partial<KBSource>): Promise<{ kb_source: KBSource }> {
+    const response = await this.client.post('/tenant/kb_sources', { kb_source: kbSource })
+    return response.data
+  }
+
+  async deleteKBSource(id: number): Promise<void> {
+    await this.client.delete(`/tenant/kb_sources/${id}`)
+  }
+
+  async ingestKBSource(id: number): Promise<void> {
+    await this.client.post(`/tenant/kb_sources/${id}/ingest`)
+  }
+
+  async getWidgetConfig(): Promise<{ widget_config: WidgetConfig }> {
+    const response = await this.client.get('/tenant/widget_config')
+    return response.data
+  }
+
+  async updateWidgetConfig(config: Partial<WidgetConfig>): Promise<{ widget_config: WidgetConfig }> {
+    const response = await this.client.put('/tenant/widget_config', { widget_config: config })
+    return response.data
+  }
+
+  async getWidgetInstallation(): Promise<{
+    widget_config: WidgetConfig
+    installation_snippets: {
+      modal: string
+      inline: string
+    }
+    public_key: string
+  }> {
+    const response = await this.client.get('/tenant/widget_config/installation')
+    return response.data
+  }
+}
+
+export const api = new ApiClient()

@@ -36,6 +36,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_05_181009) do
     t.index ["tenant_id"], name: "index_conversations_on_tenant_id"
   end
 
+  create_table "jwt_denylist", force: :cascade do |t|
+    t.string "jti", null: false
+    t.datetime "exp", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["jti"], name: "index_jwt_denylist_on_jti"
+  end
+
   create_table "kb_sources", force: :cascade do |t|
     t.bigint "tenant_id", null: false
     t.string "kind"
@@ -206,6 +214,26 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_05_181009) do
     t.index ["slug"], name: "index_tenants_on_slug", unique: true
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "encrypted_password", null: false
+    t.string "first_name", null: false
+    t.string "last_name", null: false
+    t.string "role", default: "tenant_user"
+    t.boolean "active", default: true
+    t.bigint "tenant_id"
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["active"], name: "index_users_on_active"
+    t.index ["email"], name: "index_users_on_email", unique: true
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["role"], name: "index_users_on_role"
+    t.index ["tenant_id"], name: "index_users_on_tenant_id"
+  end
+
   create_table "widget_configs", force: :cascade do |t|
     t.bigint "tenant_id", null: false
     t.string "bubble_text"
@@ -228,5 +256,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_05_181009) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "users", "tenants"
   add_foreign_key "widget_configs", "tenants"
 end

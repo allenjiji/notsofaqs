@@ -2,12 +2,71 @@ Rails.application.routes.draw do
 
   namespace :api do
     namespace :v1 do
+      # Public endpoints (no authentication required)
       resources :kb_sources, only: [:index, :create, :destroy] do
         post :ingest, on: :member
       end
 
-      resource  :widget_config, only: [:show, :update]
+      resource :widget_config, only: [:show, :update]
       post "chat/query", to: "chat#query"
+      get "chat/conversation/:session_id", to: "chat#conversation"
+
+      # Tenant management endpoints
+      resources :tenants, only: [:show] do
+        member do
+          get :validate
+        end
+      end
+
+      # Authentication endpoints
+      namespace :auth do
+        post :login
+        post :register
+        post :refresh
+        post :logout
+        get :me
+      end
+
+      # Admin endpoints (authentication required)
+      namespace :admin do
+        resources :tenants do
+          member do
+            get :validate_slug
+          end
+
+          resources :api_keys do
+            member do
+              post :regenerate
+            end
+          end
+
+          resources :conversations do
+            collection do
+              get :export
+            end
+          end
+
+          get 'analytics/dashboard', to: 'analytics#dashboard'
+          get 'analytics/conversations', to: 'analytics#conversations'
+          get 'analytics/messages', to: 'analytics#messages'
+        end
+      end
+
+      # Tenant endpoints (for tenant users)
+      namespace :tenant do
+        get 'dashboard', to: 'dashboard#show'
+
+        resources :kb_sources, only: [:index, :create, :destroy] do
+          post :ingest, on: :member
+        end
+
+        resource :widget_config, only: [:show, :update] do
+          get :installation, on: :member
+        end
+      end
+
+      # Health check endpoint
+      get :health, to: 'health#show'
     end
   end
 end

@@ -73,17 +73,36 @@ services:
       timeout: 10s
       retries: 3
     restart: unless-stopped
+    # Add extra_hosts for localhost.localdomain subdomains
+    extra_hosts:
+      - "demo.localhost.localdomain:127.0.0.1"
+      - "sample.localhost.localdomain:127.0.0.1"
+      - "app.localhost.localdomain:127.0.0.1"
 
-  # (Later) Vite dev servers in Docker:
-  # dashboard:
-  #   build: ./apps/dashboard
-  #   ports: ["5173:5173"]
-  #   environment:
-  #     VITE_API_BASE: http://rails:3000/api/v1
-  #   volumes:
-  #     - ./apps/dashboard:/app
-  #   command: ["npm","run","dev"]
-  #   depends_on: [ rails ]
+  hosted-chat:
+    build: ./apps/hosted-chat
+    container_name: notsofaq-hosted-chat
+    environment:
+      VITE_API_BASE: http://rails:3000/api/v1
+    ports: ["5173:5173"]
+    # volumes:
+    #   - ./apps/hosted-chat:/app
+    #   - ./node_modules:/app/node_modules
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+    depends_on:
+      rails:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 3 bash -c '</dev/tcp/localhost/5173' || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    # Add extra_hosts for localhost.localdomain subdomains
+    extra_hosts:
+      - "demo.localhost.localdomain:127.0.0.1"
+      - "sample.localhost.localdomain:127.0.0.1"
+      - "app.localhost.localdomain:127.0.0.1"
 
 volumes:
   pgdata:

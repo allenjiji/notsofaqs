@@ -8,7 +8,7 @@
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
     # In dev, allow Vite dev servers & your widget host
-    origins "http://localhost:5173", "http://localhost:5174", "http://localhost:5175", "http://localhost:8080"
+    origins "http://localhost:5173", "http://localhost:5174", "http://localhost:5175"
 
     resource "/api/*",
       headers: :any,

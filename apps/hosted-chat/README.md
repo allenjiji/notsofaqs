@@ -46,9 +46,9 @@ src/
 
 The application automatically detects tenants from URLs using these patterns:
 
-1. **Subdomain**: `tenant.notsofaqs.com`
-2. **Path**: `notsofaqs.com/tenant/chat`
-3. **Query Parameter**: `notsofaqs.com/chat?tenant=tenant`
+1. **Subdomain**: `tenant.notsofaq.com`
+2. **Path**: `notsofaq.com/c/tenant`
+3. **Query Parameter**: `notsofaq.com/chat?tenant=tenant`
 
 ### Development Parameters
 
@@ -137,7 +137,7 @@ http://localhost:5173?mock=1
 
 1. Set production API base URL:
    ```bash
-   export VITE_API_BASE=https://api.notsofaqs.com/api/v1
+   export VITE_API_BASE=https://api.notsofaq.com/api/v1
    ```
 
 2. Build for production:

@@ -9,7 +9,7 @@ demo_tenant = Tenant.find_or_create_by!(slug: 'demo') do |tenant|
   tenant.status = 'active'
   tenant.primary_color = '#3b82f6'
   tenant.logo_url = 'https://via.placeholder.com/100x100/3b82f6/ffffff?text=Demo'
-  tenant.domain_whitelist = ['localhost', '127.0.0.1', 'demo.notsofaqs.com']
+  tenant.domain_whitelist = ['localhost', '127.0.0.1', 'demo.notsofaq.com']
 end
 
 # Create API key for demo tenant
@@ -39,7 +39,7 @@ sample_tenant = Tenant.find_or_create_by!(slug: 'sample') do |tenant|
   tenant.status = 'active'
   tenant.primary_color = '#10b981'
   tenant.logo_url = 'https://via.placeholder.com/100x100/10b981/ffffff?text=Sample'
-  tenant.domain_whitelist = ['sample.notsofaqs.com', 'localhost']
+  tenant.domain_whitelist = ['sample.notsofaq.com', 'localhost']
 end
 
 # Create API key for sample tenant

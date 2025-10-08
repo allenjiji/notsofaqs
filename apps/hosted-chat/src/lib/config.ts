@@ -43,13 +43,13 @@ export const API_ENDPOINTS = {
  * URL patterns for tenant mapping
  */
 export const URL_PATTERNS = {
-  // Extract tenant from subdomain: tenant.notsofaqs.com
+  // Extract tenant from subdomain: tenant.notsofaq.com
   SUBDOMAIN: /^https?:\/\/([^.]+)\./,
 
-  // Extract tenant from path: notsofaqs.com/c/tenant
+  // Extract tenant from path: notsofaq.com/c/tenant
   PATH: /^https?:\/\/[^\/]+\/c\/([^\/]+)/,
 
-  // Extract tenant from query param: notsofaqs.com/chat?tenant=tenant
+  // Extract tenant from query param: notsofaq.com/chat?tenant=tenant
   QUERY_PARAM: /[?&]tenant=([^&]+)/,
 } as const
 

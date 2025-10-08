@@ -45,8 +45,14 @@ class ApiClient {
   }
 
   // Auth endpoints
-  async login(credentials: LoginRequest): Promise<LoginResponse> {
-    const response: AxiosResponse<LoginResponse> = await this.client.post('/auth/login', credentials)
+  async loginWithAuth0(auth0Token: string, auth0User: any): Promise<LoginResponse> {
+    const response: AxiosResponse<LoginResponse> = await this.client.post('/auth/login', {
+      user_info: auth0User
+    }, {
+      headers: {
+        Authorization: `Bearer ${auth0Token}`
+      }
+    })
     return response.data
   }
 
@@ -66,35 +72,35 @@ class ApiClient {
     recent_conversations: any[]
     widget_config: WidgetConfig
   }> {
-    const response = await this.client.get('/tenant/dashboard')
+    const response = await this.client.get('/tenant_dashboard/dashboard')
     return response.data
   }
 
   async getKBSources(): Promise<{ kb_sources: KBSource[] }> {
-    const response = await this.client.get('/tenant/kb_sources')
+    const response = await this.client.get('/tenant_dashboard/kb_sources')
     return response.data
   }
 
   async createKBSource(kbSource: Partial<KBSource>): Promise<{ kb_source: KBSource }> {
-    const response = await this.client.post('/tenant/kb_sources', { kb_source: kbSource })
+    const response = await this.client.post('/tenant_dashboard/kb_sources', { kb_source: kbSource })
     return response.data
   }
 
   async deleteKBSource(id: number): Promise<void> {
-    await this.client.delete(`/tenant/kb_sources/${id}`)
+    await this.client.delete(`/tenant_dashboard/kb_sources/${id}`)
   }
 
   async ingestKBSource(id: number): Promise<void> {
-    await this.client.post(`/tenant/kb_sources/${id}/ingest`)
+    await this.client.post(`/tenant_dashboard/kb_sources/${id}/ingest`)
   }
 
   async getWidgetConfig(): Promise<{ widget_config: WidgetConfig }> {
-    const response = await this.client.get('/tenant/widget_config')
+    const response = await this.client.get('/tenant_dashboard/widget_config')
     return response.data
   }
 
   async updateWidgetConfig(config: Partial<WidgetConfig>): Promise<{ widget_config: WidgetConfig }> {
-    const response = await this.client.put('/tenant/widget_config', { widget_config: config })
+    const response = await this.client.put('/tenant_dashboard/widget_config', { widget_config: config })
     return response.data
   }
 
@@ -106,7 +112,7 @@ class ApiClient {
     }
     public_key: string
   }> {
-    const response = await this.client.get('/tenant/widget_config/installation')
+    const response = await this.client.get('/tenant_dashboard/widget_config/installation')
     return response.data
   }
 }

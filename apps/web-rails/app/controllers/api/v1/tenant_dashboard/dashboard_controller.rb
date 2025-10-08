@@ -2,7 +2,7 @@
 
 module Api
   module V1
-    module Tenant
+    module TenantDashboard
       class DashboardController < BaseController
         # GET /api/v1/tenant/dashboard
         def show

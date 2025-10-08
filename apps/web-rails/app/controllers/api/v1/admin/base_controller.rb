@@ -26,7 +26,7 @@ module Api
         end
 
         def ensure_admin
-          unless current_user&.admin?
+          unless current_user&.admin? && current_user.email == 'allunaduvilaveettil@gmail.com'
             render json: { error: 'Admin access required' }, status: :forbidden
           end
         end
@@ -47,7 +47,7 @@ module Api
         end
 
         def jwt_secret
-          ENV['DEVISE_JWT_SECRET_KEY'] || 'your-secret-key-for-development-only'
+          ENV['JWT_SECRET_KEY'] || Rails.application.secret_key_base
         end
       end
     end

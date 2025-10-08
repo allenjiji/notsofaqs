@@ -7,6 +7,8 @@ export interface User {
   role: 'admin' | 'tenant_user'
   active: boolean
   tenant_id: number | null
+  auth0_id?: string
+  auth0_picture?: string
   created_at: string
 }
 
@@ -74,12 +76,6 @@ export interface DashboardStats {
   api_keys_count: number
 }
 
-export interface LoginRequest {
-  user: {
-    email: string
-    password: string
-  }
-}
 
 export interface LoginResponse {
   user: User

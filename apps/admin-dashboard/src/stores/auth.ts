@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { api } from '@/lib/api'
+import { auth0Service } from '@/lib/auth0'
 import type { User } from '@/types'
 
 export const useAuthStore = defineStore('auth', () => {
@@ -10,14 +11,10 @@ export const useAuthStore = defineStore('auth', () => {
 
   const isAuthenticated = computed(() => !!user.value && !!token.value)
 
-  async function login(email: string, password: string) {
+  async function login() {
     loading.value = true
     try {
-      const response = await api.login(email, password)
-      user.value = response.user
-      token.value = response.token
-      localStorage.setItem('auth_token', response.token)
-      return response
+      await auth0Service.login()
     } catch (error) {
       throw error
     } finally {
@@ -25,13 +22,28 @@ export const useAuthStore = defineStore('auth', () => {
     }
   }
 
-  async function register(userData: any) {
+  async function handleAuthCallback() {
     loading.value = true
     try {
-      const response = await api.register(userData)
+      await auth0Service.handleRedirectCallback()
+
+      const auth0Token = await auth0Service.getToken()
+      if (!auth0Token) {
+        throw new Error('No token received from Auth0')
+      }
+
+      // Get user info from Auth0
+      const auth0User = await auth0Service.getUser()
+      if (!auth0User) {
+        throw new Error('No user info received from Auth0')
+      }
+
+      // Exchange Auth0 token and user info for our JWT
+      const response = await api.loginWithAuth0(auth0Token, auth0User)
       user.value = response.user
       token.value = response.token
       localStorage.setItem('auth_token', response.token)
+
       return response
     } catch (error) {
       throw error
@@ -43,6 +55,7 @@ export const useAuthStore = defineStore('auth', () => {
   async function logout() {
     try {
       await api.logout()
+      await auth0Service.logout()
     } catch (error) {
       console.error('Logout error:', error)
     } finally {
@@ -74,7 +87,7 @@ export const useAuthStore = defineStore('auth', () => {
     loading,
     isAuthenticated,
     login,
-    register,
+    handleAuthCallback,
     logout,
     checkAuth
   }

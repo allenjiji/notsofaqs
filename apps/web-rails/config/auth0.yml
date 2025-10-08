@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+default: &default
+  domain: <%= ENV.fetch('AUTH0_DOMAIN') %>
+  client_id: <%= ENV.fetch('AUTH0_CLIENT_ID') %>
+  client_secret: <%= ENV.fetch('AUTH0_CLIENT_SECRET') %>
+  audience: <%= ENV.fetch('AUTH0_AUDIENCE') %>
+  algorithms: ['RS256']
+  issuer: https://<%= ENV.fetch('AUTH0_DOMAIN') %>/
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default

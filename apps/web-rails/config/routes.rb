@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-
   namespace :api do
     namespace :v1 do
       # Public endpoints (no authentication required)
@@ -21,6 +20,7 @@ Rails.application.routes.draw do
       # Authentication endpoints
       namespace :auth do
         post :login
+        get :callback
         post :register
         post :refresh
         post :logout
@@ -52,8 +52,8 @@ Rails.application.routes.draw do
         end
       end
 
-      # Tenant endpoints (for tenant users)
-      namespace :tenant do
+      # Tenant Dashboard endpoints (for tenant users)
+      namespace :tenant_dashboard do
         get 'dashboard', to: 'dashboard#show'
 
         resources :kb_sources, only: [:index, :create, :destroy] do

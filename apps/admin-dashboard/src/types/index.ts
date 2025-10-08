@@ -7,6 +7,8 @@ export interface User {
   role: 'admin' | 'tenant_user'
   active: boolean
   tenant_id?: number
+  auth0_id?: string
+  auth0_picture?: string
   created_at: string
 }
 

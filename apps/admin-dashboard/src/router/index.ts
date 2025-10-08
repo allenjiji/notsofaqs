@@ -11,6 +11,11 @@ const router = createRouter({
       meta: { requiresGuest: true }
     },
     {
+      path: '/callback',
+      name: 'AuthCallback',
+      component: () => import('@/views/AuthCallbackView.vue')
+    },
+    {
       path: '/onboarding',
       name: 'Onboarding',
       component: () => import('@/views/OnboardingView.vue'),

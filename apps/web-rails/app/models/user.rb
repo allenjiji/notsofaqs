@@ -1,11 +1,8 @@
 # frozen_string_literal: true
 
 class User < ApplicationRecord
-  # Include default devise modules. Others available are:
-  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
-  devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable,
-         :jwt_authenticatable, jwt_revocation_strategy: JwtDenylist
+  # Auth0 authentication only - no password authentication
+  devise :omniauthable, omniauth_providers: [:auth0]
 
   # Associations
   belongs_to :tenant, optional: true
@@ -43,5 +40,40 @@ class User < ApplicationRecord
 
   def can_access_tenant?(tenant)
     admin? || (tenant_user? && self.tenant == tenant)
+  end
+
+  # Auth0 methods
+  def self.from_auth0(auth0_user_info)
+    user = find_or_initialize_by(auth0_id: auth0_user_info['sub'])
+
+    user.assign_attributes(
+      email: auth0_user_info['email'],
+      first_name: auth0_user_info['given_name'] || auth0_user_info['name']&.split&.first,
+      last_name: auth0_user_info['family_name'] || auth0_user_info['name']&.split&.last,
+      auth0_id: auth0_user_info['sub'],
+      auth0_picture: auth0_user_info['picture'],
+      active: true
+    )
+
+    # Set default role if new user
+    # Check if user should be admin based on email
+    if user.email == 'allunaduvilaveettil@gmail.com'
+      user.role = 'admin'
+    else
+      # Always set tenant_user role for non-admin users
+      user.role = 'tenant_user'
+    end
+
+    user.save!
+    user
+  end
+
+  def update_from_auth0(auth0_user_info)
+    update!(
+      email: auth0_user_info['email'],
+      first_name: auth0_user_info['given_name'] || auth0_user_info['name']&.split&.first,
+      last_name: auth0_user_info['family_name'] || auth0_user_info['name']&.split&.last,
+      auth0_picture: auth0_user_info['picture']
+    )
   end
 end

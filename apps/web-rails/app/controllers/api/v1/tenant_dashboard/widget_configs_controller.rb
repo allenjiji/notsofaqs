@@ -2,7 +2,7 @@
 
 module Api
   module V1
-    module Tenant
+    module TenantDashboard
       class WidgetConfigsController < BaseController
         # GET /api/v1/tenant/widget_config
         def show

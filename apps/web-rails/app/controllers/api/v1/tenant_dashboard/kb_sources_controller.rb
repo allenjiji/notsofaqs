@@ -2,7 +2,7 @@
 
 module Api
   module V1
-    module Tenant
+    module TenantDashboard
       class KbSourcesController < BaseController
         # GET /api/v1/tenant/kb_sources
         def index

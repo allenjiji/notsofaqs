@@ -90,15 +90,20 @@ const authStore = useAuthStore()
 
 // Generate hosted chat URL based on tenant slug
 const hostedChatUrl = computed(() => {
-  if (!authStore.user?.tenant?.slug) return '#'
+  // Use the tenant from authStore.tenant, not user.tenant
+  const tenantSlug = authStore.tenant?.slug
+
+  if (!tenantSlug) {
+    return '#'
+  }
 
   // For development, use localhost with path parameter
   if (import.meta.env.DEV) {
-    return `http://localhost:5175/c/${authStore.user.tenant.slug}`
+    return `http://localhost:5175/c/${tenantSlug}`
   }
 
   // For production, use the actual domain
-  return `https://${authStore.user.tenant.slug}.notsofaq.com`
+  return `https://${tenantSlug}.notsofaq.com`
 })
 
 async function handleLogout() {

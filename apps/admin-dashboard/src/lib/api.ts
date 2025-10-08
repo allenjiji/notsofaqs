@@ -44,16 +44,13 @@ class ApiClient {
   }
 
   // Auth endpoints
-  async login(email: string, password: string): Promise<{ user: User; token: string }> {
+  async loginWithAuth0(auth0Token: string, auth0User: any): Promise<{ user: User; token: string }> {
     const response = await this.client.post('/auth/login', {
-      user: { email, password }
-    })
-    return response.data
-  }
-
-  async register(userData: Partial<User> & { password: string; password_confirmation: string }): Promise<{ user: User; token: string }> {
-    const response = await this.client.post('/auth/register', {
-      user: userData
+      user_info: auth0User
+    }, {
+      headers: {
+        Authorization: `Bearer ${auth0Token}`
+      }
     })
     return response.data
   }

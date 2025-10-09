@@ -1,61 +1,40 @@
-# Multi-stage Dockerfile for both development and production
-ARG NODE_VERSION=20-alpine
+# Use the Node alpine official image
+# https://hub.docker.com/_/node
+FROM node:lts-alpine AS build
 
-# Build stage
-FROM node:${NODE_VERSION} AS builder
+# Set config
+ENV NPM_CONFIG_UPDATE_NOTIFIER=false
+ENV NPM_CONFIG_FUND=false
 
-# Set working directory
+# Create and change to the app directory.
 WORKDIR /app
 
-# Copy package files
+# Copy the files to the container image
 COPY package*.json ./
 
-# Install all dependencies (including dev dependencies for build)
+# Install packages
 RUN npm install
 
-# Copy source code
-COPY . .
+# Copy local code to the container image.
+COPY . ./
 
-# Build the application
+# Build the app.
 RUN npm run build
 
-# Development stage
-FROM node:${NODE_VERSION} AS development
+# Use the Caddy image
+FROM caddy
 
+# Create and change to the app directory.
 WORKDIR /app
 
-# Copy package files
-COPY package*.json ./
+# Copy Caddyfile to the container image.
+COPY Caddyfile ./
 
-# Install all dependencies
-RUN npm install
+# Copy local code to the container image.
+RUN caddy fmt Caddyfile --overwrite
 
-# Copy source code
-COPY . .
+# Copy files to the container image.
+COPY --from=build /app/dist ./dist
 
-# Expose port
-EXPOSE 5173
-
-# Start development server
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
-
-# Production stage
-FROM node:${NODE_VERSION} AS production
-
-# Set working directory
-WORKDIR /app
-
-# Copy package files
-COPY package*.json ./
-
-# Install only production dependencies
-RUN npm ci --only=production
-
-# Copy built application
-COPY --from=builder /app/dist ./dist
-
-# Expose port
-EXPOSE 3000
-
-# Start the application
-CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0", "--port", "3000"]
+# Use Caddy to run/serve the app
+CMD ["caddy", "run", "--config", "Caddyfile", "--adapter", "caddyfile"]

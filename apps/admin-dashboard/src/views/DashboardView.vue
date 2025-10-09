@@ -128,6 +128,7 @@ import { useTenantsStore } from '@/stores/tenants'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import { formatDate } from '@/lib/utils'
+import type { Tenant } from '@/types'
 
 const authStore = useAuthStore()
 const tenantsStore = useTenantsStore()
@@ -140,7 +141,7 @@ const stats = ref({
   activeApiKeys: 0
 })
 
-const recentTenants = ref([])
+const recentTenants = ref<Tenant[]>([])
 
 onMounted(async () => {
   await loadDashboardData()

@@ -61,7 +61,7 @@ class Auth0Service {
 
     try {
       const user = await this.client.getUser()
-      return user
+      return user || null
     } catch (error) {
       console.error('Failed to get user:', error)
       return null

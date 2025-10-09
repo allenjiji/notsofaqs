@@ -70,7 +70,7 @@ export const useAuthStore = defineStore('auth', () => {
 
     try {
       const response = await api.me()
-      user.value = response.user
+      user.value = response
       return true
     } catch (error) {
       // Token is invalid, clear it

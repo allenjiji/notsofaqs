@@ -237,6 +237,19 @@ function formatDate(dateString: string): string {
   return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 }
 
+function openHostedChat() {
+  window.open(hostedChatUrl.value, '_blank')
+}
+
+function copyHostedChatUrl() {
+  navigator.clipboard.writeText(hostedChatUrl.value).then(() => {
+    // You could add a toast notification here
+    console.log('URL copied to clipboard')
+  }).catch(err => {
+    console.error('Failed to copy URL:', err)
+  })
+}
+
 onMounted(async () => {
   await dashboardStore.loadDashboard()
 })

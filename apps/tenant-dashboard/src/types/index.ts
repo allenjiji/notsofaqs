@@ -80,6 +80,10 @@ export interface DashboardStats {
 }
 
 
+export interface LoginRequest {
+  user_info: any
+}
+
 export interface LoginResponse {
   user: User
   token: string

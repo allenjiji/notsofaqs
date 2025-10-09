@@ -148,6 +148,15 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# Build outputs
+dist/
+dist-ssr/
+build/
+out/
+
+# TypeScript build cache
+*.tsbuildinfo
+
 # =============================================================================
 # ENVIRONMENT FILES
 # =============================================================================

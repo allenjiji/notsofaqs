@@ -167,9 +167,9 @@ function loadNeetoForm() {
 
   // Load NeetoForm scripts
   if (!window.neetoForm) {
-    window.neetoForm = window.neetoForm || {
+    window.neetoForm = {
       embed: function() {
-        (neetoForm.q = neetoForm.q || []).push(arguments)
+        (window.neetoForm.q = window.neetoForm.q || []).push(arguments)
       }
     }
   }
@@ -220,7 +220,7 @@ function initializeForm(retryCount = 0) {
       styles: "height: 100%; width: 100%;",
       queryParams: {
         "dynamicHeight": true,
-        "email": authStore.user.email
+        "email": authStore.user?.email
       },
     })
 
@@ -238,7 +238,7 @@ function initializeForm(retryCount = 0) {
     neetoFormLoaded.value = true
     loading.value = false
   } catch (err) {
-    error.value = `Failed to initialize the form: ${err.message || 'Unknown error'}. Please try again.`
+    error.value = `Failed to initialize the form: ${err instanceof Error ? err.message : 'Unknown error'}. Please try again.`
     loading.value = false
   }
 }

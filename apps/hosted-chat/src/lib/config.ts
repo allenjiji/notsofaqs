@@ -43,13 +43,13 @@ export const API_ENDPOINTS = {
  * URL patterns for tenant mapping
  */
 export const URL_PATTERNS = {
-  // Extract tenant from subdomain: tenant.notsofaq.com
+  // Extract tenant from subdomain: tenant.morethanfaqs.com
   SUBDOMAIN: /^https?:\/\/([^.]+)\./,
 
-  // Extract tenant from path: notsofaq.com/c/tenant
+  // Extract tenant from path: morethanfaqs.com/c/tenant
   PATH: /^https?:\/\/[^\/]+\/c\/([^\/]+)/,
 
-  // Extract tenant from query param: notsofaq.com/chat?tenant=tenant
+  // Extract tenant from query param: morethanfaqs.com/chat?tenant=tenant
   QUERY_PARAM: /[?&]tenant=([^&]+)/,
 } as const
 
@@ -93,8 +93,8 @@ export function extractTenantFromUrl(): string | null {
   }
 
   // Priority 2: Try production subdomain pattern
-  if (hostname.includes('.notsofaq.com')) {
-    const subdomain = hostname.split('.notsofaq.com')[0]
+  if (hostname.includes('.morethanfaqs.com')) {
+    const subdomain = hostname.split('.morethanfaqs.com')[0]
     if (subdomain && subdomain !== 'www' && !['app', 'platform', 'dashboard', 'api'].includes(subdomain)) {
       return subdomain
     }

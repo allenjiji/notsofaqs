@@ -1,9 +1,16 @@
+import os
 from qdrant_client import QdrantClient
 from qdrant_client.models import VectorParams, Distance
 
 
 def qdrant_client() -> QdrantClient:
-    return QdrantClient(host="qdrant", port=6333)
+    # Check if we have a custom Qdrant URL (for Railway deployment)
+    qdrant_url = os.getenv("QDRANT_URL")
+    if qdrant_url:
+        return QdrantClient(url=qdrant_url)
+    else:
+        # Fallback to local Docker setup
+        return QdrantClient(host="qdrant", port=6333)
 
 
 def ensure_collection(client, collection_name, embedding_fn):

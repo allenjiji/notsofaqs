@@ -46,7 +46,7 @@ export function copyToClipboard(text: string): Promise<void> {
 export function generateWidgetCode(tenantSlug: string, publicKey: string, mode: 'modal' | 'inline' = 'modal'): string {
   if (mode === 'modal') {
     return `<!-- Modal Widget -->
-<script src="https://notsofaq.com/widget/v1/widget.js"></script>
+<script src="https://morethanfaqs.com/widget/v1/widget.js"></script>
 <script>
   NotSoFAQWidget.init({
     tenantSlug: '${tenantSlug}',
@@ -59,7 +59,7 @@ export function generateWidgetCode(tenantSlug: string, publicKey: string, mode: 
   } else {
     return `<!-- Inline Widget -->
 <div id="notsofaq-widget"></div>
-<script src="https://notsofaq.com/widget/v1/widget.js"></script>
+<script src="https://morethanfaqs.com/widget/v1/widget.js"></script>
 <script>
   NotSoFAQWidget.init({
     tenantSlug: '${tenantSlug}',

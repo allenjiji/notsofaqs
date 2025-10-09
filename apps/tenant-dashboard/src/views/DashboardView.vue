@@ -229,7 +229,7 @@ const hostedChatUrl = computed(() => {
   }
 
   // For production, use the actual domain
-  return `https://${authStore.tenant.slug}.notsofaq.com`
+  return `https://${authStore.tenant.slug}.morethanfaqs.com`
 })
 
 function formatDate(dateString: string): string {

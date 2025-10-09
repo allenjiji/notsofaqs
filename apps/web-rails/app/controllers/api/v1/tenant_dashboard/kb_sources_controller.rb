@@ -64,6 +64,7 @@ module Api
             kind: kb_source.kind,
             url: kb_source.url,
             filename: kb_source.filename,
+            display_name: kb_source.display_name,
             status: kb_source.status,
             last_ingested_at: kb_source.last_ingested_at,
             error: kb_source.error,

@@ -1,4 +1,10 @@
 Rails.application.routes.draw do
+  # Health check endpoint
+  get '/api/v1/health', to: 'api/v1/health#show'
+
+  # Webhook endpoints
+  post '/api/v1/webhooks/neetoform', to: 'api/v1/webhooks#neetoform'
+
   namespace :api do
     namespace :v1 do
       # Public endpoints (no authentication required)

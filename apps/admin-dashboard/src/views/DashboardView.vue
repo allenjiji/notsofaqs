@@ -108,7 +108,7 @@
             </div>
             <div class="ml-4">
               <p class="text-sm font-medium text-gray-900">{{ tenant.name }}</p>
-              <p class="text-sm text-gray-500">{{ tenant.slug }}.notsofaq.com</p>
+              <p class="text-sm text-gray-500">{{ tenant.slug }}.morethanfaqs.com</p>
             </div>
           </div>
           <div class="text-right">

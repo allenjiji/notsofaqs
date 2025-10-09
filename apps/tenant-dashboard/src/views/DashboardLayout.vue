@@ -102,8 +102,8 @@ const hostedChatUrl = computed(() => {
     return `http://localhost:5175/c/${tenantSlug}`
   }
 
-  // For production, use the actual domain
-  return `https://${tenantSlug}.notsofaq.com`
+          // For production, use the actual domain
+          return `https://${tenantSlug}.morethanfaqs.com`
 })
 
 async function handleLogout() {

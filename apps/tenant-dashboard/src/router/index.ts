@@ -32,6 +32,11 @@ const router = createRouter({
           component: () => import('@/views/KBSourcesView.vue')
         },
         {
+          path: 'kb-sources/add',
+          name: 'AddKBSource',
+          component: () => import('@/views/AddKBSourceView.vue')
+        },
+        {
           path: 'widget-config',
           name: 'WidgetConfig',
           component: () => import('@/views/WidgetConfigView.vue')

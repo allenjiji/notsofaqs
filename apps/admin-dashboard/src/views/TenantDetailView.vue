@@ -6,7 +6,7 @@
         <div>
           <h1 class="text-2xl font-bold text-gray-900">{{ tenant?.name || 'Loading...' }}</h1>
           <p class="mt-2 text-sm text-gray-600">
-            {{ tenant?.slug }}.notsofaq.com
+            {{ tenant?.slug }}.morethanfaqs.com
           </p>
         </div>
         <div class="flex items-center space-x-3">

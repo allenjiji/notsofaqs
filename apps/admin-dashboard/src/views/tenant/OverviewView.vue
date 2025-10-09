@@ -82,7 +82,7 @@
           </div>
           <div>
             <dt class="text-sm font-medium text-gray-500">Domain</dt>
-            <dd class="text-sm text-gray-900">{{ tenant.slug }}.notsofaq.com</dd>
+            <dd class="text-sm text-gray-900">{{ tenant.slug }}.morethanfaqs.com</dd>
           </div>
           <div>
             <dt class="text-sm font-medium text-gray-500">Created</dt>
@@ -112,11 +112,11 @@
             <dt class="text-sm font-medium text-gray-500">Widget URL</dt>
             <dd class="text-sm text-gray-900 break-all">
               <a
-                :href="`https://${tenant.slug}.notsofaq.com`"
+                :href="`https://${tenant.slug}.morethanfaqs.com`"
                 target="_blank"
                 class="text-blue-600 hover:text-blue-800"
               >
-                {{ tenant.slug }}.notsofaq.com
+                {{ tenant.slug }}.morethanfaqs.com
               </a>
             </dd>
           </div>

@@ -55,7 +55,7 @@
                 @input="checkSlugAvailability"
               />
               <p class="mt-1 text-sm text-gray-500">
-                This will create: {{ form.slug || 'slug' }}.notsofaq.com
+                This will create: {{ form.slug || 'slug' }}.morethanfaqs.com
               </p>
               <div v-if="slugCheck.loading" class="mt-1 text-sm text-blue-600">
                 Checking availability...
@@ -216,7 +216,7 @@
             <div class="bg-blue-50 p-4 rounded-md">
               <h4 class="font-medium text-blue-900">Preview</h4>
               <p class="text-sm text-blue-700 mt-1">
-                Your widget will be available at: <strong>{{ form.slug }}.notsofaq.com</strong>
+                Your widget will be available at: <strong>{{ form.slug }}.morethanfaqs.com</strong>
               </p>
             </div>
           </div>
@@ -238,7 +238,7 @@
             <div class="mt-6 space-y-4">
               <div class="bg-gray-50 p-4 rounded-md">
                 <h4 class="font-medium text-gray-900">Your Tenant URL</h4>
-                <p class="text-sm text-gray-600 mt-1">{{ form.slug }}.notsofaq.com</p>
+                <p class="text-sm text-gray-600 mt-1">{{ form.slug }}.morethanfaqs.com</p>
               </div>
 
               <div class="flex justify-center space-x-4">

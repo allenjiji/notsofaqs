@@ -30,8 +30,11 @@ export interface KBSource {
   kind: string
   url: string | null
   filename: string | null
+  display_name: string | null
   metadata: any
   status: string
+  last_ingested_at: string | null
+  error: string | null
   created_at: string
   updated_at: string
 }

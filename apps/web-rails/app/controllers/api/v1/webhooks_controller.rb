@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class Api::V1::WebhooksController < ApplicationController
-  skip_before_action :verify_authenticity_token
   before_action :verify_webhook_signature, only: [:neetoform]
 
   def neetoform

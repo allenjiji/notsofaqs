@@ -64,7 +64,7 @@ services:
   hosted-chat:
     build:
       context: ./apps/hosted-chat
-      dockerfile: Dockerfile.prod
+      dockerfile: Dockerfile
     container_name: notsofaq-hosted-chat-prod
     environment:
       VITE_API_BASE: ${VITE_API_BASE}

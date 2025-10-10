@@ -9,7 +9,7 @@ module Api
         status = {
           status: 'healthy',
           timestamp: Time.current.iso8601,
-          version: Rails.application.class.module_parent_name::VERSION,
+          version: Rails.version,
           environment: Rails.env
         }
 

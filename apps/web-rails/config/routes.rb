@@ -1,12 +1,12 @@
 Rails.application.routes.draw do
-  # Health check endpoint
-  get '/api/v1/health', to: 'api/v1/health#show'
-
   # Webhook endpoints
   post '/api/v1/webhooks/neetoform', to: 'api/v1/webhooks#neetoform'
 
   namespace :api do
     namespace :v1 do
+      # Health check endpoint
+      get :health, to: 'health#show'
+
       # Public endpoints (no authentication required)
       resources :kb_sources, only: [:index, :create, :destroy] do
         post :ingest, on: :member
@@ -70,9 +70,6 @@ Rails.application.routes.draw do
           get :installation, on: :member
         end
       end
-
-      # Health check endpoint
-      get :health, to: 'health#show'
     end
   end
 end

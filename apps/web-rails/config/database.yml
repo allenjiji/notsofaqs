@@ -85,9 +85,7 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: web_rails_production
-    username: web_rails
-    password: <%= ENV["WEB_RAILS_DATABASE_PASSWORD"] %>
+    url: <%= ENV.fetch("DATABASE_URL", "postgresql://web_rails:#{ENV['WEB_RAILS_DATABASE_PASSWORD']}@localhost/web_rails_production") %>
   cache:
     <<: *primary_production
     database: web_rails_production_cache

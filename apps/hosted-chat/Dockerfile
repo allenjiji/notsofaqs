@@ -6,6 +6,12 @@ FROM node:lts-alpine AS build
 ENV NPM_CONFIG_UPDATE_NOTIFIER=false
 ENV NPM_CONFIG_FUND=false
 
+# Accept build-time environment variables
+ARG VITE_API_BASE
+
+# Set environment variables for build
+ENV VITE_API_BASE=$VITE_API_BASE
+
 # Create and change to the app directory.
 WORKDIR /app
 

@@ -66,7 +66,7 @@ export function getRuntimeConfig(): RuntimeConfig {
   const config = {
     apiBase: ENV_CONFIG.API_BASE_URL,
     tenant,
-    pubKey: urlParams.pubkey || ENV_CONFIG.DEFAULT_PUBKEY,
+    pubKey: urlParams.pubkey || `pub_${tenant}`,
     mock: urlParams.mock,
   }
 

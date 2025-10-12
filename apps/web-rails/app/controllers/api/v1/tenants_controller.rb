@@ -19,11 +19,28 @@ class Api::V1::TenantsController < ApplicationController
   def validate
     pubkey = request.headers["X-NONFAQS-PUBKEY"] || params[:pubkey]
 
-    if pubkey.blank?
-      render json: { error: "Public key required" }, status: :bad_request
-      return
+    # For hosted chat, allow validation without specific API key
+    # This enables clean URLs like /c/tenant without requiring API keys in the URL
+    if pubkey.blank? || pubkey.start_with?('pub_')
+      # Check if tenant is active and has at least one active API key
+      if @tenant.status == 'active' && @tenant.api_keys.active.exists?
+        render json: {
+          valid: true,
+          tenant_id: @tenant.id,
+          tenant_slug: @tenant.slug,
+          api_key_id: @tenant.api_keys.active.first.id
+        }
+        return
+      else
+        render json: {
+          valid: false,
+          error: "Tenant is not active or has no valid API keys"
+        }, status: :forbidden
+        return
+      end
     end
 
+    # For specific API key validation (widget/API usage)
     begin
       api_key = ApiKey.find_by!(public_key: pubkey, tenant: @tenant)
 

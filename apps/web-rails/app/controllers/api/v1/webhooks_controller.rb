@@ -45,9 +45,29 @@ class Api::V1::WebhooksController < ApplicationController
   private
 
   def verify_webhook_signature
-    # TODO: Implement webhook signature verification for security
-    # For now, we'll skip verification but this should be implemented
-    # using NeetoForm's webhook signature verification
+    # Implements NeetoForm webhook signature verification using a shared secret from ENV.
+    # Looks for signature in both "X-neeto-webhook-signature" and "X-neeto-hook-secret-sha-256" headers.
+
+    secret = ENV.fetch("NEETOFORM_WEBHOOK_SECRET")
+    return false if secret.blank?
+
+    # Support both signature headers as per NeetoForm docs/example
+    provided_signature = request.headers["X-NEETO-WEBHOOK-SIGNATURE"] ||
+                         request.headers["X-NEETO-HOOK-SECRET-SHA-256"]
+
+    if provided_signature.present? && provided_signature.start_with?("sha256=")
+      provided_signature = provided_signature.split("sha256=").last
+    end
+
+    raw_body = request.raw_post
+    computed_digest = OpenSSL::HMAC.hexdigest("SHA256", secret, raw_body)
+
+    if provided_signature.blank? || !ActiveSupport::SecurityUtils.secure_compare(computed_digest, provided_signature)
+      Rails.logger.warn "Invalid NeetoForm webhook signature"
+      render json: { error: "Invalid webhook signature" }, status: :unauthorized
+      return false
+    end
+    true
   end
 
   def extract_user_email(webhook_data)

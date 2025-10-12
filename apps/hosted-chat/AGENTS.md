@@ -4,6 +4,30 @@
 
 The Hosted Chat application is a Vue.js-based full-page chat interface that provides AI-powered customer support. It automatically detects tenants from URLs and provides a clean, responsive chat experience with real-time messaging, widget configuration, and tenant management.
 
+## Development Principles
+
+### Production-Grade Development
+- **No Hacks**: Avoid temporary solutions, hardcoded values, or workarounds unless explicitly requested
+- **Security First**: Implement proper authentication, validation, and error handling
+- **Clean Architecture**: Use proper patterns, separation of concerns, and maintainable code
+- **User Experience**: Prioritize clean URLs, simple interfaces, and intuitive workflows
+- **Scalability**: Design for growth and multiple tenants without hardcoded limitations
+
+### Code Quality Standards
+- **Type Safety**: Use TypeScript properly with proper interfaces and validation
+- **Error Handling**: Implement comprehensive error handling and user feedback
+- **Performance**: Optimize for production with proper caching and efficient API calls
+- **Testing**: Write testable code with proper separation of concerns
+- **Documentation**: Maintain clear, up-to-date documentation
+
+### Anti-Patterns to Avoid
+- **Hardcoded Values**: Never hardcode API keys, tenant slugs, or configuration values
+- **URL Pollution**: Avoid adding technical parameters (API keys, tokens) to user-facing URLs
+- **Temporary Solutions**: Don't implement "quick fixes" that compromise user experience
+- **Security Bypasses**: Never skip proper validation or authentication for convenience
+- **Hardcoded Tenant Logic**: Avoid tenant-specific code that doesn't scale to new tenants
+- **Frontend-Only Solutions**: Don't put business logic in frontend that belongs in backend
+
 ## Architecture
 
 ### Core Components
@@ -44,7 +68,22 @@ src/
 - **Subdomain Support**: `tenant.notsofaq.com` routing
 - **Path Support**: `notsofaq.com/c/tenant` routing
 - **Query Parameter Support**: `?tenant=slug` parameter
-- **API Key Validation**: Tenant-specific API key validation
+- **Smart API Key Validation**: Backend validates tenant status and API key existence without requiring specific keys in URLs
+
+### Tenant Validation Architecture
+The hosted chat uses a **smart validation system** that enables clean URLs:
+
+1. **Clean URLs**: Users can share simple URLs like `/c/tenant` without API keys
+2. **Backend Validation**: Rails API validates tenant status and API key existence
+3. **Generic API Keys**: Frontend uses `pub_{tenant}` pattern for validation
+4. **Security**: Backend ensures tenant is active and has valid API keys
+5. **User Experience**: No technical complexity for end users
+
+**Example Flow**:
+- User visits: `https://hosted-chat-production.up.railway.app/c/thommysdaily-daily`
+- Frontend generates: API key `pub_thommysdaily-daily`
+- Backend validates: Tenant exists, is active, and has API keys
+- Result: Chat loads successfully with clean URL
 
 ### Real-Time Chat Interface
 - **Conversation Management**: Session-based conversations

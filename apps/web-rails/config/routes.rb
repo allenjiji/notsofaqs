@@ -1,9 +1,8 @@
 Rails.application.routes.draw do
-  # Webhook endpoints
-  post '/api/v1/webhooks/neetoform', to: 'api/v1/webhooks#neetoform'
-
   namespace :api do
     namespace :v1 do
+      # Webhook endpoints
+      post 'webhooks/neetoform', to: 'webhooks#neetoform'
       # Health check endpoint
       get :health, to: 'health#show'
 

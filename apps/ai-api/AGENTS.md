@@ -106,7 +106,7 @@ Returns response with answer, citations, and confidence:
 ### Environment Variables
 - `OPENAI_API_KEY`: OpenAI API key for embeddings and generation
 - `QDRANT_URL`: Qdrant vector database URL (default: `http://qdrant:6333`)
-- `COLLECTION_PREFIX`: Prefix for Qdrant collections (default: `notsofaq_`)
+- `COLLECTION_PREFIX`: Prefix for Qdrant collections (default: `tenant_`)
 
 ### Dependencies
 - **FastAPI**: Web framework
@@ -266,7 +266,7 @@ curl http://localhost:6333/healthz
 curl http://localhost:6333/collections
 
 # Check specific collection
-curl http://localhost:6333/collections/notsofaq_demo
+curl http://localhost:6333/collections/tenant_demo
 ```
 
 ### Log Analysis

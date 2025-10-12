@@ -172,7 +172,7 @@ notsofaqs/
 |----------|-------------|---------|
 | `OPENAI_API_KEY` | OpenAI API key for AI responses | Required |
 | `QDRANT_URL` | Qdrant vector database URL | `http://qdrant:6333` |
-| `COLLECTION_PREFIX` | Prefix for Qdrant collections | `notsofaq_` |
+| `COLLECTION_PREFIX` | Prefix for Qdrant collections | `tenant_` |
 
 ### Docker Services
 

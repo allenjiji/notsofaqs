@@ -1,0 +1,33 @@
+# Qdrant configuration for Railway production deployment
+service:
+  # Enable API key authentication
+  api_key: ${QDRANT_API_KEY}
+
+  # Enable web UI with authentication
+  enable_web_ui: true
+
+  # CORS configuration for web UI
+  cors:
+    allowed_methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - OPTIONS
+    allowed_headers:
+      - "*"
+    allow_credentials: true
+
+# Storage configuration
+storage:
+  # Use persistent storage
+  storage_path: /qdrant/storage
+
+# Logging
+log_level: INFO
+
+# Performance settings
+performance:
+  # Optimize for production
+  max_request_size_mb: 32
+  max_workers: 4

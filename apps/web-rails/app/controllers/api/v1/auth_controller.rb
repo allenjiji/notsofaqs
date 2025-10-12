@@ -36,6 +36,13 @@ class AuthController < ApplicationController
           return
         end
 
+        # Ensure user has a tenant (create one if needed)
+        tenant = get_tenant_for_user(user)
+        unless tenant
+          render json: { error: 'Failed to assign tenant to user' }, status: :internal_server_error
+          return
+        end
+
         # Generate our own JWT token
         token = generate_jwt_token(user)
         render json: {

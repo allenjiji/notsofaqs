@@ -19,7 +19,7 @@ class Api::V1::ChatController < ApplicationController
     )
 
     # Call FastAPI /query
-    ai_base = ENV.fetch("AI_BASE_URL", "http://ai:8000")
+    ai_base = ENV["AI_BASE_URL"]
     resp = Faraday.post("#{ai_base}/query") do |req|
       req.headers["Content-Type"] = "application/json"
       req.body = { tenant_id: tenant_id, question: question }.to_json

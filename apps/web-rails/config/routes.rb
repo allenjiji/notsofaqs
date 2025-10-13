@@ -54,6 +54,10 @@ Rails.application.routes.draw do
           get 'analytics/dashboard', to: 'analytics#dashboard'
           get 'analytics/conversations', to: 'analytics#conversations'
           get 'analytics/messages', to: 'analytics#messages'
+
+          # Qdrant management endpoints
+          get 'qdrant-auth', to: 'qdrant#auth'
+          get 'qdrant-status', to: 'qdrant#status'
         end
       end
 

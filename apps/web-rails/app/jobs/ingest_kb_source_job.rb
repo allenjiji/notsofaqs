@@ -40,7 +40,7 @@ class IngestKbSourceJob < ApplicationJob
 
     return if payload.empty?
 
-    ai_base = ENV.fetch("AI_BASE_URL", "http://localhost:8000")
+    ai_base = ENV["AI_BASE_URL"]
     Rails.logger.info "Sending ingest request to #{ai_base} for KB source #{kb.id}"
 
     resp = Faraday.post("#{ai_base}/ingest") do |req|

@@ -27,9 +27,9 @@ services:
     volumes: ["qdrant_storage:/qdrant/storage"]
     environment:
       # Enable API key authentication for local development
-      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY:-<REDACTED_QDRANT_DEV_KEY>}
+      QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY}
       # Enable web UI for local development
-      QDRANT__SERVICE__ENABLE_WEB_UI: true
+      QDRANT__SERVICE__ENABLE_WEB_UI: ${QDRANT_ENABLE_WEB_UI}
     healthcheck:
       test: ["CMD-SHELL", "timeout 3 bash -c '</dev/tcp/localhost/6333' || exit 1"]
       interval: 15s
@@ -42,8 +42,10 @@ services:
     container_name: notsofaq-api
     environment:
       OPENAI_API_KEY: ${OPENAI_API_KEY}
-      QDRANT_URL: http://qdrant:6333
-      QDRANT_API_KEY: ${QDRANT_API_KEY:-}
+      QDRANT_URL: ${QDRANT_URL}
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      ADMIN_API_KEY: ${ADMIN_API_KEY}
+      COLLECTION_PREFIX: ${COLLECTION_PREFIX}
     ports: ["8000:8000"]
     volumes:
       - ./apps/ai-api/src:/app/src
@@ -63,17 +65,23 @@ services:
     build: ./apps/web-rails
     container_name: notsofaq-rails
     environment:
-      DATABASE_URL: postgres://postgres:postgres@db:5432/postgres
-      AI_BASE_URL: http://ai:8000
-      RAILS_ENV: development
+      DATABASE_URL: ${DATABASE_URL}
+      AI_BASE_URL: ${AI_BASE_URL}
+      RAILS_ENV: ${RAILS_ENV}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
       SOLID_QUEUE_IN_PUMA: true
       # Auth0 Configuration
-      AUTH0_DOMAIN: ${AUTH0_DOMAIN:-dev-k5zxibxw1zo6iimq.us.auth0.com}
-      AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID:-OQJ90E2ZyWurJS7QEvEtJmG5xF2v3w73}
+      AUTH0_DOMAIN: ${AUTH0_DOMAIN}
+      AUTH0_CLIENT_ID: ${AUTH0_CLIENT_ID}
       AUTH0_CLIENT_SECRET: ${AUTH0_CLIENT_SECRET}
-      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE:-https://dev-k5zxibxw1zo6iimq.us.auth0.com/api/v2/}
+      AUTH0_AUDIENCE: ${AUTH0_AUDIENCE}
       JWT_SECRET_KEY: ${JWT_SECRET_KEY}
-      FRONTEND_URL: http://localhost:3000
+      FRONTEND_URL: ${FRONTEND_URL}
+      # Qdrant Configuration
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      QDRANT_ENABLE_WEB_UI: ${QDRANT_ENABLE_WEB_UI}
+      QDRANT_URL: ${QDRANT_URL}
+      ADMIN_API_KEY: ${ADMIN_API_KEY}
     ports: ["3000:3000"]
     volumes:
       - ./apps/web-rails:/app
@@ -100,7 +108,7 @@ services:
     build: ./apps/hosted-chat
     container_name: notsofaq-hosted-chat
     environment:
-      VITE_API_BASE: http://localhost:3000/api/v1
+      VITE_API_BASE: ${VITE_API_BASE}
     ports: ["5173:5173"]
     # volumes:
     #   - ./apps/hosted-chat:/app

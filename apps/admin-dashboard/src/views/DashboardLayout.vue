@@ -29,6 +29,16 @@
             </svg>
             Tenants
           </router-link>
+
+          <button
+            @click="openQdrantDashboard"
+            class="group flex items-center w-full px-3 py-2 text-sm font-medium rounded-md transition-colors text-gray-600 hover:bg-gray-50 hover:text-gray-900"
+          >
+            <svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+            </svg>
+            Qdrant Dashboard
+          </button>
         </div>
       </nav>
     </div>
@@ -112,5 +122,33 @@ async function handleLogout() {
     toast.error('Error logging out')
   }
   showUserMenu.value = false
+}
+
+async function openQdrantDashboard() {
+  try {
+    // Get Qdrant access token from AI API
+    const response = await fetch('/api/v1/admin/qdrant-auth', {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${authStore.token}`,
+        'Content-Type': 'application/json'
+      }
+    })
+
+    if (!response.ok) {
+      throw new Error('Failed to get Qdrant access token')
+    }
+
+    const data = await response.json()
+    const qdrantUrl = data.qdrant_url || import.meta.env.VITE_QDRANT_URL || 'https://qdrant-production-295a.up.railway.app'
+
+    // Open Qdrant dashboard in new tab
+    window.open(`${qdrantUrl}/dashboard`, '_blank')
+
+    toast.success('Opening Qdrant Dashboard...')
+  } catch (error) {
+    console.error('Error opening Qdrant dashboard:', error)
+    toast.error('Failed to open Qdrant Dashboard')
+  }
 }
 </script>

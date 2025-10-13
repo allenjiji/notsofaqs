@@ -24,7 +24,7 @@ module Api
 
         # Check AI API connection (optional)
         begin
-          ai_base_url = ENV.fetch('AI_BASE_URL', nil)
+          ai_base_url = ENV['AI_BASE_URL']
           if ai_base_url.present?
             response = HTTParty.get("#{ai_base_url}/health", timeout: 5)
             status[:ai_api] = response.success? ? 'connected' : 'error'

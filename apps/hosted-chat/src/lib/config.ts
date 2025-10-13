@@ -5,15 +5,15 @@ import type { RuntimeConfig } from './types'
  */
 export const ENV_CONFIG = {
   // API Configuration
-  API_BASE_URL: import.meta.env.VITE_API_BASE || 'http://localhost:3000/api/v1',
+  API_BASE_URL: import.meta.env.VITE_API_BASE,
 
   // Development settings
   IS_DEVELOPMENT: import.meta.env.DEV,
   IS_PRODUCTION: import.meta.env.PROD,
 
   // Default values
-  DEFAULT_TENANT: 'demo',
-  DEFAULT_PUBKEY: 'pub_demo',
+  DEFAULT_TENANT: import.meta.env.VITE_DEFAULT_TENANT,
+  DEFAULT_PUBKEY: import.meta.env.VITE_DEFAULT_PUBKEY,
 } as const
 
 /**
@@ -127,8 +127,8 @@ export function extractTenantFromUrl(): string | null {
 export function getUrlParams() {
   const params = new URLSearchParams(window.location.search)
   return {
-    tenant: params.get('tenant') || 'demo',
-    pubkey: params.get('pubkey') || 'pub_demo',
+    tenant: params.get('tenant') || ENV_CONFIG.DEFAULT_TENANT,
+    pubkey: params.get('pubkey') || ENV_CONFIG.DEFAULT_PUBKEY,
     q: params.get('q') || '',
     mock: params.get('mock') === '1',
     dev: params.get('dev') === '1',

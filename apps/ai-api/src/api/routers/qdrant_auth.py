@@ -1,51 +1,31 @@
-from fastapi import APIRouter, HTTPException, Depends
+from fastapi import APIRouter, HTTPException, Depends, Header
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-import httpx
 import os
 from typing import Optional
 
 router = APIRouter()
 security = HTTPBearer()
 
-# Auth0 configuration
-AUTH0_DOMAIN = os.getenv("AUTH0_DOMAIN", "dev-k5zxibxw1zo6iimq.us.auth0.com")
-AUTH0_AUDIENCE = os.getenv("AUTH0_AUDIENCE", "https://dev-k5zxibxw1zo6iimq.us.auth0.com/api/v2/")
+# Admin API Key for Qdrant access
+ADMIN_API_KEY = os.getenv("ADMIN_API_KEY")
 
-async def verify_auth0_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
-    """Verify Auth0 JWT token and check if user is admin"""
-    try:
-        # Get token from Authorization header
-        token = credentials.credentials
+def verify_admin_api_key(x_api_key: str = Header(None)):
+    """Verify admin API key for Qdrant access"""
+    if not ADMIN_API_KEY:
+        raise HTTPException(status_code=500, detail="Admin API key not configured")
 
-        # Verify token with Auth0
-        async with httpx.AsyncClient() as client:
-            response = await client.get(
-                f"https://{AUTH0_DOMAIN}/userinfo",
-                headers={"Authorization": f"Bearer {token}"}
-            )
+    if not x_api_key:
+        raise HTTPException(status_code=401, detail="API key required")
 
-            if response.status_code != 200:
-                raise HTTPException(status_code=401, detail="Invalid token")
+    if x_api_key != ADMIN_API_KEY:
+        raise HTTPException(status_code=403, detail="Invalid API key")
 
-            user_info = response.json()
-
-            # Check if user is admin (you can customize this logic)
-            # For now, we'll check if the email is in a list of admin emails
-            admin_emails = os.getenv("ADMIN_EMAILS", "allunaduvilaveettil@gmail.com").split(",")
-
-            if user_info.get("email") not in admin_emails:
-                raise HTTPException(status_code=403, detail="Admin access required")
-
-            return user_info
-
-    except Exception as e:
-        raise HTTPException(status_code=401, detail="Authentication failed")
+    return {"authenticated": True}
 
 @router.get("/qdrant-auth")
-async def get_qdrant_access_token(user: dict = Depends(verify_auth0_token)):
-    """Generate a temporary Qdrant access token for authenticated admin users"""
+async def get_qdrant_access_token(auth: dict = Depends(verify_admin_api_key)):
+    """Generate a Qdrant access token for authenticated admin users"""
 
-    # Generate a temporary token (you can implement more sophisticated token generation)
     qdrant_api_key = os.getenv("QDRANT_API_KEY")
 
     if not qdrant_api_key:
@@ -53,18 +33,17 @@ async def get_qdrant_access_token(user: dict = Depends(verify_auth0_token)):
 
     return {
         "access_token": qdrant_api_key,
-        "qdrant_url": os.getenv("QDRANT_URL", "http://qdrant:6333"),
-        "user": {
-            "email": user.get("email"),
-            "name": user.get("name")
-        }
+        "qdrant_url": os.getenv("QDRANT_URL"),
+        "message": "Qdrant access token generated successfully"
     }
 
 @router.get("/qdrant-status")
-async def get_qdrant_status(user: dict = Depends(verify_auth0_token)):
+async def get_qdrant_status(auth: dict = Depends(verify_admin_api_key)):
     """Get Qdrant service status for admin users"""
     try:
-        qdrant_url = os.getenv("QDRANT_URL", "http://qdrant:6333")
+        import httpx
+
+        qdrant_url = os.getenv("QDRANT_URL")
         qdrant_api_key = os.getenv("QDRANT_API_KEY")
 
         async with httpx.AsyncClient() as client:

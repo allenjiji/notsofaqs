@@ -158,6 +158,23 @@ out/
 *.tsbuildinfo
 
 # =============================================================================
+# RAILS SPECIFIC
+# =============================================================================
+
+# Rails public assets (built frontend applications)
+apps/web-rails/public/admin-dashboard/
+apps/web-rails/public/tenant-dashboard/
+apps/web-rails/public/hosted-chat/
+
+# Rails log files
+apps/web-rails/log/
+apps/web-rails/*.log
+
+# Rails temporary files
+apps/web-rails/tmp/
+apps/web-rails/storage/
+
+# =============================================================================
 # ENVIRONMENT FILES
 # =============================================================================
 

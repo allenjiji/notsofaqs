@@ -42,13 +42,19 @@ class TenantResolver
   end
 
   def extract_from_subdomain(host)
-    # Handle localhost.localdomain subdomains
+    # Handle localhost.localdomain subdomains (development)
     if host.include?('.localhost.localdomain')
       subdomain = host.split('.localhost.localdomain').first
       return subdomain if subdomain.present? && subdomain != 'www'
     end
 
-    # Handle production domains (e.g., tenant.notsofaq.com)
+    # Handle new production domain (e.g., tenant.getaskaway.com)
+    if host.include?('.getaskaway.com')
+      subdomain = host.split('.getaskaway.com').first
+      return subdomain if subdomain.present? && subdomain != 'www'
+    end
+
+    # Handle legacy production domains (e.g., tenant.notsofaq.com)
     if host.include?('.notsofaq.com')
       subdomain = host.split('.notsofaq.com').first
       return subdomain if subdomain.present? && subdomain != 'www'
@@ -60,7 +66,7 @@ class TenantResolver
 
     # Skip common prefixes
     subdomain = parts.first
-    return nil if %w[www api app platform dashboard].include?(subdomain)
+    return nil if %w[www api app platform dashboard admin].include?(subdomain)
 
     subdomain
   end

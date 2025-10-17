@@ -1,0 +1,55 @@
+#!/bin/bash
+
+# Railway build script for frontend applications
+# This script runs during Railway deployment
+
+set -e
+
+echo "🚀 Building frontend applications for Railway deployment..."
+
+# Get the Rails app directory
+RAILS_DIR="$(pwd)"
+PROJECT_ROOT="$(dirname "$RAILS_DIR")"
+
+echo "📁 Rails directory: $RAILS_DIR"
+echo "📁 Project root: $PROJECT_ROOT"
+
+# Create public directories if they don't exist
+mkdir -p "$RAILS_DIR/public/admin-dashboard"
+mkdir -p "$RAILS_DIR/public/tenant-dashboard"
+mkdir -p "$RAILS_DIR/public/hosted-chat"
+
+# Build Admin Dashboard
+echo "📦 Building Admin Dashboard..."
+cd "$PROJECT_ROOT/apps/admin-dashboard"
+npm ci --production=false
+npm run build
+echo "✅ Admin Dashboard built successfully"
+
+# Copy Admin Dashboard to Rails public directory
+cp -r dist/* "$RAILS_DIR/public/admin-dashboard/"
+echo "📁 Admin Dashboard copied to Rails public directory"
+
+# Build Tenant Dashboard
+echo "📦 Building Tenant Dashboard..."
+cd "$PROJECT_ROOT/apps/tenant-dashboard"
+npm ci --production=false
+npm run build
+echo "✅ Tenant Dashboard built successfully"
+
+# Copy Tenant Dashboard to Rails public directory
+cp -r dist/* "$RAILS_DIR/public/tenant-dashboard/"
+echo "📁 Tenant Dashboard copied to Rails public directory"
+
+# Build Hosted Chat
+echo "📦 Building Hosted Chat..."
+cd "$PROJECT_ROOT/apps/hosted-chat"
+npm ci --production=false
+npm run build
+echo "✅ Hosted Chat built successfully"
+
+# Copy Hosted Chat to Rails public directory
+cp -r dist/* "$RAILS_DIR/public/hosted-chat/"
+echo "📁 Hosted Chat copied to Rails public directory"
+
+echo "🎉 All frontend applications built and deployed successfully!"

@@ -92,7 +92,15 @@ export function extractTenantFromUrl(): string | null {
     }
   }
 
-  // Priority 2: Try production subdomain pattern
+  // Priority 2: Try new production subdomain pattern (getaskaway.com)
+  if (hostname.includes('.getaskaway.com')) {
+    const subdomain = hostname.split('.getaskaway.com')[0]
+    if (subdomain && subdomain !== 'www' && !['app', 'platform', 'dashboard', 'api', 'admin'].includes(subdomain)) {
+      return subdomain
+    }
+  }
+
+  // Priority 3: Try legacy production subdomain pattern (morethanfaqs.com)
   if (hostname.includes('.morethanfaqs.com')) {
     const subdomain = hostname.split('.morethanfaqs.com')[0]
     if (subdomain && subdomain !== 'www' && !['app', 'platform', 'dashboard', 'api'].includes(subdomain)) {
@@ -100,19 +108,19 @@ export function extractTenantFromUrl(): string | null {
     }
   }
 
-  // Priority 3: Try generic subdomain pattern
+  // Priority 4: Try generic subdomain pattern
   const subdomainMatch = url.match(URL_PATTERNS.SUBDOMAIN)
   if (subdomainMatch && subdomainMatch[1] !== 'www') {
     return subdomainMatch[1] || null
   }
 
-  // Priority 4: Try path pattern
+  // Priority 5: Try path pattern
   const pathMatch = url.match(URL_PATTERNS.PATH)
   if (pathMatch) {
     return pathMatch[1] || null
   }
 
-  // Priority 5: Try query param pattern (development fallback)
+  // Priority 6: Try query param pattern (development fallback)
   const queryMatch = url.match(URL_PATTERNS.QUERY_PARAM)
   if (queryMatch) {
     return queryMatch[1] || null

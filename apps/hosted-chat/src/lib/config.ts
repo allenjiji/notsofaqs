@@ -63,8 +63,11 @@ export function getRuntimeConfig(): RuntimeConfig {
   const tenantFromUrl = extractTenantFromUrl()
   const tenant = urlParams.tenant || tenantFromUrl || ENV_CONFIG.DEFAULT_TENANT
 
+  // Use relative API path since the app is served from the same domain
+  const apiBase = ENV_CONFIG.API_BASE_URL || '/api/v1'
+
   const config = {
-    apiBase: ENV_CONFIG.API_BASE_URL,
+    apiBase,
     tenant,
     pubKey: urlParams.pubkey || `pub_${tenant}`,
     mock: urlParams.mock,

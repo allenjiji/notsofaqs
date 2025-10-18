@@ -1,6 +1,6 @@
-# NotSoFAQs
+# AskAway
 
-A monorepo containing a RAG (Retrieval-Augmented Generation) application that provides intelligent FAQ responses using FastAPI, Qdrant vector database, and OpenAI.
+A comprehensive RAG (Retrieval-Augmented Generation) platform that provides intelligent FAQ responses for multi-tenant organizations. Built with FastAPI, Rails, Vue.js, Qdrant vector database, and OpenAI.
 
 ## 🚀 Quick Start
 
@@ -8,11 +8,13 @@ A monorepo containing a RAG (Retrieval-Augmented Generation) application that pr
 
 This is a monorepo containing multiple applications and packages:
 
-- **apps/ai-api/**: FastAPI backend service (currently active)
-- **apps/web-rails/**: Rails gateway (placeholder for future development)
-- **apps/hosted-chat/**: Vue full-page app (placeholder for future development)
-- **apps/widget-embed/**: Vue iframe app (placeholder for future development)
-- **packages/**: Shared libraries and components (placeholders for future development)
+- **apps/ai-api/**: FastAPI backend service for RAG processing
+- **apps/web-rails/**: Rails API gateway with authentication and tenant management
+- **apps/hosted-chat/**: Vue.js full-page chat application
+- **apps/admin-dashboard/**: Vue.js admin interface for platform management
+- **apps/tenant-dashboard/**: Vue.js interface for tenant users
+- **apps/widget-embed/**: Vue.js embeddable chat widget
+- **packages/**: Shared libraries and components
 
 ### Prerequisites
 
@@ -127,7 +129,7 @@ curl -X POST http://localhost:8000/ingest \
 ## 🏗️ Monorepo Structure
 
 ```
-notsofaqs/
+askaway/
 ├── apps/
 │   ├── ai-api/                  # FastAPI Backend API
 │   │   ├── src/
@@ -148,16 +150,17 @@ notsofaqs/
 │   │   ├── Dockerfile
 │   │   ├── pyproject.toml
 │   │   └── poetry.lock
-│   ├── web-rails/               # Rails gateway (placeholder)
-│   ├── hosted-chat/             # Vue full-page app (placeholder)
-│   └── widget-embed/            # Vue iframe app (placeholder)
+│   ├── web-rails/               # Rails API gateway
+│   ├── hosted-chat/             # Vue.js full-page chat
+│   ├── admin-dashboard/         # Vue.js admin interface
+│   ├── tenant-dashboard/        # Vue.js tenant interface
+│   └── widget-embed/            # Vue.js embeddable widget
 ├── packages/
-│   ├── widget-loader/           # Plain JS loader (placeholder)
-│   ├── ui/                      # Shared UI components (placeholder)
-│   ├── ts-types/                # Shared TS types (placeholder)
-│   └── js-sdk/                  # Optional SDK (placeholder)
-├── frontend/                    # Simple HTML frontend
-│   └── index.html
+│   ├── widget-loader/           # Plain JS loader
+│   ├── ui/                      # Shared UI components
+│   ├── ts-types/                # Shared TS types
+│   └── js-sdk/                  # Optional SDK
+├── scripts/                     # Development and build scripts
 ├── docker-compose.yml
 ├── package.json                 # JS workspaces root
 ├── .gitignore

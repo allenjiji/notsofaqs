@@ -18,6 +18,7 @@ echo "📁 Project root: $PROJECT_ROOT"
 mkdir -p "$RAILS_DIR/public/admin-dashboard"
 mkdir -p "$RAILS_DIR/public/tenant-dashboard"
 mkdir -p "$RAILS_DIR/public/hosted-chat"
+mkdir -p "$RAILS_DIR/public/landing-page"
 
 # Build Admin Dashboard
 echo "📦 Building Admin Dashboard..."
@@ -51,5 +52,16 @@ echo "✅ Hosted Chat built successfully"
 # Copy Hosted Chat to Rails public directory
 cp -r dist/* "$RAILS_DIR/public/hosted-chat/"
 echo "📁 Hosted Chat copied to Rails public directory"
+
+# Build Landing Page
+echo "📦 Building Landing Page..."
+cd "$PROJECT_ROOT/apps/landing-page"
+npm ci --production=false
+npm run build
+echo "✅ Landing Page built successfully"
+
+# Copy Landing Page to Rails public directory
+cp -r dist/* "$RAILS_DIR/public/landing-page/"
+echo "📁 Landing Page copied to Rails public directory"
 
 echo "🎉 All frontend applications built and deployed successfully!"

@@ -64,19 +64,19 @@ end
 
 # Create admin user
 admin_user = User.find_or_create_by!(email: 'admin@morethanfaqs.com') do |user|
-  user.password = 'password123'
   user.first_name = 'Admin'
   user.last_name = 'User'
   user.role = 'admin'
+  user.auth0_id = 'auth0|admin-user'
   user.active = true
 end
 
 # Create tenant user for demo
 demo_user = User.find_or_create_by!(email: 'demo@demo.com') do |user|
-  user.password = 'password123'
   user.first_name = 'Demo'
   user.last_name = 'User'
   user.role = 'tenant_user'
+  user.auth0_id = 'auth0|demo-user'
   user.active = true
   user.tenant = demo_tenant
 end

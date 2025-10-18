@@ -17,6 +17,7 @@ echo "📁 Project root: $PROJECT_ROOT"
 mkdir -p "$PROJECT_ROOT/apps/web-rails/public/admin-dashboard"
 mkdir -p "$PROJECT_ROOT/apps/web-rails/public/tenant-dashboard"
 mkdir -p "$PROJECT_ROOT/apps/web-rails/public/hosted-chat"
+mkdir -p "$PROJECT_ROOT/apps/web-rails/public/landing-page"
 
 # Build Admin Dashboard
 echo "📦 Building Admin Dashboard..."
@@ -51,9 +52,21 @@ echo "✅ Hosted Chat built successfully"
 cp -r dist/* "$PROJECT_ROOT/apps/web-rails/public/hosted-chat/"
 echo "📁 Hosted Chat copied to Rails public directory"
 
+# Build Landing Page
+echo "📦 Building Landing Page..."
+cd "$PROJECT_ROOT/apps/landing-page"
+npm install
+npm run build
+echo "✅ Landing Page built successfully"
+
+# Copy Landing Page to Rails public directory
+cp -r dist/* "$PROJECT_ROOT/apps/web-rails/public/landing-page/"
+echo "📁 Landing Page copied to Rails public directory"
+
 echo "🎉 All frontend applications built for local development!"
 echo ""
 echo "📋 Local development URLs:"
+echo "  - Landing Page: http://localhost:3000"
 echo "  - Admin Dashboard: http://admin.localhost.localdomain:3000"
 echo "  - Hosted Chat: http://demo.localhost.localdomain:3000/ask"
 echo "  - Tenant Dashboard: http://demo.localhost.localdomain:3000/ask/manage"

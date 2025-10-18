@@ -1,8 +1,8 @@
-# NotSoFAQs - AI Agent Context Guide
+# AskAway - AI Agent Context Guide
 
 ## Project Overview
 
-NotSoFAQs is a comprehensive RAG (Retrieval-Augmented Generation) platform that provides intelligent FAQ responses for multi-tenant organizations. The platform consists of multiple applications working together to deliver AI-powered customer support solutions.
+AskAway is a comprehensive RAG (Retrieval-Augmented Generation) platform that provides intelligent FAQ responses for multi-tenant organizations. The platform consists of multiple applications working together to deliver AI-powered customer support solutions.
 
 ## Architecture Overview
 
@@ -29,7 +29,7 @@ NotSoFAQs is a comprehensive RAG (Retrieval-Augmented Generation) platform that 
 
 ### Multi-Tenant Architecture
 - Tenant isolation with separate knowledge bases
-- Subdomain-based routing (`tenant.notsofaq.com`)
+- Subdomain-based routing (`tenant.getaskaway.com`)
 - API key-based authentication per tenant
 - Tenant-specific widget configurations
 

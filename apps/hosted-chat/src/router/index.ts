@@ -4,16 +4,12 @@ const router = createRouter({
   history: createWebHistory(),
   routes: [
     {
-      path: '/c/:tenant?',
+      path: '/',
       name: 'chat',
       component: () => import('@/views/ChatView.vue'),
-      props: route => ({
-        tenant: route.params.tenant || 'demo',
+      props: () => ({
+        tenant: 'demo', // Will be determined from subdomain
       }),
-    },
-    {
-      path: '/',
-      redirect: '/c/demo',
     },
   ],
 })

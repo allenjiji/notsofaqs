@@ -1,13 +1,7 @@
-version: "3.9"
-
-# Load environment variables from root .env file
-env_file:
-  - .env
-
 services:
   db:
     image: postgres:16
-    container_name: notsofaq-db
+    container_name: askaway-db
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -22,7 +16,7 @@ services:
 
   qdrant:
     image: qdrant/qdrant:latest
-    container_name: notsofaq-qdrant
+    container_name: askaway-qdrant
     ports: ["6333:6333"]
     volumes: ["qdrant_storage:/qdrant/storage"]
     environment:
@@ -39,7 +33,9 @@ services:
 
   ai:
     build: ./apps/ai-api
-    container_name: notsofaq-api
+    container_name: askaway-api
+    env_file:
+      - .env
     environment:
       OPENAI_API_KEY: ${OPENAI_API_KEY}
       QDRANT_URL: ${QDRANT_URL}
@@ -63,7 +59,9 @@ services:
 
   rails:
     build: ./apps/web-rails
-    container_name: notsofaq-rails
+    container_name: askaway-rails
+    env_file:
+      - .env
     environment:
       DATABASE_URL: ${DATABASE_URL}
       AI_BASE_URL: ${AI_BASE_URL}
@@ -91,8 +89,9 @@ services:
       - ./apps/admin-dashboard:/app/frontend-src/admin-dashboard
       - ./apps/tenant-dashboard:/app/frontend-src/tenant-dashboard
       - ./apps/hosted-chat:/app/frontend-src/hosted-chat
+      - ./apps/landing-page:/app/frontend-src/landing-page
     working_dir: /app
-    command: bash -lc "bundle install && bin/rails db:prepare && ./build-frontend.sh && bin/rails s -b 0.0.0.0"
+    command: bash -lc "bundle install && bin/rails s -b 0.0.0.0"
     depends_on:
       db:
         condition: service_healthy

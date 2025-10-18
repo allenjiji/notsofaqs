@@ -165,6 +165,7 @@ out/
 apps/web-rails/public/admin-dashboard/
 apps/web-rails/public/tenant-dashboard/
 apps/web-rails/public/hosted-chat/
+apps/web-rails/public/landing-page/
 
 # Rails log files
 apps/web-rails/log/

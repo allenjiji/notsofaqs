@@ -4,25 +4,39 @@ Rails.application.routes.draw do
   # Admin subdomain routes - serve admin dashboard
   constraints subdomain: 'admin' do
     get '*path', to: 'frontend#admin_dashboard', constraints: { path: /.*/ }
-    root 'frontend#admin_dashboard'
+    get '/', to: 'frontend#admin_dashboard'
   end
 
   # Tenant subdomain routes - serve hosted chat and tenant dashboard
-  constraints subdomain: /^(?!admin|www|api).*/ do
+  # Only match actual subdomains, not localhost
+  constraints subdomain: /^(?!admin|www|api|localhost).+/ do
     # Tenant dashboard routes
-    get 'ask/manage/*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
-    get 'ask/manage', to: 'frontend#tenant_dashboard'
+    get 'manage/*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
+    get 'manage', to: 'frontend#tenant_dashboard'
 
     # Hosted chat routes
-    get 'ask/*path', to: 'frontend#hosted_chat', constraints: { path: /.*/ }
     get 'ask', to: 'frontend#hosted_chat'
 
     # Default to hosted chat for tenant subdomains
-    root 'frontend#hosted_chat'
+    get '/', to: 'frontend#hosted_chat'
   end
 
-  # Main domain routes (getaskaway.com)
+  # Main domain routes (localhost and getaskaway.com)
   root 'frontend#landing'
+
+  # Landing page routes
+  get 'landing', to: 'frontend#landing'
+
+  # Static asset serving for frontend applications
+  get 'landing-page/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
+  get 'admin-dashboard/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
+  get 'tenant-dashboard/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
+  get 'hosted-chat/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
+
+  # Static assets (favicons, etc.) for frontend applications
+  get 'vite.svg', to: 'frontend#serve_static_asset'
+  get 'favicon.ico', to: 'frontend#serve_static_asset'
+  get 'robots.txt', to: 'frontend#serve_static_asset'
 
   # API routes (preserve all existing functionality)
   namespace :api do

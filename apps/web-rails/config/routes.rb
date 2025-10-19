@@ -38,6 +38,9 @@ Rails.application.routes.draw do
   get 'favicon.ico', to: 'frontend#serve_static_asset'
   get 'robots.txt', to: 'frontend#serve_static_asset'
 
+  # Health check endpoint for Railway
+  get '/up', to: 'api/v1/health#show'
+
   # API routes (preserve all existing functionality)
   namespace :api do
     namespace :v1 do

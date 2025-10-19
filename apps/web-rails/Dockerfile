@@ -5,4 +5,4 @@ COPY Gemfile Gemfile.lock* /app/
 RUN bundle install
 COPY . /app
 EXPOSE 3000
-CMD ["bash","-lc","bin/rails s -b 0.0.0.0 -p ${PORT}"]
+CMD ["./start.sh"]

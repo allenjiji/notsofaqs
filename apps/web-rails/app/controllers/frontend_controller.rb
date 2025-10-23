@@ -84,7 +84,13 @@ class FrontendController < ApplicationController
   def serve_tenant_dashboard_asset
     # Serve tenant dashboard assets from subdomain requests
     path_parts = request.path.split('/')
-    asset_path = path_parts[3..-1].join('/') # e.g., 'index-BVPVUphK.js' (skip 'manage/assets')
+    # For /assets/index-ByrqcNeG.js, we want path_parts[2..-1] to get 'index-ByrqcNeG.js'
+    # For /manage/assets/index-ByrqcNeG.js, we want path_parts[3..-1] to get 'index-ByrqcNeG.js'
+    if path_parts[1] == 'manage' && path_parts[2] == 'assets'
+      asset_path = path_parts[3..-1].join('/') # Skip 'manage/assets'
+    else
+      asset_path = path_parts[2..-1].join('/') # Skip 'assets'
+    end
 
     asset_file = Rails.root.join('public', 'tenant-dashboard', 'assets', asset_path)
 

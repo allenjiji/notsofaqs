@@ -15,8 +15,16 @@ class ApiClient {
   private client: AxiosInstance
 
   constructor() {
+    // Determine API base URL based on environment
+    let baseURL = import.meta.env.VITE_API_BASE_URL || 'https://getaskaway.com/api/v1'
+
+    // For subdomain routing, use the current host
+    if (window.location.hostname.includes('localhost') || window.location.hostname.includes('localdomain')) {
+      baseURL = `http://${window.location.hostname}:3000/api/v1`
+    }
+
     this.client = axios.create({
-      baseURL: import.meta.env.VITE_API_BASE_URL || 'https://getaskaway.com/api/v1',
+      baseURL,
       headers: {
         'Content-Type': 'application/json',
       },

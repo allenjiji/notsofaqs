@@ -5,6 +5,7 @@ import { resolve } from 'path'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [vue()],
+  base: '/manage/',
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
@@ -12,6 +13,10 @@ export default defineConfig({
   },
   server: {
     port: 5175,
-    host: '127.0.0.1',
+    host: '0.0.0.0',
+  },
+  build: {
+    outDir: '../web-rails/public/tenant-dashboard',
+    emptyOutDir: true,
   },
 })

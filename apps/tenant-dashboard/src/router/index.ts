@@ -47,6 +47,39 @@ const router = createRouter({
           component: () => import('@/views/OnboardingView.vue')
         }
       ]
+    },
+    {
+      path: '/manage',
+      name: 'ManageDashboard',
+      component: () => import('@/views/DashboardLayout.vue'),
+      meta: { requiresAuth: true },
+      children: [
+        {
+          path: '',
+          name: 'ManageDashboardHome',
+          component: () => import('@/views/DashboardView.vue')
+        },
+        {
+          path: 'kb-sources',
+          name: 'ManageKBSources',
+          component: () => import('@/views/KBSourcesView.vue')
+        },
+        {
+          path: 'kb-sources/add',
+          name: 'ManageAddKBSource',
+          component: () => import('@/views/AddKBSourceView.vue')
+        },
+        {
+          path: 'widget-config',
+          name: 'ManageWidgetConfig',
+          component: () => import('@/views/WidgetConfigView.vue')
+        },
+        {
+          path: 'onboarding',
+          name: 'ManageOnboarding',
+          component: () => import('@/views/OnboardingView.vue')
+        }
+      ]
     }
   ]
 })

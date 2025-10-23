@@ -97,9 +97,9 @@ const hostedChatUrl = computed(() => {
     return '#'
   }
 
-  // For development, use localhost with path parameter
+  // For development, use localhost with /ask path
   if (import.meta.env.DEV) {
-    return `http://localhost:5175/c/${tenantSlug}`
+    return `http://${tenantSlug}.localhost:3000/ask`
   }
 
           // For production, use the actual domain

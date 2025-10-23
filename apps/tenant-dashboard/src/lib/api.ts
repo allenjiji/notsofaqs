@@ -19,8 +19,10 @@ class ApiClient {
     let baseURL = import.meta.env.VITE_API_BASE_URL || 'https://getaskaway.com/api/v1'
 
     // For subdomain routing, use the current host
-    if (window.location.hostname.includes('localhost') || window.location.hostname.includes('localdomain')) {
+    if (window.location.hostname.includes('localhost')) {
       baseURL = `http://${window.location.hostname}:3000/api/v1`
+    } else if (window.location.hostname.includes('getaskaway.com')) {
+      baseURL = `https://${window.location.hostname}/api/v1`
     }
 
     this.client = axios.create({

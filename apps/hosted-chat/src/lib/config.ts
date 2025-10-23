@@ -65,7 +65,12 @@ export function getRuntimeConfig(): RuntimeConfig {
 
   // Use relative API path since the app is served from the same domain
   // Force relative path to avoid cross-origin issues with subdomains
-  const apiBase = '/api/v1'
+  let apiBase = '/api/v1'
+
+  // For production subdomains, use full URL to avoid CORS issues
+  if (window.location.hostname.includes('getaskaway.com')) {
+    apiBase = `https://${window.location.hostname}/api/v1`
+  }
 
   const config = {
     apiBase,

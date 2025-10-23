@@ -20,6 +20,8 @@ class ApiClient {
     // For subdomain routing, use the current host
     if (window.location.hostname.includes('localhost') || window.location.hostname.includes('localdomain')) {
       baseURL = `http://${window.location.hostname}:3000/api/v1`
+    } else if (window.location.hostname.includes('getaskaway.com')) {
+      baseURL = `https://${window.location.hostname}/api/v1`
     }
 
     this.client = axios.create({

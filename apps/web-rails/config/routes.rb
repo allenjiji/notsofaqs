@@ -80,7 +80,7 @@ Rails.application.routes.draw do
   # Frontend serving routes based on subdomain and path
 
   # Admin subdomain routes - serve admin dashboard
-  constraints ->(request) { request.host.match?(/^admin\.localhost/) } do
+  constraints ->(request) { request.host.match?(/^admin\.(localhost|getaskaway\.com)$/) } do
     # Admin dashboard asset routes (must come before the catch-all route)
     get 'assets/*path', to: 'frontend#serve_admin_dashboard_asset', constraints: { path: /.*/ }
 
@@ -90,8 +90,11 @@ Rails.application.routes.draw do
   end
 
   # Tenant subdomain routes - serve hosted chat and tenant dashboard
-  # Match subdomains like demo.localhost, acme.localhost, etc. but not admin.localhost
-  constraints ->(request) { request.host.match?(/^demo\.localhost/) } do
+  # Match subdomains like demo.localhost, demo.getaskaway.com, etc. but not admin subdomains
+  constraints ->(request) {
+    request.host.match?(/^demo\.localhost$/) ||
+    (request.host.match?(/^[^.]+\.getaskaway\.com$/) && !request.host.match?(/^admin\.getaskaway\.com$/))
+  } do
     # Asset routes (must come before the catch-all route)
     get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
     get 'assets/*path', to: 'frontend#serve_hosted_chat_asset', constraints: { path: /.*/ }
@@ -111,7 +114,11 @@ Rails.application.routes.draw do
   end
 
   # Main domain routes (localhost and getaskaway.com)
-  root 'frontend#landing'
+  constraints ->(request) {
+    request.host.match?(/^(localhost|getaskaway\.com)$/)
+  } do
+    root 'frontend#landing'
+  end
 
   # Landing page routes
   get 'landing', to: 'frontend#landing'

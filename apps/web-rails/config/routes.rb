@@ -89,12 +89,8 @@ Rails.application.routes.draw do
     get '/', to: 'frontend#admin_dashboard'
   end
 
-  # Tenant subdomain routes - serve hosted chat and tenant dashboard
-  # Match subdomains like demo.localhost, demo.getaskaway.com, etc. but not admin subdomains
-  constraints ->(request) {
-    request.host.match?(/^demo\.localhost$/) ||
-    (request.host.match?(/^[^.]+\.getaskaway\.com$/) && !request.host.match?(/^admin\.getaskaway\.com$/))
-  } do
+  # Demo subdomain routes (local development) - serve hosted chat by default
+  constraints ->(request) { request.host.match?(/^demo\.localhost$/) } do
     # Asset routes (must come before the catch-all route)
     get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
     get 'assets/*path', to: 'frontend#serve_hosted_chat_asset', constraints: { path: /.*/ }
@@ -109,8 +105,30 @@ Rails.application.routes.draw do
     # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
     get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
 
-    # Default to hosted chat for tenant subdomains
+    # Default to hosted chat for demo subdomain
     get '/', to: 'frontend#hosted_chat'
+  end
+
+  # Production tenant subdomain routes - serve tenant dashboard by default
+  constraints ->(request) {
+    request.host.match?(/^[^.]+\.getaskaway\.com$/) && !request.host.match?(/^admin\.getaskaway\.com$/)
+  } do
+    # Asset routes (must come before the catch-all route)
+    get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
+    get 'assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
+
+    # Tenant dashboard routes
+    get 'manage/*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
+    get 'manage', to: 'frontend#tenant_dashboard'
+
+    # Hosted chat routes
+    get 'ask', to: 'frontend#hosted_chat'
+
+    # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
+    get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
+
+    # Default to tenant dashboard for production tenant subdomains
+    get '/', to: 'frontend#tenant_dashboard'
   end
 
   # Main domain routes (localhost and getaskaway.com)

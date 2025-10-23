@@ -23,12 +23,12 @@ class Api::V1::TenantsController < ApplicationController
     # This enables clean URLs like /c/tenant without requiring API keys in the URL
     if pubkey.blank? || pubkey.start_with?('pub_')
       # Check if tenant is active and has at least one active API key
-      if @tenant.status == 'active' && @tenant.api_keys.active.exists?
+      if @tenant.status == 'active' && @tenant.api_keys.where(status: 'active').exists?
         render json: {
           valid: true,
           tenant_id: @tenant.id,
           tenant_slug: @tenant.slug,
-          api_key_id: @tenant.api_keys.active.first.id
+          api_key_id: @tenant.api_keys.where(status: 'active').first.id
         }
         return
       else

@@ -51,6 +51,96 @@ class FrontendController < ApplicationController
     end
   end
 
+  def serve_hosted_chat_asset
+    # Serve hosted chat assets from subdomain requests
+    path_parts = request.path.split('/')
+    asset_path = path_parts[2..-1].join('/') # e.g., 'index-BVPVUphK.js'
+
+    asset_file = Rails.root.join('public', 'hosted-chat', 'assets', asset_path)
+
+    if File.exist?(asset_file)
+      # Determine content type based on file extension
+      content_type = case File.extname(asset_file)
+      when '.css'
+        'text/css'
+      when '.js'
+        'application/javascript'
+      when '.png'
+        'image/png'
+      when '.jpg', '.jpeg'
+        'image/jpeg'
+      when '.svg'
+        'image/svg+xml'
+      else
+        'application/octet-stream'
+      end
+
+      send_file asset_file, type: content_type, disposition: 'inline'
+    else
+      render plain: 'Asset not found', status: :not_found
+    end
+  end
+
+  def serve_tenant_dashboard_asset
+    # Serve tenant dashboard assets from subdomain requests
+    path_parts = request.path.split('/')
+    asset_path = path_parts[3..-1].join('/') # e.g., 'index-BVPVUphK.js' (skip 'manage/assets')
+
+    asset_file = Rails.root.join('public', 'tenant-dashboard', 'assets', asset_path)
+
+    if File.exist?(asset_file)
+      # Determine content type based on file extension
+      content_type = case File.extname(asset_file)
+      when '.css'
+        'text/css'
+      when '.js'
+        'application/javascript'
+      when '.png'
+        'image/png'
+      when '.jpg', '.jpeg'
+        'image/jpeg'
+      when '.svg'
+        'image/svg+xml'
+      else
+        'application/octet-stream'
+      end
+
+      send_file asset_file, type: content_type, disposition: 'inline'
+    else
+      render plain: 'Asset not found', status: :not_found
+    end
+  end
+
+  def serve_admin_dashboard_asset
+    # Serve admin dashboard assets from admin subdomain requests
+    path_parts = request.path.split('/')
+    asset_path = path_parts[2..-1].join('/') # e.g., 'index-BVPVUphK.js'
+
+    asset_file = Rails.root.join('public', 'admin-dashboard', 'assets', asset_path)
+
+    if File.exist?(asset_file)
+      # Determine content type based on file extension
+      content_type = case File.extname(asset_file)
+      when '.css'
+        'text/css'
+      when '.js'
+        'application/javascript'
+      when '.png'
+        'image/png'
+      when '.jpg', '.jpeg'
+        'image/jpeg'
+      when '.svg'
+        'image/svg+xml'
+      else
+        'application/octet-stream'
+      end
+
+      send_file asset_file, type: content_type, disposition: 'inline'
+    else
+      render plain: 'Asset not found', status: :not_found
+    end
+  end
+
   def serve_static_asset
     # Serve static assets like favicons, robots.txt, etc.
     filename = request.path[1..-1] # Remove leading slash
@@ -88,20 +178,13 @@ class FrontendController < ApplicationController
   private
 
   def serve_frontend(app_name)
-    # Try to serve the built frontend application
     frontend_path = Rails.root.join('public', app_name, 'index.html')
 
     if File.exist?(frontend_path)
-      # Read the HTML content and fix asset paths
-      html_content = File.read(frontend_path)
-
-      # Replace asset paths to include the app name prefix
-      html_content = html_content.gsub('/assets/', "/#{app_name}/assets/")
-
-      render html: html_content.html_safe, layout: false
+      # Just serve the file directly - no gsub!
+      render html: File.read(frontend_path).html_safe, layout: false
     else
-      # Fallback: serve a simple message indicating the frontend needs to be built
-      render plain: "#{app_name.humanize} is being built. Please check back later.", status: :service_unavailable
+      render plain: "#{app_name.humanize} is being built.", status: :service_unavailable
     end
   end
 end

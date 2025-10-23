@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
   plugins: [vue()],
+  base: '/landing-page/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets'
@@ -12,4 +13,3 @@ export default defineConfig({
     host: true
   }
 })
-

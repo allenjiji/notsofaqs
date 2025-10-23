@@ -9,7 +9,7 @@ echo "🚀 Building frontend applications for Railway deployment..."
 
 # Get the Rails app directory
 RAILS_DIR="$(pwd)"
-PROJECT_ROOT="$(dirname "$RAILS_DIR")"
+PROJECT_ROOT="$(dirname "$(dirname "$RAILS_DIR")")"
 
 echo "📁 Rails directory: $RAILS_DIR"
 echo "📁 Project root: $PROJECT_ROOT"

@@ -1,21 +1,110 @@
 Rails.application.routes.draw do
+  # API routes (must come before frontend routes to avoid conflicts)
+  namespace :api do
+    namespace :v1 do
+      # Webhook endpoints
+      post 'webhooks/neetoform', to: 'webhooks#neetoform'
+      # Health check endpoint
+      get :health, to: 'health#show'
+
+      # Public endpoints (no authentication required)
+      resources :kb_sources, only: [:index, :create, :destroy] do
+        member do
+          post :reingest
+        end
+      end
+
+            # Tenant endpoints (public)
+            get 'tenants/:id/validate', to: 'tenants#validate'
+            get 'tenants/:id', to: 'tenants#show'
+
+            # Chat endpoints (public)
+            post 'chat/query', to: 'chat#query'
+            get 'chat/conversation', to: 'chat#conversation'
+
+            # Widget config endpoints (public)
+            get 'widget_config', to: 'widget_configs#show'
+            patch 'widget_config', to: 'widget_configs#update'
+
+      # Auth endpoints
+      post 'auth/login', to: 'auth#login'
+      get 'auth/callback', to: 'auth#callback'
+      post 'auth/register', to: 'auth#register'
+      post 'auth/refresh', to: 'auth#refresh'
+      post 'auth/logout', to: 'auth#logout'
+      get 'auth/me', to: 'auth#me'
+
+      # Tenant dashboard endpoints (authenticated)
+      namespace :tenant_dashboard do
+        get 'dashboard', to: 'dashboard#show'
+        resources :kb_sources, only: [:index, :create, :destroy, :show] do
+          member do
+            post :reingest
+          end
+        end
+        get 'widget_config', to: 'widget_config#show'
+        patch 'widget_config', to: 'widget_config#update'
+        get 'conversations', to: 'conversations#index'
+        get 'conversations/:id', to: 'conversations#show'
+        get 'analytics/dashboard', to: 'analytics#dashboard'
+        get 'analytics/conversations', to: 'analytics#conversations'
+        get 'analytics/messages', to: 'analytics#messages'
+      end
+
+      # Admin endpoints (authenticated)
+      namespace :admin do
+        resources :tenants, only: [:index, :show, :create, :update, :destroy] do
+          member do
+            get :validate_slug
+          end
+          resources :api_keys, only: [:index, :show, :create, :update, :destroy] do
+            member do
+              post :regenerate
+            end
+          end
+          resources :conversations, only: [:index, :show, :create, :update, :destroy] do
+            collection do
+              get :export
+            end
+          end
+          get 'analytics/dashboard', to: 'analytics#dashboard'
+          get 'analytics/conversations', to: 'analytics#conversations'
+          get 'analytics/messages', to: 'analytics#messages'
+          get 'qdrant-auth', to: 'qdrant#auth'
+          get 'qdrant-status', to: 'qdrant#status'
+        end
+      end
+    end
+  end
+
   # Frontend serving routes based on subdomain and path
 
   # Admin subdomain routes - serve admin dashboard
-  constraints subdomain: 'admin' do
+  constraints ->(request) { request.host.match?(/^admin\.localhost/) } do
+    # Admin dashboard asset routes (must come before the catch-all route)
+    get 'assets/*path', to: 'frontend#serve_admin_dashboard_asset', constraints: { path: /.*/ }
+
+    # Admin dashboard routes
     get '*path', to: 'frontend#admin_dashboard', constraints: { path: /.*/ }
     get '/', to: 'frontend#admin_dashboard'
   end
 
   # Tenant subdomain routes - serve hosted chat and tenant dashboard
-  # Only match actual subdomains, not localhost
-  constraints subdomain: /^(?!admin|www|api|localhost).+/ do
+  # Match subdomains like demo.localhost, acme.localhost, etc. but not admin.localhost
+  constraints ->(request) { request.host.match?(/^demo\.localhost/) } do
+    # Asset routes (must come before the catch-all route)
+    get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
+    get 'assets/*path', to: 'frontend#serve_hosted_chat_asset', constraints: { path: /.*/ }
+
     # Tenant dashboard routes
     get 'manage/*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
     get 'manage', to: 'frontend#tenant_dashboard'
 
     # Hosted chat routes
     get 'ask', to: 'frontend#hosted_chat'
+
+    # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
+    get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
 
     # Default to hosted chat for tenant subdomains
     get '/', to: 'frontend#hosted_chat'
@@ -33,6 +122,11 @@ Rails.application.routes.draw do
   get 'tenant-dashboard/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
   get 'hosted-chat/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
 
+  # Hosted chat routes for main domain
+  constraints ->(request) { request.host.match?(/^localhost$/) } do
+    get 'assets/*path', to: 'frontend#serve_hosted_chat_asset', constraints: { path: /.*/ }
+  end
+
   # Static assets (favicons, etc.) for frontend applications
   get 'vite.svg', to: 'frontend#serve_static_asset'
   get 'favicon.ico', to: 'frontend#serve_static_asset'
@@ -40,82 +134,4 @@ Rails.application.routes.draw do
 
   # Health check endpoint for Railway
   get '/up', to: 'api/v1/health#show'
-
-  # API routes (preserve all existing functionality)
-  namespace :api do
-    namespace :v1 do
-      # Webhook endpoints
-      post 'webhooks/neetoform', to: 'webhooks#neetoform'
-      # Health check endpoint
-      get :health, to: 'health#show'
-
-      # Public endpoints (no authentication required)
-      resources :kb_sources, only: [:index, :create, :destroy] do
-        post :ingest, on: :member
-      end
-
-      resource :widget_config, only: [:show, :update]
-      post "chat/query", to: "chat#query"
-      get "chat/conversation/:session_id", to: "chat#conversation"
-
-      # Tenant management endpoints
-      resources :tenants, only: [:show] do
-        member do
-          get :validate
-        end
-      end
-
-      # Authentication endpoints
-      namespace :auth do
-        post :login
-        get :callback
-        post :register
-        post :refresh
-        post :logout
-        get :me
-      end
-
-      # Admin endpoints (authentication required)
-      namespace :admin do
-        resources :tenants do
-          member do
-            get :validate_slug
-          end
-
-          resources :api_keys do
-            member do
-              post :regenerate
-            end
-          end
-
-          resources :conversations do
-            collection do
-              get :export
-            end
-          end
-
-          get 'analytics/dashboard', to: 'analytics#dashboard'
-          get 'analytics/conversations', to: 'analytics#conversations'
-          get 'analytics/messages', to: 'analytics#messages'
-
-          # Qdrant management endpoints
-          get 'qdrant-auth', to: 'qdrant#auth'
-          get 'qdrant-status', to: 'qdrant#status'
-        end
-      end
-
-      # Tenant Dashboard endpoints (for tenant users)
-      namespace :tenant_dashboard do
-        get 'dashboard', to: 'dashboard#show'
-
-        resources :kb_sources, only: [:index, :create, :destroy] do
-          post :ingest, on: :member
-        end
-
-        resource :widget_config, only: [:show, :update] do
-          get :installation, on: :member
-        end
-      end
-    end
-  end
 end

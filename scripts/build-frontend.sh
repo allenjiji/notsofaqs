@@ -15,6 +15,7 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 mkdir -p "$PROJECT_ROOT/apps/web-rails/public/admin-dashboard"
 mkdir -p "$PROJECT_ROOT/apps/web-rails/public/tenant-dashboard"
 mkdir -p "$PROJECT_ROOT/apps/web-rails/public/hosted-chat"
+mkdir -p "$PROJECT_ROOT/apps/web-rails/public/landing-page"
 
 # Build Admin Dashboard
 echo "📦 Building Admin Dashboard..."
@@ -48,6 +49,17 @@ echo "✅ Hosted Chat built successfully"
 # Copy Hosted Chat to Rails public directory
 cp -r dist/* "$PROJECT_ROOT/apps/web-rails/public/hosted-chat/"
 echo "📁 Hosted Chat copied to Rails public directory"
+
+# Build Landing Page
+echo "📦 Building Landing Page..."
+cd "$PROJECT_ROOT/apps/landing-page"
+npm ci
+npm run build
+echo "✅ Landing Page built successfully"
+
+# Copy Landing Page to Rails public directory
+cp -r dist/* "$PROJECT_ROOT/apps/web-rails/public/landing-page/"
+echo "📁 Landing Page copied to Rails public directory"
 
 echo "🎉 All frontend applications built and deployed successfully!"
 echo ""

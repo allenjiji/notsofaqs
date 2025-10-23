@@ -95,6 +95,9 @@ Rails.application.routes.draw do
     get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
     get 'assets/*path', to: 'frontend#serve_hosted_chat_asset', constraints: { path: /.*/ }
 
+    # Default to hosted chat for demo subdomain (must come before catch-all)
+    get '/', to: 'frontend#hosted_chat'
+
     # Tenant dashboard routes
     get 'manage/*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
     get 'manage', to: 'frontend#tenant_dashboard'
@@ -104,9 +107,6 @@ Rails.application.routes.draw do
 
     # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
     get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
-
-    # Default to hosted chat for demo subdomain
-    get '/', to: 'frontend#hosted_chat'
   end
 
   # Production tenant subdomain routes - serve tenant dashboard by default

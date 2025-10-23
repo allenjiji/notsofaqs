@@ -51,7 +51,6 @@ export const useChatStore = defineStore('chat', () => {
         messages.value = conversation.messages
       }
     } catch (err) {
-      console.log('No existing conversation found')
     }
   }
 

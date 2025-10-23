@@ -5,6 +5,11 @@ import { resolve } from 'path'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [vue()],
+  base: '/',
+  build: {
+    outDir: '../web-rails/public/hosted-chat',
+    emptyOutDir: true
+  },
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),

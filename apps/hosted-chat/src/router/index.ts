@@ -11,6 +11,14 @@ const router = createRouter({
         tenant: 'demo', // Will be determined from subdomain
       }),
     },
+    {
+      path: '/ask',
+      name: 'ask',
+      component: () => import('@/views/ChatView.vue'),
+      props: () => ({
+        tenant: 'demo', // Will be determined from subdomain
+      }),
+    },
   ],
 })
 

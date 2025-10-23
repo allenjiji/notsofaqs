@@ -64,7 +64,8 @@ export function getRuntimeConfig(): RuntimeConfig {
   const tenant = urlParams.tenant || tenantFromUrl || ENV_CONFIG.DEFAULT_TENANT
 
   // Use relative API path since the app is served from the same domain
-  const apiBase = ENV_CONFIG.API_BASE_URL || '/api/v1'
+  // Force relative path to avoid cross-origin issues with subdomains
+  const apiBase = '/api/v1'
 
   const config = {
     apiBase,
@@ -73,9 +74,6 @@ export function getRuntimeConfig(): RuntimeConfig {
     mock: urlParams.mock,
   }
 
-  // Debug logging
-  console.log('Runtime config:', config)
-  console.log('ENV_CONFIG.API_BASE_URL:', ENV_CONFIG.API_BASE_URL)
 
   return config
 }
@@ -87,9 +85,9 @@ export function extractTenantFromUrl(): string | null {
   const url = window.location.href
   const hostname = window.location.hostname
 
-  // Priority 1: Try localhost.localdomain subdomain pattern (development)
-  if (hostname.includes('.localhost.localdomain')) {
-    const subdomain = hostname.split('.localhost.localdomain')[0]
+  // Priority 1: Try localhost subdomain pattern (development)
+  if (hostname.includes('.localhost')) {
+    const subdomain = hostname.split('.localhost')[0]
     if (subdomain && subdomain !== 'www' && subdomain !== 'localhost') {
       return subdomain
     }

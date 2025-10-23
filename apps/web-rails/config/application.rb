@@ -46,6 +46,7 @@ module WebRails
     config.cache_store = :solid_cache_store
 
     # Add tenant resolver middleware
-    # config.middleware.use 'TenantResolver'
+    require_relative '../app/middleware/tenant_resolver'
+    config.middleware.use TenantResolver
   end
 end

@@ -42,7 +42,13 @@ class TenantResolver
   end
 
   def extract_from_subdomain(host)
-    # Handle localhost.localdomain subdomains (development)
+    # Handle localhost subdomains (development)
+    if host.include?('.localhost')
+      subdomain = host.split('.localhost').first
+      return subdomain if subdomain.present? && subdomain != 'www'
+    end
+
+    # Handle localhost.localdomain subdomains (legacy development)
     if host.include?('.localhost.localdomain')
       subdomain = host.split('.localhost.localdomain').first
       return subdomain if subdomain.present? && subdomain != 'www'

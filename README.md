@@ -310,4 +310,4 @@ docker-compose down
 http://localhost:3000
 
 **Access API docs:**
-http://localhost:8000/docs
+http://localhost:8000/docs# Railway deployment trigger Thu Oct 23 23:40:00 IST 2025

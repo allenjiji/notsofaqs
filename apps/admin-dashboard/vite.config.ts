@@ -5,6 +5,7 @@ import { resolve } from 'path'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [vue()],
+  base: '/',
   resolve: {
     alias: {
       '@': resolve(__dirname, 'src'),
@@ -15,7 +16,8 @@ export default defineConfig({
     port: 5174,
   },
   build: {
-    outDir: 'dist',
+    outDir: '../web-rails/public/admin-dashboard',
+    emptyOutDir: true,
     sourcemap: true,
   },
 })

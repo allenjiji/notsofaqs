@@ -1,9 +1,6 @@
-# Dependencies
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
+# =============================================================================
+# VUE.JS / VITE BUILD ARTIFACTS
+# =============================================================================
 
 # Build outputs
 dist/
@@ -11,8 +8,35 @@ dist-ssr/
 build/
 out/
 
+# Vite cache
+.vite/
+.vite-cache/
+
 # TypeScript build cache
 *.tsbuildinfo
+
+# =============================================================================
+# NODE.JS
+# =============================================================================
+
+# Node modules
+node_modules/
+
+# npm/yarn logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# =============================================================================
+# ENVIRONMENT FILES
+# =============================================================================
 
 # Environment variables
 .env
@@ -21,15 +45,37 @@ out/
 .env.test.local
 .env.production.local
 
-# IDE files
-.vscode/
-.idea/
-*.swp
-*.swo
+# =============================================================================
+# IDE & EDITOR FILES
+# =============================================================================
 
-# OS generated files
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# =============================================================================
+# OS GENERATED FILES
+# =============================================================================
+
+# macOS
 .DS_Store
 .DS_Store?
 ._*
-Thumbs.db
 
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*

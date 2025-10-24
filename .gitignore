@@ -154,8 +154,25 @@ dist-ssr/
 build/
 out/
 
+# Frontend build artifacts (Vite/Vue.js)
+**/dist/
+**/dist-ssr/
+**/build/
+**/out/
+
+# Vite cache
+**/.vite/
+**/.vite-cache/
+
 # TypeScript build cache
 *.tsbuildinfo
+**/*.tsbuildinfo
+
+# Frontend asset files with hashes
+**/assets/*.js
+**/assets/*.css
+**/assets/*.js.map
+**/assets/*.css.map
 
 # =============================================================================
 # RAILS SPECIFIC

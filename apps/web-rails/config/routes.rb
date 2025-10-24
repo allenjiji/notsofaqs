@@ -114,6 +114,28 @@ Rails.application.routes.draw do
     get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
   end
 
+  # Localhost tenant subdomain routes (local development) - serve hosted chat by default
+  constraints ->(request) {
+    request.host.match?(/^[^.]+\.localhost$/) && !request.host.match?(/^(demo|admin)\.localhost$/)
+  } do
+    # Asset routes (must come before the catch-all route)
+    get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
+    get 'assets/*path', to: 'frontend#serve_hosted_chat_asset', constraints: { path: /.*/ }
+
+    # Tenant dashboard routes (authenticated)
+    get 'manage/*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
+    get 'manage', to: 'frontend#tenant_dashboard'
+
+    # Hosted chat routes (public)
+    get 'ask', to: 'frontend#hosted_chat'
+
+    # Default to hosted chat for tenant subdomains
+    get '/', to: 'frontend#hosted_chat'
+
+    # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
+    get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
+  end
+
   # Production tenant subdomain routes - serve tenant dashboard by default
   constraints ->(request) {
     request.host.match?(/^[^.]+\.getaskaway\.com$/) && !request.host.match?(/^admin\.getaskaway\.com$/)

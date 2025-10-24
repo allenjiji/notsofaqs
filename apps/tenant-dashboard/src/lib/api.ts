@@ -16,14 +16,32 @@ class ApiClient {
 
   constructor() {
     // Determine API base URL based on environment
-    let baseURL = import.meta.env.VITE_API_BASE_URL || 'https://getaskaway.com/api/v1'
+    let baseURL: string
 
-    // For subdomain routing, use the current host
-    if (window.location.hostname.includes('localhost')) {
+    // Priority 1: Use explicit environment variable if set
+    if (import.meta.env.VITE_API_BASE_URL) {
+      baseURL = import.meta.env.VITE_API_BASE_URL
+    }
+    // Priority 2: For localhost development
+    else if (window.location.hostname.includes('localhost')) {
       baseURL = `http://${window.location.hostname}:3000/api/v1`
-    } else if (window.location.hostname.includes('getaskaway.com')) {
+    }
+    // Priority 3: For production getaskaway.com subdomains
+    else if (window.location.hostname.includes('getaskaway.com')) {
       baseURL = `https://${window.location.hostname}/api/v1`
     }
+    // Priority 4: Default fallback
+    else {
+      baseURL = 'https://getaskaway.com/api/v1'
+    }
+
+    // Debug logging for troubleshooting
+    console.log('API Client Configuration:', {
+      hostname: window.location.hostname,
+      viteApiBaseUrl: import.meta.env.VITE_API_BASE_URL,
+      resolvedBaseUrl: baseURL,
+      isDev: import.meta.env.DEV
+    })
 
     this.client = axios.create({
       baseURL,

@@ -58,6 +58,9 @@ Rails.application.routes.draw do
 
       # Admin endpoints (authenticated)
       namespace :admin do
+        # Platform-wide analytics
+        get 'platform/analytics', to: 'platform_analytics#show'
+
         resources :tenants, only: [:index, :show, :create, :update, :destroy] do
           member do
             get :validate_slug
@@ -85,7 +88,14 @@ Rails.application.routes.draw do
   # Frontend serving routes based on subdomain and path
 
   # Admin subdomain routes - serve admin dashboard
-  constraints ->(request) { request.host.match?(/^admin\.(localhost|getaskaway\.com)$/) } do
+  constraints ->(request) {
+    # Use hardcoded domains for route constraints to avoid loading issues
+    if Rails.env.development?
+      request.host.match?(/^admin\.localhost$/)
+    else
+      request.host.match?(/^admin\.getaskaway\.com$/)
+    end
+  } do
     # Admin dashboard asset routes (must come before the catch-all route)
     get 'assets/*path', to: 'frontend#serve_admin_dashboard_asset', constraints: { path: /.*/ }
 
@@ -94,7 +104,7 @@ Rails.application.routes.draw do
     get '/', to: 'frontend#admin_dashboard'
   end
 
-  # Demo subdomain routes (local development) - serve hosted chat by default
+  # Demo subdomain routes (local development) - redirect to /ask by default
   constraints ->(request) { request.host.match?(/^demo\.localhost$/) } do
     # Asset routes (must come before the catch-all route)
     get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
@@ -107,8 +117,8 @@ Rails.application.routes.draw do
     # Hosted chat routes (public)
     get 'ask', to: 'frontend#hosted_chat'
 
-    # Default to hosted chat for demo subdomain
-    get '/', to: 'frontend#hosted_chat'
+    # Default redirect to /ask for demo subdomain
+    get '/', to: redirect('/ask')
 
     # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
     get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
@@ -138,7 +148,13 @@ Rails.application.routes.draw do
 
   # Production tenant subdomain routes - serve tenant dashboard by default
   constraints ->(request) {
-    request.host.match?(/^[^.]+\.getaskaway\.com$/) && !request.host.match?(/^admin\.getaskaway\.com$/)
+    if Rails.env.development?
+      request.host.match?(/^[^.]+\.localhost$/) &&
+      !request.host.match?(/^admin\.localhost$/)
+    else
+      request.host.match?(/^[^.]+\.getaskaway\.com$/) &&
+      !request.host.match?(/^admin\.getaskaway\.com$/)
+    end
   } do
     # Asset routes (must come before the catch-all route)
     get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
@@ -160,7 +176,11 @@ Rails.application.routes.draw do
 
   # Main domain routes (localhost and getaskaway.com)
   constraints ->(request) {
-    request.host.match?(/^(localhost|getaskaway\.com)$/)
+    if Rails.env.development?
+      request.host.match?(/^(localhost|localhost:3000)$/)
+    else
+      request.host.match?(/^getaskaway\.com$/)
+    end
   } do
     root 'frontend#landing'
 

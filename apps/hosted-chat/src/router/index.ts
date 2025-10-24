@@ -5,11 +5,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'chat',
-      component: () => import('@/views/ChatView.vue'),
-      props: () => ({
-        tenant: 'demo', // Will be determined from subdomain
-      }),
+      redirect: '/ask'
     },
     {
       path: '/ask',

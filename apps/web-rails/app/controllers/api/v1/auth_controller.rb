@@ -36,12 +36,8 @@ class AuthController < ApplicationController
           return
         end
 
-        # Ensure user has a tenant (create one if needed)
-        tenant = get_tenant_for_user(user)
-        unless tenant
-          render json: { error: 'Failed to assign tenant to user' }, status: :internal_server_error
-          return
-        end
+        # Check if user has a tenant (don't auto-create)
+        tenant = user.tenant
 
         # Generate our own JWT token
         token = generate_jwt_token(user)
@@ -198,20 +194,12 @@ class AuthController < ApplicationController
       end
 
       def get_tenant_for_user(user)
-        # For tenant_users, get their assigned tenant
+        # For tenant_users, get their assigned tenant (don't auto-create)
         if user.tenant_user?
-          tenant = user.tenant
-
-          # If user doesn't have a tenant, create one automatically
-          if tenant.nil?
-            tenant = create_tenant_for_user(user)
-          end
-
-          tenant
+          user.tenant
         elsif user.admin?
-          # For admins, get the first available tenant or create a default one
-          tenant = Tenant.first || create_default_tenant_for_admin(user)
-          tenant
+          # For admins, get the first available tenant
+          Tenant.first
         else
           nil
         end

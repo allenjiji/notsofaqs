@@ -31,18 +31,13 @@ module Api
           # For tenant_users, get their assigned tenant
           if current_user&.tenant_user?
             @tenant = current_user.tenant
-
-            # If user doesn't have a tenant, create one automatically
-            if @tenant.nil?
-              @tenant = create_tenant_for_user(current_user)
-            end
           elsif current_user&.admin?
             # For admins, we need to determine which tenant they're managing
-            # For now, let's create a default tenant or use the first available tenant
-            @tenant = Tenant.first || create_default_tenant_for_admin(current_user)
+            # For now, use the first available tenant
+            @tenant = Tenant.first
           end
 
-          render json: { error: 'Tenant not found' }, status: :not_found unless @tenant
+          render json: { error: 'Tenant not found. Please create an organization first.' }, status: :not_found unless @tenant
         end
 
         def create_tenant_for_user(user)

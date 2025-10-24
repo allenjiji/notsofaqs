@@ -34,6 +34,10 @@ Rails.application.routes.draw do
       post 'auth/logout', to: 'auth#logout'
       get 'auth/me', to: 'auth#me'
 
+      # Tenant creation endpoints (authenticated)
+      post 'tenant_creation/create', to: 'tenant_creation#create'
+      get 'tenant_creation/validate_slug', to: 'tenant_creation#validate_slug'
+
       # Tenant dashboard endpoints (authenticated)
       namespace :tenant_dashboard do
         get 'dashboard', to: 'dashboard#show'
@@ -44,6 +48,7 @@ Rails.application.routes.draw do
         end
         get 'widget_config', to: 'widget_config#show'
         patch 'widget_config', to: 'widget_config#update'
+        get 'widget_config/installation', to: 'widget_config#installation'
         get 'conversations', to: 'conversations#index'
         get 'conversations/:id', to: 'conversations#show'
         get 'analytics/dashboard', to: 'analytics#dashboard'
@@ -95,15 +100,15 @@ Rails.application.routes.draw do
     get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
     get 'assets/*path', to: 'frontend#serve_hosted_chat_asset', constraints: { path: /.*/ }
 
-    # Default to hosted chat for demo subdomain (must come before catch-all)
-    get '/', to: 'frontend#hosted_chat'
-
-    # Tenant dashboard routes
+    # Tenant dashboard routes (authenticated)
     get 'manage/*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
     get 'manage', to: 'frontend#tenant_dashboard'
 
-    # Hosted chat routes
+    # Hosted chat routes (public)
     get 'ask', to: 'frontend#hosted_chat'
+
+    # Default to hosted chat for demo subdomain
+    get '/', to: 'frontend#hosted_chat'
 
     # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
     get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
@@ -136,6 +141,10 @@ Rails.application.routes.draw do
     request.host.match?(/^(localhost|getaskaway\.com)$/)
   } do
     root 'frontend#landing'
+
+    # Tenant creation flow
+    get 'create-app', to: 'frontend#tenant_creation'
+    get 'callback', to: 'frontend#tenant_creation'
   end
 
   # Landing page routes
@@ -146,6 +155,7 @@ Rails.application.routes.draw do
   get 'admin-dashboard/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
   get 'tenant-dashboard/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
   get 'hosted-chat/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
+  get 'tenant-creation/assets/*path', to: 'frontend#serve_asset', constraints: { path: /.*/ }
 
   # Hosted chat routes for main domain
   constraints ->(request) { request.host.match?(/^localhost$/) } do

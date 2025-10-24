@@ -20,6 +20,10 @@ class FrontendController < ApplicationController
     serve_frontend('landing-page')
   end
 
+  def tenant_creation
+    serve_frontend('tenant-creation')
+  end
+
   def serve_asset
     # Extract app name and asset path from the request
     path_parts = request.path.split('/')
@@ -54,7 +58,13 @@ class FrontendController < ApplicationController
   def serve_hosted_chat_asset
     # Serve hosted chat assets from subdomain requests
     path_parts = request.path.split('/')
-    asset_path = path_parts[2..-1].join('/') # e.g., 'index-BVPVUphK.js'
+    # For /assets/index-ByrqcNeG.js, we want path_parts[2..-1] to get 'index-ByrqcNeG.js'
+    # For /ask/assets/index-ByrqcNeG.js, we want path_parts[3..-1] to get 'index-ByrqcNeG.js'
+    if path_parts[1] == 'ask' && path_parts[2] == 'assets'
+      asset_path = path_parts[3..-1].join('/') # Skip 'ask/assets'
+    else
+      asset_path = path_parts[2..-1].join('/') # Skip 'assets'
+    end
 
     asset_file = Rails.root.join('public', 'hosted-chat', 'assets', asset_path)
 

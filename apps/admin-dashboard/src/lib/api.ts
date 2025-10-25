@@ -198,6 +198,27 @@ class ApiClient {
     const response = await this.client.get(`/admin/tenants/${tenantId}/analytics/messages`)
     return response.data
   }
+
+  // Platform analytics endpoints
+  async getPlatformAnalytics(dateRange?: { from_date?: string; to_date?: string }): Promise<any> {
+    const params = new URLSearchParams()
+    if (dateRange?.from_date) params.append('from_date', dateRange.from_date)
+    if (dateRange?.to_date) params.append('to_date', dateRange.to_date)
+
+    const response = await this.client.get(`/admin/platform/analytics?${params.toString()}`)
+    return response.data
+  }
+
+  // Enhanced tenant analytics with date range support
+  async getTenantAnalytics(tenantId: number, dateRange?: { from_date?: string; to_date?: string }): Promise<any> {
+    const params = new URLSearchParams()
+    if (dateRange?.from_date) params.append('from_date', dateRange.from_date)
+    if (dateRange?.to_date) params.append('to_date', dateRange.to_date)
+
+    const response = await this.client.get(`/admin/tenants/${tenantId}/analytics/dashboard?${params.toString()}`)
+    return response.data
+  }
 }
 
 export const api = new ApiClient()
+export const analyticsApi = api

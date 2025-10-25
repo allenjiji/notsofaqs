@@ -67,8 +67,8 @@
             </div>
           </div>
           <div class="ml-4">
-            <p class="text-sm font-medium text-gray-500">Active API Keys</p>
-            <p class="text-2xl font-semibold text-gray-900">{{ stats.activeApiKeys }}</p>
+            <p class="text-sm font-medium text-gray-500">Total Users</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ stats.totalUsers }}</p>
           </div>
         </div>
       </Card>
@@ -108,7 +108,7 @@
             </div>
             <div class="ml-4">
               <p class="text-sm font-medium text-gray-900">{{ tenant.name }}</p>
-              <p class="text-sm text-gray-500">{{ tenant.slug }}.morethanfaqs.com</p>
+              <p class="text-sm text-gray-500">{{ tenant.slug }}.getaskaway.com</p>
             </div>
           </div>
           <div class="text-right">
@@ -125,6 +125,7 @@
 import { ref, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useTenantsStore } from '@/stores/tenants'
+import { useAnalyticsStore } from '@/stores/analytics'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
 import { formatDate } from '@/lib/utils'
@@ -132,13 +133,14 @@ import type { Tenant } from '@/types'
 
 const authStore = useAuthStore()
 const tenantsStore = useTenantsStore()
+const analyticsStore = useAnalyticsStore()
 
 const loading = ref(false)
 const stats = ref({
   totalTenants: 0,
   totalConversations: 0,
   totalKBSources: 0,
-  activeApiKeys: 0
+  totalUsers: 0
 })
 
 const recentTenants = ref<Tenant[]>([])
@@ -150,16 +152,30 @@ onMounted(async () => {
 async function loadDashboardData() {
   loading.value = true
   try {
+    // Load platform analytics
+    await analyticsStore.fetchPlatformAnalytics()
+    const platformData = analyticsStore.platformAnalytics
+
     // Load recent tenants
     await tenantsStore.fetchTenants(1, 5)
     recentTenants.value = tenantsStore.tenants
 
-    // Calculate stats
-    stats.value = {
-      totalTenants: tenantsStore.pagination.total_count,
-      totalConversations: tenantsStore.tenants.reduce((sum, tenant) => sum + tenant.conversations_count, 0),
-      totalKBSources: tenantsStore.tenants.reduce((sum, tenant) => sum + tenant.kb_sources_count, 0),
-      activeApiKeys: tenantsStore.tenants.reduce((sum, tenant) => sum + tenant.api_keys_count, 0)
+    // Use platform analytics for stats
+    if (platformData) {
+      stats.value = {
+        totalTenants: platformData.overview.total_tenants,
+        totalConversations: platformData.overview.total_conversations,
+        totalKBSources: platformData.overview.total_kb_sources,
+        totalUsers: platformData.overview.total_users
+      }
+    } else {
+      // Fallback to calculated stats
+      stats.value = {
+        totalTenants: tenantsStore.pagination.total_count,
+        totalConversations: tenantsStore.tenants.reduce((sum, tenant) => sum + tenant.conversations_count, 0),
+        totalKBSources: tenantsStore.tenants.reduce((sum, tenant) => sum + tenant.kb_sources_count, 0),
+        totalUsers: 0
+      }
     }
   } catch (error) {
     console.error('Error loading dashboard data:', error)

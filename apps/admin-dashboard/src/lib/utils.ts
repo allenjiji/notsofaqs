@@ -92,7 +92,8 @@ export function validateSlug(slug: string): { valid: boolean; message?: string }
     return { valid: false, message: 'Slug cannot start or end with a hyphen' }
   }
 
-  const reserved = ['www', 'api', 'app', 'platform', 'dashboard', 'admin', 'support', 'help', 'blog', 'docs']
+  // Check against reserved subdomains
+  const reserved = ['admin', 'www', 'api']
   if (reserved.includes(slug)) {
     return { valid: false, message: 'This slug is reserved' }
   }

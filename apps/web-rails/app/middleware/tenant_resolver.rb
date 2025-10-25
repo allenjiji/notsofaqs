@@ -42,37 +42,40 @@ class TenantResolver
   end
 
   def extract_from_subdomain(host)
+    # Define reserved subdomains locally to avoid loading issues
+    reserved_subdomains = ['admin', 'www', 'api']
+
     # Handle localhost subdomains (development)
     if host.include?('.localhost')
       subdomain = host.split('.localhost').first
-      return subdomain if subdomain.present? && subdomain != 'www'
+      return subdomain if subdomain.present? && !reserved_subdomains.include?(subdomain)
     end
 
     # Handle localhost.localdomain subdomains (legacy development)
     if host.include?('.localhost.localdomain')
       subdomain = host.split('.localhost.localdomain').first
-      return subdomain if subdomain.present? && subdomain != 'www'
+      return subdomain if subdomain.present? && !reserved_subdomains.include?(subdomain)
     end
 
-    # Handle new production domain (e.g., tenant.getaskaway.com)
+    # Handle production domain (e.g., tenant.getaskaway.com)
     if host.include?('.getaskaway.com')
       subdomain = host.split('.getaskaway.com').first
-      return subdomain if subdomain.present? && subdomain != 'www'
+      return subdomain if subdomain.present? && !reserved_subdomains.include?(subdomain)
     end
 
     # Handle legacy production domains (e.g., tenant.notsofaq.com)
     if host.include?('.notsofaq.com')
       subdomain = host.split('.notsofaq.com').first
-      return subdomain if subdomain.present? && subdomain != 'www'
+      return subdomain if subdomain.present? && !reserved_subdomains.include?(subdomain)
     end
 
     # Handle other domain patterns
     parts = host.split('.')
     return nil if parts.length < 2
 
-    # Skip common prefixes
+    # Skip reserved subdomains
     subdomain = parts.first
-    return nil if %w[www api app platform dashboard admin].include?(subdomain)
+    return nil if reserved_subdomains.include?(subdomain)
 
     subdomain
   end

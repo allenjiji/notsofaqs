@@ -129,3 +129,56 @@ export interface PaginatedResponse<T> {
   data: T[]
   pagination: PaginationMeta
 }
+
+export interface PlatformAnalytics {
+  overview: {
+    total_tenants: number
+    active_tenants: number
+    total_users: number
+    total_conversations: number
+    total_messages: number
+    total_kb_sources: number
+    active_kb_sources: number
+    avg_messages_per_conversation: number
+  }
+  tenant_growth: Record<string, number>
+  top_tenants_by_conversations: Array<{
+    id: number
+    name: string
+    slug: string
+    conversations_count: number
+  }>
+  top_tenants_by_kb_sources: Array<{
+    id: number
+    name: string
+    slug: string
+    kb_sources_count: number
+  }>
+}
+
+export interface TenantAnalytics {
+  overview: AnalyticsOverview
+  conversations: {
+    total: number
+    by_source: Record<string, number>
+    by_day: Record<string, number>
+  }
+  messages: {
+    total: number
+    by_role: Record<string, number>
+    by_day: Record<string, number>
+  }
+  top_questions: Array<{
+    question: string
+    count: number
+  }>
+  sources: Array<{
+    id: number
+    kind: string
+    url: string
+    status: string
+    last_ingested_at: string | null
+    conversations_count: number
+  }>
+  daily_activity: Record<string, number>
+}

@@ -101,7 +101,7 @@ export function extractTenantFromUrl(): string | null {
   // Priority 2: Try new production subdomain pattern (getaskaway.com)
   if (hostname.includes('.getaskaway.com')) {
     const subdomain = hostname.split('.getaskaway.com')[0]
-    if (subdomain && subdomain !== 'www' && !['app', 'platform', 'dashboard', 'api', 'admin'].includes(subdomain)) {
+    if (subdomain && subdomain !== 'www' && !['admin', 'www', 'api'].includes(subdomain)) {
       return subdomain
     }
   }
@@ -109,7 +109,7 @@ export function extractTenantFromUrl(): string | null {
   // Priority 3: Try legacy production subdomain pattern (morethanfaqs.com)
   if (hostname.includes('.morethanfaqs.com')) {
     const subdomain = hostname.split('.morethanfaqs.com')[0]
-    if (subdomain && subdomain !== 'www' && !['app', 'platform', 'dashboard', 'api'].includes(subdomain)) {
+    if (subdomain && subdomain !== 'www' && !['admin', 'www', 'api'].includes(subdomain)) {
       return subdomain
     }
   }

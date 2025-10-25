@@ -197,8 +197,8 @@ class FrontendController < ApplicationController
     frontend_path = Rails.root.join('public', app_name, 'index.html')
 
     if File.exist?(frontend_path)
-      # Just serve the file directly - no gsub!
-      render html: File.read(frontend_path).html_safe, layout: false
+      # Serve the file directly using send_file
+      send_file frontend_path, type: 'text/html', disposition: 'inline'
     else
       render plain: "#{app_name.humanize} is being built.", status: :service_unavailable
     end

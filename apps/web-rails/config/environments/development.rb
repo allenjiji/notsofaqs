@@ -41,6 +41,7 @@ Rails.application.configure do
   # Allow subdomain requests for local development
   config.hosts << "localhost"
   config.hosts << /.*\.localhost\.localdomain/
+  config.hosts << /.*\.localhost/
 
   # Print deprecation notices to the Rails logger.
   config.active_support.deprecation = :log

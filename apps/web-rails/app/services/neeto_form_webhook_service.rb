@@ -8,6 +8,34 @@ class NeetoFormWebhookService
     @errors = []
   end
 
+  # Class method to resolve tenant from webhook data
+  def self.resolve_tenant(webhook_data)
+    # Try to get tenant by tenant_id first (preferred method)
+    if webhook_data[:tenant_id].present?
+      tenant = Tenant.find_by(id: webhook_data[:tenant_id])
+      if tenant
+        Rails.logger.info "NeetoForm webhook: Resolved tenant by ID #{webhook_data[:tenant_id]}"
+        return tenant
+      else
+        Rails.logger.warn "NeetoForm webhook: Tenant ID #{webhook_data[:tenant_id]} not found"
+      end
+    end
+
+    # Fall back to email-based lookup (backward compatibility)
+    if webhook_data[:email].present?
+      user = User.find_by(email: webhook_data[:email])
+      if user&.tenant
+        Rails.logger.info "NeetoForm webhook: Resolved tenant by email #{webhook_data[:email]}"
+        return user.tenant
+      else
+        Rails.logger.warn "NeetoForm webhook: No tenant found for email #{webhook_data[:email]}"
+      end
+    end
+
+    Rails.logger.error "NeetoForm webhook: Could not resolve tenant from webhook data"
+    nil
+  end
+
   def process
     begin
       answers = @webhook_data[:answers]

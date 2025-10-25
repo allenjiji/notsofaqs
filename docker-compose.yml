@@ -80,9 +80,7 @@ services:
       QDRANT_ENABLE_WEB_UI: ${QDRANT_ENABLE_WEB_UI}
       QDRANT_URL: ${QDRANT_URL}
       ADMIN_API_KEY: ${ADMIN_API_KEY}
-      # Frontend API Configuration
-      VITE_API_BASE_URL: ${VITE_API_BASE_URL}
-      VITE_API_BASE: ${VITE_API_BASE}
+      # Frontend API Configuration - removed to allow hostname detection
     ports: ["3000:3000"]
     volumes:
       - ./apps/web-rails:/app

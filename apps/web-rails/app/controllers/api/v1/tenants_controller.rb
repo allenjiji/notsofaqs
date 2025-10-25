@@ -87,6 +87,12 @@ class Api::V1::TenantsController < ApplicationController
       return
     end
 
+    # Check if slug is reserved
+    if AppConstants.reserved_subdomain?(slug)
+      render json: { error: 'This subdomain is reserved and cannot be used.' }, status: :unprocessable_entity
+      return
+    end
+
     # Check if slug is available
     if Tenant.exists?(slug: slug)
       render json: { error: 'Slug is already taken' }, status: :conflict
@@ -146,6 +152,11 @@ class Api::V1::TenantsController < ApplicationController
 
     unless slug.match?(/\A[a-z0-9-]+\z/)
       render json: { valid: false, error: 'Invalid slug format. Use only lowercase letters, numbers, and hyphens.' }, status: :unprocessable_entity
+      return
+    end
+
+    if AppConstants.reserved_subdomain?(slug)
+      render json: { valid: false, error: 'This subdomain is reserved and cannot be used.' }, status: :unprocessable_entity
       return
     end
 

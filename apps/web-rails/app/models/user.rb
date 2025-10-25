@@ -57,7 +57,7 @@ class User < ApplicationRecord
 
     # Set default role if new user
     # Check if user should be admin based on email
-    if user.email == 'allunaduvilaveettil@gmail.com'
+    if AppConstants.admin_email?(user.email)
       user.role = 'admin'
     else
       # Always set tenant_user role for non-admin users

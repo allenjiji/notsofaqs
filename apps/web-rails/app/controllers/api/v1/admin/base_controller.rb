@@ -26,7 +26,7 @@ module Api
         end
 
         def ensure_admin
-          unless current_user&.admin? && current_user.email == 'allunaduvilaveettil@gmail.com'
+          unless current_user&.admin? && AppConstants.admin_email?(current_user.email)
             render json: { error: 'Admin access required' }, status: :forbidden
           end
         end

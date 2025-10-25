@@ -64,7 +64,7 @@
                   </div>
                   <div class="ml-4">
                     <div class="text-sm font-medium text-gray-900">{{ tenant.name }}</div>
-                    <div class="text-sm text-gray-500">{{ tenant.slug }}.morethanfaqs.com</div>
+                    <div class="text-sm text-gray-500">{{ tenant.slug }}.getaskaway.com</div>
                   </div>
                 </div>
               </td>
@@ -190,7 +190,7 @@
                   placeholder="mycompany"
                 />
                 <p class="mt-1 text-sm text-gray-500">
-                  This will create: {{ createForm.slug || 'slug' }}.morethanfaqs.com
+                  This will create: {{ createForm.slug || 'slug' }}.getaskaway.com
                 </p>
               </div>
 

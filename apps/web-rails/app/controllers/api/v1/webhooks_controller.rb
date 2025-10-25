@@ -7,14 +7,21 @@ class Api::V1::WebhooksController < ApplicationController
     begin
       webhook_data = params[:webhook]
 
-      # Extract user email from query params or submission data
+      # Extract tenant_id and email from webhook data
+      tenant_id = extract_tenant_id(webhook_data)
       user_email = extract_user_email(webhook_data)
 
-      # Find or create tenant based on user email
-      tenant = find_tenant_by_email(user_email)
+      # Prepare webhook data with both tenant_id and email for resolution
+      webhook_data_with_identifiers = webhook_data.merge(
+        tenant_id: tenant_id,
+        email: user_email
+      )
+
+      # Resolve tenant using the enhanced service method
+      tenant = NeetoFormWebhookService.resolve_tenant(webhook_data_with_identifiers)
 
       if tenant.nil?
-        Rails.logger.error "No tenant found for email: #{user_email}"
+        Rails.logger.error "No tenant found for tenant_id: #{tenant_id}, email: #{user_email}"
         render json: { error: 'Tenant not found' }, status: :not_found
         return
       end
@@ -70,6 +77,27 @@ class Api::V1::WebhooksController < ApplicationController
     true
   end
 
+  def extract_tenant_id(webhook_data)
+    # Try to extract tenant_id from various possible locations
+
+    # Check if tenant_id is in the submission data
+    if webhook_data[:answers] && webhook_data[:answers][:tenant_id]
+      return webhook_data[:answers][:tenant_id][:value]
+    end
+
+    # Check if tenant_id is in query params (from the form embed)
+    if params[:tenant_id].present?
+      return params[:tenant_id]
+    end
+
+    # Check if tenant_id is in the submission_info
+    if webhook_data[:submission_info] && webhook_data[:submission_info][:tenant_id]
+      return webhook_data[:submission_info][:tenant_id]
+    end
+
+    nil
+  end
+
   def extract_user_email(webhook_data)
     # Try to extract email from various possible locations
     # This might need adjustment based on how NeetoForm sends the email
@@ -92,13 +120,5 @@ class Api::V1::WebhooksController < ApplicationController
     # Fallback: try to find by submission ID or other means
     Rails.logger.warn "Could not extract email from webhook data: #{webhook_data.inspect}"
     nil
-  end
-
-  def find_tenant_by_email(email)
-    return nil if email.blank?
-
-    # Find user by email and get their tenant
-    user = User.find_by(email: email)
-    return user&.tenant
   end
 end

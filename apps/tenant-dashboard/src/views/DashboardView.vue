@@ -262,13 +262,14 @@ const error = ref('')
 const hostedChatUrl = computed(() => {
   if (!authStore.tenant?.slug) return '#'
 
+  const hostname = window.location.hostname
   // For development, use localhost with /ask path
-  if (import.meta.env.DEV) {
+  if (hostname === 'localhost' || hostname.includes('.localhost')) {
     return `http://${authStore.tenant.slug}.localhost:3000/ask`
   }
 
   // For production, use the actual domain
-  return `https://${authStore.tenant.slug}.morethanfaqs.com`
+  return `https://${authStore.tenant.slug}.getaskaway.com/ask`
 })
 
 function formatDate(dateString: string): string {

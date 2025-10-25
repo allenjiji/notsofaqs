@@ -95,10 +95,12 @@ export const useAuthStore = defineStore('auth', () => {
 
       // Exchange Auth0 token and user info for our JWT
       const response = await authApi.loginWithAuth0(auth0Token, auth0User)
-      // The API returns { user, token } but user might have tenant info
-      user.value = response.user
+      // Set the token first
       token.value = response.token
       localStorage.setItem('auth_token', response.token)
+
+      // Now fetch complete user data with tenant information
+      await checkAuth()
 
       return response
     } catch (err: any) {

@@ -38,10 +38,10 @@ api.interceptors.response.use(
 )
 
 export const authApi = {
-  async getMe(token?: string): Promise<User> {
+  async getMe(token?: string): Promise<{ user: User; tenant?: any }> {
     const headers = token ? { Authorization: `Bearer ${token}` } : {}
     const response = await api.get('/auth/me', { headers })
-    return response.data.user
+    return response.data
   },
 
   async loginWithAuth0(auth0Token: string, auth0User: any): Promise<{ user: User; token: string }> {

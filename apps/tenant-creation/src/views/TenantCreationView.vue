@@ -244,9 +244,11 @@ onMounted(async () => {
 })
 
 function getBaseUrl() {
-  return window.location.hostname === 'localhost'
-    ? 'http://localhost:3000'
-    : 'https://getaskaway.com'
+  const hostname = window.location.hostname
+  if (hostname === 'localhost' || hostname.includes('.localhost')) {
+    return 'http://localhost:3000'
+  }
+  return 'https://getaskaway.com'
 }
 
 function formatDate(dateString: string) {
@@ -272,10 +274,11 @@ async function handleSubmit() {
 
   const tenant = await tenantStore.createTenant(form.value)
   if (tenant) {
-    // Redirect to tenant dashboard
-    const dashboardUrl = window.location.hostname === 'localhost'
-      ? `http://${tenant.slug}.localhost:3000/manage`
-      : `https://${tenant.slug}.getaskaway.com/manage`
+    // Redirect to tenant dashboard with tenant parameter
+    const hostname = window.location.hostname
+    const dashboardUrl = (hostname === 'localhost' || hostname.includes('.localhost'))
+      ? `http://localhost:3000/manage?tenant=${tenant.slug}`
+      : `https://getaskaway.com/manage?tenant=${tenant.slug}`
 
     window.location.href = dashboardUrl
   }
@@ -291,9 +294,10 @@ async function logout() {
 
 function goToDashboard() {
   if (authStore.user?.tenant) {
-    const dashboardUrl = window.location.hostname === 'localhost'
-      ? `http://${authStore.user.tenant.slug}.localhost:3000/manage`
-      : `https://${authStore.user.tenant.slug}.getaskaway.com/manage`
+    const hostname = window.location.hostname
+    const dashboardUrl = (hostname === 'localhost' || hostname.includes('.localhost'))
+      ? `http://localhost:3000/manage?tenant=${authStore.user.tenant.slug}`
+      : `https://getaskaway.com/manage?tenant=${authStore.user.tenant.slug}`
 
     window.location.href = dashboardUrl
   }

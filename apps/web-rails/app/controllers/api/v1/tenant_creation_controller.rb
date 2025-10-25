@@ -26,6 +26,12 @@ module Api
           return
         end
 
+        # Check if slug is reserved
+        if AppConstants.reserved_subdomain?(slug)
+          render json: { error: 'This subdomain is reserved and cannot be used.' }, status: :unprocessable_entity
+          return
+        end
+
         # Check if slug is available
         if Tenant.exists?(slug: slug)
           render json: { error: 'Slug is already taken' }, status: :conflict
@@ -88,6 +94,11 @@ module Api
           return
         end
 
+        if AppConstants.reserved_subdomain?(slug)
+          render json: { valid: false, error: 'This subdomain is reserved and cannot be used.' }, status: :unprocessable_entity
+          return
+        end
+
         if Tenant.exists?(slug: slug)
           render json: { valid: false, error: 'Slug is already taken' }, status: :conflict
         else
@@ -124,4 +135,3 @@ module Api
     end
   end
 end
-

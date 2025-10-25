@@ -8,11 +8,11 @@ class Auth0Service {
     if (this.isInitialized) return
 
     this.client = await createAuth0Client({
-      domain: import.meta.env.VITE_AUTH0_DOMAIN || 'dev-k5zxibxw1zo6iimq.us.auth0.com',
-      clientId: import.meta.env.VITE_AUTH0_CLIENT_ID || 'OQJ90E2ZyWurJS7QEvEtJmG5xF2v3w73',
+      domain: (import.meta as any).env?.VITE_AUTH0_DOMAIN || 'dev-k5zxibxw1zo6iimq.us.auth0.com',
+      clientId: (import.meta as any).env?.VITE_AUTH0_CLIENT_ID || 'OQJ90E2ZyWurJS7QEvEtJmG5xF2v3w73',
       authorizationParams: {
         redirect_uri: window.location.origin + '/callback',
-        audience: import.meta.env.VITE_AUTH0_AUDIENCE || 'https://dev-k5zxibxw1zo6iimq.us.auth0.com/api/v2/',
+        audience: (import.meta as any).env?.VITE_AUTH0_AUDIENCE || 'https://dev-k5zxibxw1zo6iimq.us.auth0.com/api/v2/',
         scope: 'openid email profile'
       }
     })

@@ -251,7 +251,7 @@ function getBaseUrl() {
   return 'https://getaskaway.com'
 }
 
-function formatDate(dateString: string) {
+function formatDate(dateString: string | undefined) {
   if (!dateString) return 'Unknown'
   const date = new Date(dateString)
   return date.toLocaleDateString('en-US', {

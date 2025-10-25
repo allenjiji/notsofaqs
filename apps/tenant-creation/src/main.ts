@@ -11,10 +11,10 @@ import CallbackView from './views/CallbackView.vue'
 
 // Create router
 const router = createRouter({
-    history: createWebHistory(),
+  history: createWebHistory(),
   routes: [
     {
-      path: '/',
+      path: '/create-app',
       name: 'tenant-creation',
       component: TenantCreationView
     },

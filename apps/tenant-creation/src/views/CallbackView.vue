@@ -26,11 +26,11 @@ onMounted(async () => {
     await authStore.handleAuthCallback()
 
     // Redirect to tenant creation page
-    router.push('/')
+    router.push('/create-app')
   } catch (error) {
     console.error('Callback error:', error)
     // Redirect to tenant creation page with error
-    router.push('/?error=auth_failed')
+    router.push('/create-app?error=auth_failed')
   }
 })
 </script>

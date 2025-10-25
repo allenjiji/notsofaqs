@@ -19,6 +19,7 @@ mkdir -p "$RAILS_DIR/public/admin-dashboard"
 mkdir -p "$RAILS_DIR/public/tenant-dashboard"
 mkdir -p "$RAILS_DIR/public/hosted-chat"
 mkdir -p "$RAILS_DIR/public/landing-page"
+mkdir -p "$RAILS_DIR/public/tenant-creation"
 
 # Build Admin Dashboard
 echo "📦 Building Admin Dashboard..."
@@ -63,5 +64,16 @@ echo "✅ Landing Page built successfully"
 # Copy Landing Page to Rails public directory
 cp -r dist/* "$RAILS_DIR/public/landing-page/"
 echo "📁 Landing Page copied to Rails public directory"
+
+# Build Tenant Creation
+echo "📦 Building Tenant Creation..."
+cd "$PROJECT_ROOT/apps/tenant-creation"
+npm ci --production=false
+npm run build
+echo "✅ Tenant Creation built successfully"
+
+# Copy Tenant Creation to Rails public directory
+cp -r dist/* "$RAILS_DIR/public/tenant-creation/"
+echo "📁 Tenant Creation copied to Rails public directory"
 
 echo "🎉 All frontend applications built and deployed successfully!"

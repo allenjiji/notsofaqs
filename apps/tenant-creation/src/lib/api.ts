@@ -1,8 +1,33 @@
 import axios from 'axios'
 import type { User, Tenant, TenantCreationForm, SlugValidationResponse } from '../types'
 
-// Get API base URL from environment or use default
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost:3000/api/v1'
+// Determine API base URL based on environment
+let API_BASE: string
+
+// Priority 1: Use explicit environment variable if set
+if (import.meta.env.VITE_API_BASE_URL) {
+  API_BASE = import.meta.env.VITE_API_BASE_URL
+}
+// Priority 2: For localhost development
+else if (window.location.hostname.includes('localhost') || window.location.hostname.includes('localdomain')) {
+  API_BASE = `http://${window.location.hostname}:3000/api/v1`
+}
+// Priority 3: For production getaskaway.com subdomains
+else if (window.location.hostname.includes('getaskaway.com')) {
+  API_BASE = `https://${window.location.hostname}/api/v1`
+}
+// Priority 4: Default fallback
+else {
+  API_BASE = 'https://getaskaway.com/api/v1'
+}
+
+// Debug logging for troubleshooting
+console.log('Tenant Creation API Configuration:', {
+  hostname: window.location.hostname,
+  viteApiBaseUrl: import.meta.env.VITE_API_BASE_URL,
+  resolvedBaseUrl: API_BASE,
+  isDev: import.meta.env.DEV
+})
 
 // Create axios instance
 const api = axios.create({
@@ -27,11 +52,15 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       // Redirect to Auth0 login
-      const auth0Domain = import.meta.env.VITE_AUTH0_DOMAIN || 'dev-k5zxibxw1zo6iimq.us.auth0.com'
-      const auth0ClientId = import.meta.env.VITE_AUTH0_CLIENT_ID || 'OQJ90E2ZyWurJS7QEvEtJmG5xF2v3w73'
+      const auth0Domain = import.meta.env.VITE_AUTH0_DOMAIN
+      const auth0ClientId = import.meta.env.VITE_AUTH0_CLIENT_ID
       const redirectUri = encodeURIComponent(window.location.origin + '/callback')
 
-      window.location.href = `https://${auth0Domain}/authorize?response_type=code&client_id=${auth0ClientId}&redirect_uri=${redirectUri}&scope=openid profile email`
+      if (auth0Domain && auth0ClientId) {
+        window.location.href = `https://${auth0Domain}/authorize?response_type=code&client_id=${auth0ClientId}&redirect_uri=${redirectUri}&scope=openid profile email`
+      } else {
+        console.error('Auth0 configuration missing for redirect')
+      }
     }
     return Promise.reject(error)
   }

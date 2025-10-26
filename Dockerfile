@@ -13,6 +13,15 @@ COPY apps/admin-dashboard/package*.json ./
 RUN npm ci --production=false
 
 COPY apps/admin-dashboard ./
+
+# Set Auth0 environment variables for the build
+ARG AUTH0_DOMAIN
+ARG AUTH0_CLIENT_ID
+ARG AUTH0_AUDIENCE
+ENV VITE_AUTH0_DOMAIN=$AUTH0_DOMAIN
+ENV VITE_AUTH0_CLIENT_ID=$AUTH0_CLIENT_ID
+ENV VITE_AUTH0_AUDIENCE=$AUTH0_AUDIENCE
+
 RUN NODE_ENV=production npm run build
 
 # =============================================================================
@@ -25,6 +34,15 @@ COPY apps/tenant-dashboard/package*.json ./
 RUN npm ci --production=false
 
 COPY apps/tenant-dashboard ./
+
+# Set Auth0 environment variables for the build
+ARG AUTH0_DOMAIN
+ARG AUTH0_CLIENT_ID
+ARG AUTH0_AUDIENCE
+ENV VITE_AUTH0_DOMAIN=$AUTH0_DOMAIN
+ENV VITE_AUTH0_CLIENT_ID=$AUTH0_CLIENT_ID
+ENV VITE_AUTH0_AUDIENCE=$AUTH0_AUDIENCE
+
 RUN NODE_ENV=production npm run build
 
 # =============================================================================
@@ -37,6 +55,15 @@ COPY apps/hosted-chat/package*.json ./
 RUN npm ci --production=false
 
 COPY apps/hosted-chat ./
+
+# Set Auth0 environment variables for the build
+ARG AUTH0_DOMAIN
+ARG AUTH0_CLIENT_ID
+ARG AUTH0_AUDIENCE
+ENV VITE_AUTH0_DOMAIN=$AUTH0_DOMAIN
+ENV VITE_AUTH0_CLIENT_ID=$AUTH0_CLIENT_ID
+ENV VITE_AUTH0_AUDIENCE=$AUTH0_AUDIENCE
+
 RUN NODE_ENV=production npm run build
 
 # =============================================================================
@@ -49,6 +76,15 @@ COPY apps/landing-page/package*.json ./
 RUN npm ci --production=false
 
 COPY apps/landing-page ./
+
+# Set Auth0 environment variables for the build
+ARG AUTH0_DOMAIN
+ARG AUTH0_CLIENT_ID
+ARG AUTH0_AUDIENCE
+ENV VITE_AUTH0_DOMAIN=$AUTH0_DOMAIN
+ENV VITE_AUTH0_CLIENT_ID=$AUTH0_CLIENT_ID
+ENV VITE_AUTH0_AUDIENCE=$AUTH0_AUDIENCE
+
 RUN NODE_ENV=production npm run build
 
 # =============================================================================
@@ -61,6 +97,15 @@ COPY apps/tenant-creation/package*.json ./
 RUN npm ci --production=false
 
 COPY apps/tenant-creation ./
+
+# Set Auth0 environment variables for the build
+ARG AUTH0_DOMAIN
+ARG AUTH0_CLIENT_ID
+ARG AUTH0_AUDIENCE
+ENV VITE_AUTH0_DOMAIN=$AUTH0_DOMAIN
+ENV VITE_AUTH0_CLIENT_ID=$AUTH0_CLIENT_ID
+ENV VITE_AUTH0_AUDIENCE=$AUTH0_AUDIENCE
+
 RUN NODE_ENV=production npm run build
 
 # =============================================================================

@@ -16,7 +16,7 @@ if [ ! -d "../apps" ] && [ ! -d "apps" ] && [ ! -d "../../apps" ]; then
   echo "📦 Railway environment detected - frontend apps not available"
   echo "📦 Frontend assets should be pre-built and committed to Git"
   echo "📦 Checking if assets exist in public directory..."
-  
+
   # Check if assets exist
   if [ -d "public/admin-dashboard" ] && [ -d "public/tenant-dashboard" ] && [ -d "public/hosted-chat" ] && [ -d "public/landing-page" ] && [ -d "public/tenant-creation" ]; then
     echo "✅ Frontend assets found in public directory"

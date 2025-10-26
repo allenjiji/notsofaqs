@@ -169,6 +169,9 @@ Rails.application.routes.draw do
 
     # Default redirect to /ask (hosted chat) for production tenant subdomains
     get '/', to: redirect('/ask')
+
+    # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
+    get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
   end
 
   # Main domain routes (localhost and getaskaway.com)

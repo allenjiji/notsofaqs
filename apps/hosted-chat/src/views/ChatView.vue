@@ -50,7 +50,7 @@
           <div class="qa-pair">
             <!-- Question -->
             <div class="question-section">
-              <h2 class="question-heading">{{ chatStore.question }}</h2>
+              <h2 class="question-heading">{{ currentQuestion }}</h2>
             </div>
 
             <!-- Answer with shimmer loading -->
@@ -138,6 +138,9 @@ const chatStore = useChatStore()
 const widgetStore = useWidgetStore()
 const tenantStore = useTenantStore()
 
+// Track the current question being asked
+const currentQuestion = ref('')
+
 // Configuration
 const runtimeConfig = ref<RuntimeConfig>(getRuntimeConfig())
 const showThemeToggle = computed(() => isDevThemeMode())
@@ -152,12 +155,12 @@ const qaPairs = computed(() => {
   }> = []
 
   const messages = chatStore.messages
-  
+
   // Process messages in order, looking for user-assistant pairs
   let i = 0
   while (i < messages.length) {
     const message = messages[i]
-    
+
     if (message.role === 'user') {
       // Look for the next assistant message
       const nextMessage = messages[i + 1]
@@ -183,18 +186,22 @@ const qaPairs = computed(() => {
 })
 
 // Handle ask submission
-async function handleAsk(_question: string) {
+async function handleAsk(question: string) {
   if (!tenantStore.canUseChat) {
     console.error('Cannot use chat: tenant not validated')
     return
   }
+  
+  // Store the current question being asked
+  currentQuestion.value = question
+  
   await chatStore.askQuestion(runtimeConfig.value)
 }
 
 // Handle sample question
-async function handleSampleQuestion(_question: string) {
-  chatStore.setQuestion(_question)
-  await handleAsk(_question)
+async function handleSampleQuestion(question: string) {
+  chatStore.setQuestion(question)
+  await handleAsk(question)
 }
 
 // Handle dev config changes

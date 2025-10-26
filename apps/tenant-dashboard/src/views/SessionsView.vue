@@ -32,7 +32,7 @@
             <h3 class="text-lg font-medium text-gray-900">All Sessions</h3>
             <p class="text-sm text-gray-600">{{ sessions.length }} total sessions</p>
           </div>
-          
+
           <div class="max-h-96 overflow-y-auto">
             <div
               v-for="session in sessions"
@@ -91,7 +91,7 @@
             <div v-if="sessionMessages.length === 0" class="text-center py-8 text-gray-500">
               No messages found for this session.
             </div>
-            
+
             <div v-else class="space-y-6">
               <div
                 v-for="qaPair in sessionMessages"
@@ -146,11 +146,11 @@ const error = ref('')
 // Group messages into Q&A pairs
 const groupMessagesIntoPairs = (messages: any[]): QAPair[] => {
   const pairs: QAPair[] = []
-  
+
   for (let i = 0; i < messages.length; i += 2) {
     const question = messages[i]
     const answer = messages[i + 1]
-    
+
     if (question && question.role === 'user' && answer && answer.role === 'assistant') {
       pairs.push({
         id: `${question.id}-${answer.id}`,
@@ -159,7 +159,7 @@ const groupMessagesIntoPairs = (messages: any[]): QAPair[] => {
       })
     }
   }
-  
+
   return pairs.reverse() // Show newest first
 }
 
@@ -167,7 +167,7 @@ async function loadSessions() {
   try {
     loading.value = true
     error.value = ''
-    
+
     const response = await api.getSessions()
     sessions.value = response.sessions || []
   } catch (err) {
@@ -180,7 +180,7 @@ async function loadSessions() {
 
 async function selectSession(session: Session) {
   selectedSession.value = session
-  
+
   try {
     const response = await api.getSessionMessages(session.id)
     sessionMessages.value = groupMessagesIntoPairs(response.messages || [])

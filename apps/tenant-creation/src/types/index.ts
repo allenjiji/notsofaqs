@@ -36,4 +36,3 @@ export interface SlugValidationResponse {
   error?: string
   message?: string
 }
-

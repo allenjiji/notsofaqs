@@ -255,7 +255,7 @@ async function handleSubmit() {
   if (tenant) {
     // Reload user data to get the updated tenant information
     await authStore.checkAuth()
-    
+
     // Redirect to tenant dashboard
     const hostname = window.location.hostname
     const dashboardUrl = (hostname === 'localhost' || hostname.includes('.localhost'))

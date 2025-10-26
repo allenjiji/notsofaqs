@@ -69,7 +69,7 @@ coverage/
 vendor/bundle/
 
 # Ruby rbenv
-.ruby-version
+# .ruby-version  # Commented out - needed for Railway/Nixpacks
 
 # Ruby rvm
 .rvmrc

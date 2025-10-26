@@ -58,8 +58,16 @@
 import { ref, onMounted } from 'vue'
 import { useDashboardStore } from '@/stores/dashboard'
 
+interface Conversation {
+  id: string
+  created_at: string
+  messages?: Array<{
+    content: string
+  }>
+}
+
 const dashboardStore = useDashboardStore()
-const conversations = ref([])
+const conversations = ref<Conversation[]>([])
 const loading = ref(false)
 
 function formatDate(dateString: string): string {
@@ -71,7 +79,7 @@ onMounted(async () => {
   loading.value = true
   try {
     await dashboardStore.loadDashboard()
-    conversations.value = dashboardStore.recentConversations || []
+    conversations.value = (dashboardStore.recentConversations as Conversation[]) || []
   } catch (error) {
     console.error('Failed to load conversations:', error)
   } finally {

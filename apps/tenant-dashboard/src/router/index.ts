@@ -37,14 +37,9 @@ const router = createRouter({
           component: () => import('@/views/AddKBSourceView.vue')
         },
         {
-          path: 'widget-config',
-          name: 'WidgetConfig',
-          component: () => import('@/views/WidgetConfigView.vue')
-        },
-        {
-          path: 'onboarding',
-          name: 'Onboarding',
-          component: () => import('@/views/OnboardingView.vue')
+          path: 'conversations',
+          name: 'Conversations',
+          component: () => import('@/views/ConversationsView.vue')
         }
       ]
     },
@@ -70,14 +65,9 @@ const router = createRouter({
           component: () => import('@/views/AddKBSourceView.vue')
         },
         {
-          path: 'widget-config',
-          name: 'ManageWidgetConfig',
-          component: () => import('@/views/WidgetConfigView.vue')
-        },
-        {
-          path: 'onboarding',
-          name: 'ManageOnboarding',
-          component: () => import('@/views/OnboardingView.vue')
+          path: 'conversations',
+          name: 'ManageConversations',
+          component: () => import('@/views/ConversationsView.vue')
         }
       ]
     }

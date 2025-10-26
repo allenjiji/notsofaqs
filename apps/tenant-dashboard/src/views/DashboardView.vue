@@ -102,7 +102,7 @@
     </div>
 
     <!-- Primary Actions Section -->
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 mb-8">
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2 mb-8">
       <!-- Add KB Source - Prominent -->
       <div class="bg-white overflow-hidden shadow rounded-lg">
         <div class="p-5">
@@ -126,85 +126,26 @@
         </div>
       </div>
 
-      <!-- Configure Widget -->
+      <!-- View Conversations -->
       <div class="bg-white overflow-hidden shadow rounded-lg">
         <div class="p-5">
           <div class="flex items-center mb-4">
             <div class="flex-shrink-0">
               <svg class="h-8 w-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <div class="ml-3">
-              <h3 class="text-lg font-medium text-gray-900">Configure Widget</h3>
-              <p class="text-sm text-gray-500">Customize appearance and behavior</p>
-            </div>
-          </div>
-          <router-link
-            to="/widget-config"
-            class="w-full inline-flex justify-center items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-          >
-            Configure
-          </router-link>
-        </div>
-      </div>
-
-      <!-- View Hosted Chat -->
-      <div class="bg-white overflow-hidden shadow rounded-lg">
-        <div class="p-5">
-          <div class="flex items-center mb-4">
-            <div class="flex-shrink-0">
-              <svg class="h-8 w-8 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
             <div class="ml-3">
-              <h3 class="text-lg font-medium text-gray-900">View Hosted Chat</h3>
-              <p class="text-sm text-gray-500">See your chat in action</p>
+              <h3 class="text-lg font-medium text-gray-900">View Conversations</h3>
+              <p class="text-sm text-gray-500">See all user interactions</p>
             </div>
           </div>
-          <a
-            :href="hostedChatUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500"
+          <router-link
+            to="/conversations"
+            class="w-full inline-flex justify-center items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
           >
-            Open Chat
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Hosted Chat Section -->
-    <div class="bg-white overflow-hidden shadow rounded-lg mb-8">
-      <div class="p-6">
-        <h3 class="text-lg font-medium text-gray-900 mb-4">Your Hosted Chat</h3>
-        <div class="text-sm text-gray-600">
-          <p class="mb-3">Your hosted chat is available at:</p>
-          <div class="bg-gray-50 rounded-lg p-3 mb-4">
-            <code class="text-sm text-blue-600 break-all">{{ hostedChatUrl }}</code>
-          </div>
-          <div class="flex gap-3">
-            <button
-              @click="openHostedChat"
-              class="inline-flex items-center px-4 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-              </svg>
-              Open Chat
-            </button>
-            <button
-              @click="copyHostedChatUrl"
-              class="inline-flex items-center px-4 py-2 border border-gray-300 text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
-              </svg>
-              Copy URL
-            </button>
-          </div>
+            View All
+          </router-link>
         </div>
       </div>
     </div>
@@ -299,7 +240,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, computed, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useDashboardStore } from '@/stores/dashboard'
 
@@ -307,34 +248,9 @@ const authStore = useAuthStore()
 const dashboardStore = useDashboardStore()
 const error = ref('')
 
-const hostedChatUrl = computed(() => {
-  if (!authStore.tenant?.slug) return '#'
-
-  const hostname = window.location.hostname
-  // For development, use localhost with /ask path
-  if (hostname === 'localhost' || hostname.includes('.localhost')) {
-    return `http://${authStore.tenant.slug}.localhost:3000/ask`
-  }
-
-  // For production, use the actual domain
-  return `https://${authStore.tenant.slug}.getaskaway.com/ask`
-})
-
 function formatDate(dateString: string): string {
   const date = new Date(dateString)
   return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-}
-
-function openHostedChat() {
-  window.open(hostedChatUrl.value, '_blank')
-}
-
-function copyHostedChatUrl() {
-  navigator.clipboard.writeText(hostedChatUrl.value).then(() => {
-    // You could add a toast notification here
-  }).catch(err => {
-    console.error('Failed to copy URL:', err)
-  })
 }
 
 onMounted(async () => {

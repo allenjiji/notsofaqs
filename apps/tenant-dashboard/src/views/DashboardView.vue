@@ -101,94 +101,35 @@
       </div>
     </div>
 
-    <!-- Primary Actions Section -->
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2 mb-8">
-      <!-- Add KB Source - Prominent -->
-      <div class="bg-white overflow-hidden shadow rounded-lg">
-        <div class="p-5">
-          <div class="flex items-center mb-4">
-            <div class="flex-shrink-0">
-              <svg class="h-8 w-8 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-              </svg>
-            </div>
-            <div class="ml-3">
-              <h3 class="text-lg font-medium text-gray-900">Add Knowledge Source</h3>
-              <p class="text-sm text-gray-500">Upload documents or add URLs</p>
-            </div>
-          </div>
-          <router-link
-            to="/kb-sources"
-            class="w-full inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-          >
-            Add Source
-          </router-link>
-        </div>
-      </div>
-
-      <!-- View Conversations -->
-      <div class="bg-white overflow-hidden shadow rounded-lg">
-        <div class="p-5">
-          <div class="flex items-center mb-4">
-            <div class="flex-shrink-0">
-              <svg class="h-8 w-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-              </svg>
-            </div>
-            <div class="ml-3">
-              <h3 class="text-lg font-medium text-gray-900">View Conversations</h3>
-              <p class="text-sm text-gray-500">See all user interactions</p>
-            </div>
-          </div>
-          <router-link
-            to="/conversations"
-            class="w-full inline-flex justify-center items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-          >
-            View All
-          </router-link>
-        </div>
-      </div>
-    </div>
-
-    <!-- Recent Activity -->
+    <!-- Hosted Chat Section -->
     <div class="bg-white overflow-hidden shadow rounded-lg">
       <div class="p-6">
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-lg font-medium text-gray-900">Recent Activity</h3>
-          <router-link
-            to="/conversations"
-            class="text-sm text-blue-600 hover:text-blue-500"
-          >
-            View All
-          </router-link>
-        </div>
-        <div v-if="dashboardStore.recentConversations.length > 0" class="space-y-3">
-          <div
-            v-for="conversation in dashboardStore.recentConversations.slice(0, 5)"
-            :key="conversation.id"
-            class="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
-          >
-            <div class="flex-1 min-w-0">
-              <p class="text-sm text-gray-900 truncate">
-                {{ conversation.messages?.[0]?.content || 'New conversation' }}
-              </p>
-              <p class="text-xs text-gray-500 mt-1">
-                {{ formatDate(conversation.created_at) }}
-              </p>
-            </div>
-            <div class="ml-4 flex-shrink-0">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                {{ conversation.messages?.length || 0 }} messages
-              </span>
-            </div>
+        <h3 class="text-lg font-medium text-gray-900 mb-4">Your Hosted Chat</h3>
+        <div class="text-sm text-gray-600">
+          <p class="mb-3">Your hosted chat is available at:</p>
+          <div class="bg-gray-50 rounded-lg p-3 mb-4">
+            <code class="text-sm text-blue-600 break-all">{{ hostedChatUrl }}</code>
           </div>
-        </div>
-        <div v-else class="text-center py-8">
-          <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
-          <h3 class="mt-2 text-sm font-medium text-gray-900">No conversations yet</h3>
-          <p class="mt-1 text-sm text-gray-500">Start by adding a knowledge source or sharing your chat URL.</p>
+          <div class="flex gap-3">
+            <button
+              @click="openHostedChat"
+              class="inline-flex items-center px-4 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+            >
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+              </svg>
+              Open Hosted Chat
+            </button>
+            <button
+              @click="copyHostedChatUrl"
+              class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+            >
+              <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+              Copy URL
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -240,13 +181,38 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, computed, ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useDashboardStore } from '@/stores/dashboard'
 
 const authStore = useAuthStore()
 const dashboardStore = useDashboardStore()
 const error = ref('')
+
+const hostedChatUrl = computed(() => {
+  if (!authStore.tenant?.slug) return '#'
+
+  const hostname = window.location.hostname
+  // For development, use localhost with /ask path
+  if (hostname === 'localhost' || hostname.includes('.localhost')) {
+    return `http://${authStore.tenant.slug}.localhost:3000/ask`
+  }
+
+  // For production, use the actual domain
+  return `https://${authStore.tenant.slug}.getaskaway.com/ask`
+})
+
+function openHostedChat() {
+  window.open(hostedChatUrl.value, '_blank')
+}
+
+function copyHostedChatUrl() {
+  navigator.clipboard.writeText(hostedChatUrl.value).then(() => {
+    // You could add a toast notification here
+  }).catch(err => {
+    console.error('Failed to copy URL:', err)
+  })
+}
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString)

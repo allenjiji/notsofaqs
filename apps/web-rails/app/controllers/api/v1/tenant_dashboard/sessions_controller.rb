@@ -25,10 +25,10 @@ module Api
 
         def show
           conversation = @tenant.conversations.find(params[:id])
-          
+
           # Get messages for this conversation, ordered by creation time
           messages = conversation.messages.order(:created_at)
-          
+
           messages_data = messages.map do |message|
             {
               id: message.id,

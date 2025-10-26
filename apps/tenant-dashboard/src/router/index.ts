@@ -17,31 +17,7 @@ const router = createRouter({
     },
     {
       path: '/',
-      name: 'Dashboard',
-      component: () => import('@/views/DashboardLayout.vue'),
-      meta: { requiresAuth: true },
-      children: [
-        {
-          path: '',
-          name: 'DashboardHome',
-          component: () => import('@/views/DashboardView.vue')
-        },
-        {
-          path: 'kb-sources',
-          name: 'KBSources',
-          component: () => import('@/views/KBSourcesView.vue')
-        },
-        {
-          path: 'kb-sources/add',
-          name: 'AddKBSource',
-          component: () => import('@/views/AddKBSourceView.vue')
-        },
-        {
-          path: 'conversations',
-          name: 'Conversations',
-          component: () => import('@/views/ConversationsView.vue')
-        }
-      ]
+      redirect: '/manage'
     },
     {
       path: '/manage',
@@ -84,7 +60,7 @@ router.beforeEach(async (to, from, next) => {
   if (to.meta.requiresAuth && !isAuthenticated) {
     next('/login')
   } else if (to.meta.requiresGuest && isAuthenticated) {
-    next('/')
+    next('/manage')
   } else {
     next()
   }

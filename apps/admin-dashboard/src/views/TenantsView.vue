@@ -181,7 +181,7 @@
               </div>
 
               <div>
-                <Label for="slug">Subdomain Slug</Label>
+                <Label for="slug">Subdomain</Label>
                 <Input
                   id="slug"
                   v-model="createForm.slug"
@@ -190,7 +190,7 @@
                   placeholder="mycompany"
                 />
                 <p class="mt-1 text-sm text-gray-500">
-                  This will create: {{ createForm.slug || 'slug' }}.getaskaway.com
+                  This will create: {{ createForm.slug || 'subdomain' }}.getaskaway.com
                 </p>
               </div>
 

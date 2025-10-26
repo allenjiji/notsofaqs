@@ -128,7 +128,7 @@
 
           <div>
             <label for="slug" class="block text-sm font-medium text-gray-700">
-              Organization URL
+              Organization Subdomain
             </label>
             <div class="mt-1 flex rounded-md shadow-sm">
               <span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-300 bg-gray-50 text-gray-500 text-sm">
@@ -155,7 +155,7 @@
               </p>
             </div>
             <p class="mt-1 text-xs text-gray-500">
-              Use only lowercase letters, numbers, and hyphens. This will be your organization's unique URL.
+              Use only lowercase letters, numbers, and hyphens. This will create your organization's subdomain.
             </p>
           </div>
 

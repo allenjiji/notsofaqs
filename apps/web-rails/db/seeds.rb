@@ -9,7 +9,7 @@ demo_tenant = Tenant.find_or_create_by!(slug: 'demo') do |tenant|
   tenant.status = 'active'
   tenant.primary_color = '#3b82f6'
   tenant.logo_url = 'https://via.placeholder.com/100x100/3b82f6/ffffff?text=Demo'
-  tenant.domain_whitelist = ['localhost', '127.0.0.1', 'demo.morethanfaqs.com']
+  tenant.domain_whitelist = ['localhost', '127.0.0.1', 'demo.getaskaway.com']
 end
 
 # Create API key for demo tenant
@@ -39,7 +39,7 @@ sample_tenant = Tenant.find_or_create_by!(slug: 'sample') do |tenant|
   tenant.status = 'active'
   tenant.primary_color = '#10b981'
   tenant.logo_url = 'https://via.placeholder.com/100x100/10b981/ffffff?text=Sample'
-  tenant.domain_whitelist = ['sample.morethanfaqs.com', 'localhost']
+  tenant.domain_whitelist = ['sample.getaskaway.com', 'localhost']
 end
 
 # Create API key for sample tenant
@@ -63,7 +63,7 @@ sample_widget_config = WidgetConfig.find_or_create_by!(tenant: sample_tenant) do
 end
 
 # Create admin user
-admin_user = User.find_or_create_by!(email: 'admin@morethanfaqs.com') do |user|
+admin_user = User.find_or_create_by!(email: 'admin@getaskaway.com') do |user|
   user.first_name = 'Admin'
   user.last_name = 'User'
   user.role = 'admin'

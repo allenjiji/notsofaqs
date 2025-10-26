@@ -6,7 +6,7 @@
         <div>
           <h1 class="text-2xl font-bold text-gray-900">{{ tenant?.name || 'Loading...' }}</h1>
           <p class="mt-2 text-sm text-gray-600">
-            {{ tenant?.slug }}.morethanfaqs.com
+            {{ tenant?.slug }}.getaskaway.com
           </p>
         </div>
         <div class="flex items-center space-x-3">
@@ -46,6 +46,13 @@
           :class="$route.name === 'TenantConversations' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
         >
           Conversations
+        </router-link>
+        <router-link
+          :to="`/tenants/${$route.params.id}/users`"
+          class="py-2 px-1 border-b-2 font-medium text-sm"
+          :class="$route.name === 'TenantUsers' ? 'border-blue-500 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'"
+        >
+          Users
         </router-link>
         <router-link
           :to="`/tenants/${$route.params.id}/analytics`"

@@ -7,7 +7,7 @@
           <div class="flex">
             <div class="flex-shrink-0 flex items-center">
               <h1 class="text-xl font-semibold text-gray-900">
-                {{ authStore.tenant?.name || 'Tenant Dashboard' }}
+                AskAway | {{ authStore.tenant?.name || 'Demo Company' }}
               </h1>
             </div>
           </div>

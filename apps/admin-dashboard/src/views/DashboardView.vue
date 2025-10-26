@@ -74,6 +74,51 @@
       </Card>
     </div>
 
+    <!-- Additional Platform Stats -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 mb-8">
+      <Card class="p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-500">Active Tenants</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ stats.activeTenants }}</p>
+          </div>
+          <div class="h-8 w-8 rounded-md bg-green-100 flex items-center justify-center">
+            <svg class="h-5 w-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+      </Card>
+
+      <Card class="p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-500">Total Messages</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ stats.totalMessages }}</p>
+          </div>
+          <div class="h-8 w-8 rounded-md bg-blue-100 flex items-center justify-center">
+            <svg class="h-5 w-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+            </svg>
+          </div>
+        </div>
+      </Card>
+
+      <Card class="p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-sm font-medium text-gray-500">Recent Signups</p>
+            <p class="text-2xl font-semibold text-gray-900">{{ stats.recentSignups }}</p>
+          </div>
+          <div class="h-8 w-8 rounded-md bg-purple-100 flex items-center justify-center">
+            <svg class="h-5 w-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+          </div>
+        </div>
+      </Card>
+    </div>
+
     <!-- Recent Tenants -->
     <Card class="p-6">
       <div class="flex items-center justify-between mb-4">
@@ -140,7 +185,10 @@ const stats = ref({
   totalTenants: 0,
   totalConversations: 0,
   totalKBSources: 0,
-  totalUsers: 0
+  totalUsers: 0,
+  activeTenants: 0,
+  totalMessages: 0,
+  recentSignups: 0
 })
 
 const recentTenants = ref<Tenant[]>([])
@@ -166,7 +214,10 @@ async function loadDashboardData() {
         totalTenants: platformData.overview.total_tenants,
         totalConversations: platformData.overview.total_conversations,
         totalKBSources: platformData.overview.total_kb_sources,
-        totalUsers: platformData.overview.total_users
+        totalUsers: platformData.overview.total_users,
+        activeTenants: platformData.overview.active_tenants || 0,
+        totalMessages: platformData.overview.total_messages || 0,
+        recentSignups: platformData.overview.recent_signups || 0
       }
     } else {
       // Fallback to calculated stats
@@ -174,7 +225,14 @@ async function loadDashboardData() {
         totalTenants: tenantsStore.pagination.total_count,
         totalConversations: tenantsStore.tenants.reduce((sum, tenant) => sum + tenant.conversations_count, 0),
         totalKBSources: tenantsStore.tenants.reduce((sum, tenant) => sum + tenant.kb_sources_count, 0),
-        totalUsers: 0
+        totalUsers: 0,
+        activeTenants: tenantsStore.tenants.filter(t => t.status === 'active').length,
+        totalMessages: tenantsStore.tenants.reduce((sum, tenant) => sum + (tenant.messages_count || 0), 0),
+        recentSignups: tenantsStore.tenants.filter(t => {
+          const createdDate = new Date(t.created_at)
+          const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+          return createdDate > weekAgo
+        }).length
       }
     }
   } catch (error) {

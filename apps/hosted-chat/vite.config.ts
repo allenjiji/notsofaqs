@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [vue()],
   base: '/',
   build: {
-    outDir: '../web-rails/public/hosted-chat',
+    outDir: 'dist',
     emptyOutDir: true
   },
   resolve: {

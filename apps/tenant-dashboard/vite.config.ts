@@ -16,7 +16,7 @@ export default defineConfig({
     host: '0.0.0.0',
   },
   build: {
-    outDir: '../web-rails/public/tenant-dashboard',
+    outDir: 'dist',
     emptyOutDir: true,
   },
 })

@@ -16,7 +16,7 @@ export default defineConfig({
     port: 5174,
   },
   build: {
-    outDir: '../web-rails/public/admin-dashboard',
+    outDir: 'dist',
     emptyOutDir: true,
     sourcemap: true,
   },

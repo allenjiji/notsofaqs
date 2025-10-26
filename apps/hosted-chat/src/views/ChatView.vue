@@ -47,7 +47,21 @@
 
         <!-- Messages -->
         <div v-if="chatStore.loading" class="max-w-4xl mx-auto px-4 pb-6">
-          <LoadingSkeleton />
+          <div class="qa-pair">
+            <!-- Question -->
+            <div class="question-section">
+              <h2 class="question-heading">{{ chatStore.question }}</h2>
+            </div>
+
+            <!-- Answer with shimmer loading -->
+            <div class="answer-section">
+              <div class="answer-content shimmer-loading">
+                <div class="shimmer-line"></div>
+                <div class="shimmer-line"></div>
+                <div class="shimmer-line short"></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div v-else-if="chatStore.hasMessages" class="max-w-4xl mx-auto px-4 pb-6 space-y-8">
@@ -138,20 +152,34 @@ const qaPairs = computed(() => {
   }> = []
 
   const messages = chatStore.messages
-  for (let i = 0; i < messages.length; i += 2) {
-    const question = messages[i]
-    const answer = messages[i + 1]
-
-    if (question && question.role === 'user' && answer && answer.role === 'assistant') {
-      pairs.push({
-        id: `${question.id}-${answer.id}`,
-        question: question.content,
-        answer: answer.content
-      })
+  
+  // Process messages in order, looking for user-assistant pairs
+  let i = 0
+  while (i < messages.length) {
+    const message = messages[i]
+    
+    if (message.role === 'user') {
+      // Look for the next assistant message
+      const nextMessage = messages[i + 1]
+      if (nextMessage && nextMessage.role === 'assistant') {
+        pairs.push({
+          id: `${message.id}-${nextMessage.id}`,
+          question: message.content,
+          answer: nextMessage.content
+        })
+        i += 2 // Skip both user and assistant messages
+      } else {
+        // User message without assistant response (shouldn't happen in normal flow)
+        i += 1
+      }
+    } else {
+      // Skip any orphaned assistant messages
+      i += 1
     }
   }
 
-  return pairs
+  // Reverse the array so newest questions appear at the top
+  return pairs.reverse()
 })
 
 // Handle ask submission
@@ -245,6 +273,20 @@ onMounted(async () => {
 
 .answer-content {
   @apply text-gray-800 leading-relaxed;
+}
+
+/* Shimmer loading styles */
+.shimmer-loading {
+  @apply space-y-3;
+}
+
+.shimmer-line {
+  @apply h-4 bg-gray-200 rounded animate-pulse;
+  width: 100%;
+}
+
+.shimmer-line.short {
+  width: 60%;
 }
 
 /* Smooth scroll behavior for new Q&A pairs */

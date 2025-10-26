@@ -70,7 +70,7 @@
 
             <div class="space-y-2 text-sm text-gray-600">
               <div class="flex justify-between">
-                <span class="font-medium">Organization URL:</span>
+                <span class="font-medium">Organization Subdomain:</span>
                 <span class="font-mono">{{ getBaseUrl() }}/{{ authStore.user?.tenant?.slug }}</span>
               </div>
 

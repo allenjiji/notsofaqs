@@ -50,7 +50,7 @@
           <LoadingSkeleton />
         </div>
 
-        <div v-else-if="chatStore.hasMessages" class="max-w-4xl mx-auto px-4 pb-6 space-y-6">
+        <div v-else-if="chatStore.hasMessages" class="max-w-4xl mx-auto px-4 pb-6 space-y-8">
           <div
             v-for="qaPair in qaPairs"
             :key="qaPair.id"
@@ -58,21 +58,13 @@
           >
             <!-- Question -->
             <div class="question-section">
-              <h3 class="question-heading">{{ qaPair.question }}</h3>
-              <div class="question-meta">
-                <span class="question-time">{{ formatTime(qaPair.timestamp) }}</span>
-              </div>
+              <h2 class="question-heading">{{ qaPair.question }}</h2>
             </div>
 
             <!-- Answer -->
             <div class="answer-section">
               <div class="answer-content">
-                <div class="prose prose-slate max-w-none prose-sm" v-html="qaPair.answer"></div>
-              </div>
-              <div v-if="qaPair.citations && qaPair.citations.length > 0" class="citations-section">
-                <div class="flex flex-wrap gap-2">
-                  <SourceChip v-for="citation in qaPair.citations" :key="citation.n" :citation="citation" />
-                </div>
+                <div class="prose prose-slate max-w-none" v-html="qaPair.answer"></div>
               </div>
             </div>
           </div>
@@ -118,7 +110,6 @@ import AskBar from '@/components/AskBar.vue'
 import AnswerCard from '@/components/AnswerCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import LoadingSkeleton from '@/components/LoadingSkeleton.vue'
-import SourceChip from '@/components/SourceChip.vue'
 
 interface Props {
   tenant?: string
@@ -138,20 +129,12 @@ const runtimeConfig = ref<RuntimeConfig>(getRuntimeConfig())
 const showThemeToggle = computed(() => isDevThemeMode())
 const themePresets = getThemePresets()
 
-// Format time for display
-function formatTime(timestamp: string): string {
-  const date = new Date(timestamp)
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-}
-
 // Group messages into Q&A pairs
 const qaPairs = computed(() => {
   const pairs: Array<{
     id: string
     question: string
     answer: string
-    timestamp: string
-    citations: any[]
   }> = []
 
   const messages = chatStore.messages
@@ -163,9 +146,7 @@ const qaPairs = computed(() => {
       pairs.push({
         id: `${question.id}-${answer.id}`,
         question: question.content,
-        answer: answer.content,
-        timestamp: question.created_at,
-        citations: answer.citations || []
+        answer: answer.content
       })
     }
   }
@@ -247,31 +228,23 @@ onMounted(async () => {
 
 <style scoped>
 .qa-pair {
-  @apply mb-8;
+  @apply mb-12;
 }
 
 .question-section {
-  @apply mb-4;
+  @apply mb-6;
 }
 
 .question-heading {
-  @apply text-lg font-semibold text-gray-900 mb-2;
-}
-
-.question-meta {
-  @apply flex items-center text-sm text-gray-500;
-}
-
-.question-time {
-  @apply text-xs;
+  @apply text-2xl font-bold text-gray-900 leading-tight;
 }
 
 .answer-section {
-  @apply ml-4;
+  @apply ml-0;
 }
 
 .answer-content {
-  @apply bg-gray-50 rounded-lg p-4;
+  @apply text-gray-800 leading-relaxed;
 }
 
 /* Smooth scroll behavior for new Q&A pairs */

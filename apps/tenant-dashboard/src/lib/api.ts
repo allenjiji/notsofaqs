@@ -143,6 +143,17 @@ class ApiClient {
     const response = await this.client.get('/tenant_dashboard/widget_config/installation')
     return response.data
   }
+
+  // Sessions endpoints
+  async getSessions(): Promise<{ sessions: any[] }> {
+    const response = await this.client.get('/tenant_dashboard/sessions')
+    return response.data
+  }
+
+  async getSessionMessages(sessionId: string): Promise<{ messages: any[] }> {
+    const response = await this.client.get(`/tenant_dashboard/sessions/${sessionId}`)
+    return response.data
+  }
 }
 
 export const api = new ApiClient()

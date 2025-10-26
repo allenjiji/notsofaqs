@@ -44,6 +44,11 @@ const router = createRouter({
           path: 'conversations',
           name: 'ManageConversations',
           component: () => import('@/views/ConversationsView.vue')
+        },
+        {
+          path: 'sessions',
+          name: 'ManageSessions',
+          component: () => import('@/views/SessionsView.vue')
         }
       ]
     }

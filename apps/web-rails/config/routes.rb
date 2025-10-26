@@ -51,6 +51,8 @@ Rails.application.routes.draw do
         get 'widget_config/installation', to: 'widget_config#installation'
         get 'conversations', to: 'conversations#index'
         get 'conversations/:id', to: 'conversations#show'
+        get 'sessions', to: 'sessions#index'
+        get 'sessions/:id', to: 'sessions#show'
         get 'analytics/dashboard', to: 'analytics#dashboard'
         get 'analytics/conversations', to: 'analytics#conversations'
         get 'analytics/messages', to: 'analytics#messages'

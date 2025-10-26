@@ -62,6 +62,18 @@
             >
               Knowledge Base
             </router-link>
+
+            <!-- Sessions Tab -->
+            <router-link
+              to="/manage/sessions"
+              class="relative z-10 px-6 py-3 text-sm font-medium border-b-2 transition-colors duration-200"
+              :class="{
+                'border-blue-500 text-blue-600': $route.name === 'ManageSessions',
+                'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300': $route.name !== 'ManageSessions'
+              }"
+            >
+              Sessions
+            </router-link>
           </div>
         </div>
       </div>

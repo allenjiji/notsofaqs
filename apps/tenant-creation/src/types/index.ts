@@ -23,7 +23,6 @@ export interface Tenant {
 export interface TenantCreationForm {
   slug: string
   name: string
-  primary_color: string
 }
 
 export interface ApiResponse<T> {

@@ -159,26 +159,6 @@
             </p>
           </div>
 
-          <div>
-            <label for="primary_color" class="block text-sm font-medium text-gray-700">
-              Primary Color
-            </label>
-            <div class="mt-1 flex items-center space-x-3">
-              <input
-                id="primary_color"
-                v-model="form.primary_color"
-                type="color"
-                class="h-10 w-20 border border-gray-300 rounded-md"
-              />
-              <input
-                v-model="form.primary_color"
-                type="text"
-                class="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                placeholder="#3b82f6"
-              />
-            </div>
-          </div>
-
           <!-- Error Message -->
           <div v-if="tenantStore.error" class="rounded-md bg-red-50 p-4">
             <div class="flex">
@@ -229,8 +209,7 @@ const tenantStore = useTenantStore()
 
 const form = ref<TenantCreationForm>({
   name: '',
-  slug: '',
-  primary_color: '#3b82f6'
+  slug: ''
 })
 
 const isFormValid = computed(() => {

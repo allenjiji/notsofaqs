@@ -142,6 +142,8 @@ watch(
 function handleSubmit() {
   if (localQuestion.value.trim() && !props.loading) {
     emit('submit', localQuestion.value.trim())
+    // Clear input after submission
+    localQuestion.value = ''
   }
 }
 

@@ -52,28 +52,27 @@
 
         <div v-else-if="chatStore.hasMessages" class="max-w-4xl mx-auto px-4 pb-6 space-y-6">
           <div
-            v-for="message in chatStore.messages"
-            :key="message.id"
-            class="flex"
-            :class="message.role === 'user' ? 'justify-end' : 'justify-start'"
+            v-for="qaPair in qaPairs"
+            :key="qaPair.id"
+            class="qa-pair"
           >
-            <div
-              class="max-w-3xl rounded-lg px-4 py-3"
-              :class="message.role === 'user'
-                ? 'bg-blue-600 text-white'
-                : 'bg-gray-100 text-gray-900'"
-            >
-              <div v-if="message.role === 'assistant'" class="prose prose-sm max-w-none">
-                <div v-html="message.content"></div>
+            <!-- Question -->
+            <div class="question-section">
+              <h3 class="question-heading">{{ qaPair.question }}</h3>
+              <div class="question-meta">
+                <span class="question-time">{{ formatTime(qaPair.timestamp) }}</span>
               </div>
-              <div v-else>
-                {{ message.content }}
+            </div>
+
+            <!-- Answer -->
+            <div class="answer-section">
+              <div class="answer-content">
+                <div class="prose prose-slate max-w-none prose-sm" v-html="qaPair.answer"></div>
               </div>
-              <div
-                class="text-xs mt-2 opacity-70"
-                :class="message.role === 'user' ? 'text-blue-100' : 'text-gray-500'"
-              >
-                {{ formatTime(message.created_at) }}
+              <div v-if="qaPair.citations && qaPair.citations.length > 0" class="citations-section">
+                <div class="flex flex-wrap gap-2">
+                  <SourceChip v-for="citation in qaPair.citations" :key="citation.n" :citation="citation" />
+                </div>
               </div>
             </div>
           </div>
@@ -119,6 +118,7 @@ import AskBar from '@/components/AskBar.vue'
 import AnswerCard from '@/components/AnswerCard.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import LoadingSkeleton from '@/components/LoadingSkeleton.vue'
+import SourceChip from '@/components/SourceChip.vue'
 
 interface Props {
   tenant?: string
@@ -143,6 +143,35 @@ function formatTime(timestamp: string): string {
   const date = new Date(timestamp)
   return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 }
+
+// Group messages into Q&A pairs
+const qaPairs = computed(() => {
+  const pairs: Array<{
+    id: string
+    question: string
+    answer: string
+    timestamp: string
+    citations: any[]
+  }> = []
+
+  const messages = chatStore.messages
+  for (let i = 0; i < messages.length; i += 2) {
+    const question = messages[i]
+    const answer = messages[i + 1]
+
+    if (question && question.role === 'user' && answer && answer.role === 'assistant') {
+      pairs.push({
+        id: `${question.id}-${answer.id}`,
+        question: question.content,
+        answer: answer.content,
+        timestamp: question.created_at,
+        citations: answer.citations || []
+      })
+    }
+  }
+
+  return pairs
+})
 
 // Handle ask submission
 async function handleAsk(_question: string) {
@@ -215,3 +244,49 @@ onMounted(async () => {
   }
 })
 </script>
+
+<style scoped>
+.qa-pair {
+  @apply mb-8;
+}
+
+.question-section {
+  @apply mb-4;
+}
+
+.question-heading {
+  @apply text-lg font-semibold text-gray-900 mb-2;
+}
+
+.question-meta {
+  @apply flex items-center text-sm text-gray-500;
+}
+
+.question-time {
+  @apply text-xs;
+}
+
+.answer-section {
+  @apply ml-4;
+}
+
+.answer-content {
+  @apply bg-gray-50 rounded-lg p-4;
+}
+
+/* Smooth scroll behavior for new Q&A pairs */
+.qa-pair {
+  animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>

@@ -56,7 +56,7 @@ export const useChatStore = defineStore('chat', () => {
 
   async function askQuestion(runtime: RuntimeConfig, questionText?: string) {
     const questionToAsk = questionText || question.value
-    
+
     if (!questionToAsk.trim()) {
       error.value = 'Please enter a question'
       return

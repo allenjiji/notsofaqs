@@ -184,12 +184,12 @@ out/
 # =============================================================================
 
 # Rails public assets (built frontend applications)
-# These are built by Railway during deployment
-apps/web-rails/public/admin-dashboard/
-apps/web-rails/public/tenant-dashboard/
-apps/web-rails/public/hosted-chat/
-apps/web-rails/public/landing-page/
-apps/web-rails/public/tenant-creation/
+# Committing these so Railway can use pre-built assets
+# apps/web-rails/public/admin-dashboard/
+# apps/web-rails/public/tenant-dashboard/
+# apps/web-rails/public/hosted-chat/
+# apps/web-rails/public/landing-page/
+# apps/web-rails/public/tenant-creation/
 
 # Rails log files
 apps/web-rails/log/

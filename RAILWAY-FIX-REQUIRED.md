@@ -2,10 +2,10 @@
 
 ## What We Did
 
-✅ **Removed all frontend build artifacts from git** (71 files deleted)  
-✅ **Activated gitignore** to prevent future commits of build files  
-✅ **Railway will now build assets during deployment**  
-✅ **Follows standard practice** of not committing build artifacts  
+✅ **Removed all frontend build artifacts from git** (71 files deleted)
+✅ **Activated gitignore** to prevent future commits of build files
+✅ **Railway will now build assets during deployment**
+✅ **Follows standard practice** of not committing build artifacts
 
 ## What You Need to Do Now
 
@@ -20,7 +20,7 @@
 ### Step 2: Trigger Redeploy
 
 1. Go to **Deployments** tab
-2. Click **"Deploy"** or **"Redeploy"** button  
+2. Click **"Deploy"** or **"Redeploy"** button
 3. Watch the build logs
 
 ### Step 3: Verify Build Logs
@@ -47,7 +47,7 @@ This means Railway is building assets from source! ✅
 
 With Root Directory set to `apps/web-rails`, Railway will:
 1. Clone the entire repository
-2. Build from `apps/web-rails` directory  
+2. Build from `apps/web-rails` directory
 3. Run `build-frontend.sh` which finds `../apps/` directory
 4. Build all frontend apps with `NODE_ENV=production`
 5. Copy built assets to `public/` directories
@@ -92,7 +92,7 @@ Once deployed successfully:
 
 ---
 
-**TL;DR**: 
+**TL;DR**:
 1. Railway Settings → Root Directory = `apps/web-rails`
 2. Deploy
 3. Railway builds everything fresh! ✅

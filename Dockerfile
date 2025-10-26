@@ -51,6 +51,12 @@ RUN npm ci --production=false
 COPY apps/landing-page ./
 RUN NODE_ENV=production npm run build
 
+# Debug: List what was built
+RUN echo "=== Landing Page Build Output ===" && \
+    ls -la dist/ && \
+    echo "=== Contents of dist ===" && \
+    find dist/ -type f
+
 # =============================================================================
 # Stage 5: Build Tenant Creation
 # =============================================================================
@@ -94,6 +100,16 @@ COPY --from=hosted-chat-builder /build/dist ./public/hosted-chat
 COPY --from=landing-page-builder /build/dist ./public/landing-page
 COPY --from=tenant-creation-builder /build/dist ./public/tenant-creation
 
+# Debug: List what was copied
+RUN echo "=== Frontend assets copied ===" && \
+    ls -la public/ && \
+    echo "=== Admin Dashboard ===" && \
+    ls -la public/admin-dashboard/ && \
+    echo "=== Landing Page ===" && \
+    ls -la public/landing-page/ && \
+    echo "=== Tenant Dashboard ===" && \
+    ls -la public/tenant-dashboard/
+
 # Precompile bootsnap for faster boot times
 RUN bundle exec bootsnap precompile --gemfile app/ lib/
 
@@ -102,4 +118,3 @@ EXPOSE 3000
 
 # Start the server
 CMD ["./start.sh"]
-

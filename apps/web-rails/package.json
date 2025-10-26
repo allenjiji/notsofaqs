@@ -1,0 +1,12 @@
+{
+  "name": "notsofaqs-rails",
+  "version": "1.0.0",
+  "description": "Rails API gateway for NotSoFAQs",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "./build-frontend.sh"
+  }
+}

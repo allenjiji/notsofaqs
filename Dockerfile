@@ -102,3 +102,4 @@ EXPOSE 3000
 
 # Start the server
 CMD ["./start.sh"]
+

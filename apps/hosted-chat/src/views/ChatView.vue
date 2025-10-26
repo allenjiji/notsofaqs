@@ -46,7 +46,8 @@
         />
 
         <!-- Messages -->
-        <div v-if="chatStore.loading" class="max-w-4xl mx-auto px-4 pb-6">
+        <div v-if="chatStore.loading" class="max-w-4xl mx-auto px-4 pb-6 space-y-8">
+          <!-- Current question being asked with loading -->
           <div class="qa-pair">
             <!-- Question -->
             <div class="question-section">
@@ -59,6 +60,25 @@
                 <div class="shimmer-line"></div>
                 <div class="shimmer-line"></div>
                 <div class="shimmer-line short"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Previous Q&A pairs -->
+          <div
+            v-for="qaPair in qaPairs"
+            :key="qaPair.id"
+            class="qa-pair"
+          >
+            <!-- Question -->
+            <div class="question-section">
+              <h2 class="question-heading">{{ qaPair.question }}</h2>
+            </div>
+
+            <!-- Answer -->
+            <div class="answer-section">
+              <div class="answer-content">
+                <div class="prose prose-slate max-w-none" v-html="qaPair.answer"></div>
               </div>
             </div>
           </div>
@@ -191,10 +211,10 @@ async function handleAsk(question: string) {
     console.error('Cannot use chat: tenant not validated')
     return
   }
-  
+
   // Store the current question being asked
   currentQuestion.value = question
-  
+
   await chatStore.askQuestion(runtimeConfig.value, question)
 }
 

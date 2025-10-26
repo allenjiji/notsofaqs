@@ -44,8 +44,8 @@
               to="/"
               class="relative z-10 px-6 py-3 text-sm font-medium border-b-2 transition-colors duration-200"
               :class="{
-                'border-blue-500 text-blue-600': $route.name === 'DashboardHome',
-                'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300': $route.name !== 'DashboardHome'
+                'border-blue-500 text-blue-600': $route.name === 'DashboardHome' || $route.name === 'ManageDashboardHome',
+                'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300': $route.name !== 'DashboardHome' && $route.name !== 'ManageDashboardHome'
               }"
             >
               Dashboard
@@ -56,8 +56,8 @@
               to="/kb-sources"
               class="relative z-10 px-6 py-3 text-sm font-medium border-b-2 transition-colors duration-200"
               :class="{
-                'border-blue-500 text-blue-600': $route.name === 'KBSources',
-                'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300': $route.name !== 'KBSources'
+                'border-blue-500 text-blue-600': $route.name === 'KBSources' || $route.name === 'ManageKBSources',
+                'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300': $route.name !== 'KBSources' && $route.name !== 'ManageKBSources'
               }"
             >
               Knowledge Base

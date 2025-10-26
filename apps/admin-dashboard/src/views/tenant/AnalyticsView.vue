@@ -21,7 +21,7 @@
             <p class="text-2xl font-bold text-blue-900">{{ analytics.overview.total_conversations }}</p>
           </div>
           <div class="bg-green-50 p-4 rounded-lg">
-            <p class="text-sm font-medium text-green-600">Total Messages</p>
+            <p class="text-sm font-medium text-green-600">Total QNAs</p>
             <p class="text-2xl font-bold text-green-900">{{ analytics.overview.total_messages }}</p>
           </div>
           <div class="bg-yellow-50 p-4 rounded-lg">

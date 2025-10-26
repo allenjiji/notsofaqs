@@ -93,7 +93,7 @@
       <Card class="p-6">
         <div class="flex items-center justify-between">
           <div>
-            <p class="text-sm font-medium text-gray-500">Total Messages</p>
+            <p class="text-sm font-medium text-gray-500">Total QNAs</p>
             <p class="text-2xl font-semibold text-gray-900">{{ stats.totalMessages }}</p>
           </div>
           <div class="h-8 w-8 rounded-md bg-blue-100 flex items-center justify-center">

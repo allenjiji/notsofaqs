@@ -54,8 +54,10 @@ export const useChatStore = defineStore('chat', () => {
     }
   }
 
-  async function askQuestion(runtime: RuntimeConfig) {
-    if (!question.value.trim()) {
+  async function askQuestion(runtime: RuntimeConfig, questionText?: string) {
+    const questionToAsk = questionText || question.value
+    
+    if (!questionToAsk.trim()) {
       error.value = 'Please enter a question'
       return
     }
@@ -65,7 +67,7 @@ export const useChatStore = defineStore('chat', () => {
 
     try {
       const apiService = createApiService(runtime)
-      const response = await apiService.chat.query(question.value, runtime.tenant, sessionId.value)
+      const response = await apiService.chat.query(questionToAsk, runtime.tenant, sessionId.value)
 
       // Update conversation ID if this is a new conversation
       if (response.conversation_id) {
@@ -76,7 +78,7 @@ export const useChatStore = defineStore('chat', () => {
       messages.value.push({
         id: response.user_message_id,
         role: 'user',
-        content: question.value,
+        content: questionToAsk,
         created_at: new Date().toISOString()
       })
 

@@ -195,7 +195,7 @@ async function handleAsk(question: string) {
   // Store the current question being asked
   currentQuestion.value = question
   
-  await chatStore.askQuestion(runtimeConfig.value)
+  await chatStore.askQuestion(runtimeConfig.value, question)
 }
 
 // Handle sample question
@@ -256,7 +256,7 @@ onMounted(async () => {
   if (initialQuestion && tenantStore.canUseChat) {
     chatStore.prefillFromURL(initialQuestion)
     // Auto-ask if question is provided in URL
-    await chatStore.askQuestion(runtimeConfig.value)
+    await chatStore.askQuestion(runtimeConfig.value, initialQuestion)
   }
 })
 </script>

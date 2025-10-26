@@ -253,11 +253,14 @@ async function handleSubmit() {
 
   const tenant = await tenantStore.createTenant(form.value)
   if (tenant) {
-    // Redirect to tenant dashboard with tenant parameter
+    // Reload user data to get the updated tenant information
+    await authStore.checkAuth()
+    
+    // Redirect to tenant dashboard
     const hostname = window.location.hostname
     const dashboardUrl = (hostname === 'localhost' || hostname.includes('.localhost'))
-      ? `http://localhost:3000/manage?tenant=${tenant.slug}`
-      : `https://getaskaway.com/manage?tenant=${tenant.slug}`
+      ? `http://localhost:3000/manage`
+      : `https://getaskaway.com/manage`
 
     window.location.href = dashboardUrl
   }
@@ -275,8 +278,8 @@ function goToDashboard() {
   if (authStore.user?.tenant) {
     const hostname = window.location.hostname
     const dashboardUrl = (hostname === 'localhost' || hostname.includes('.localhost'))
-      ? `http://localhost:3000/manage?tenant=${authStore.user.tenant.slug}`
-      : `https://getaskaway.com/manage?tenant=${authStore.user.tenant.slug}`
+      ? `http://localhost:3000/manage`
+      : `https://getaskaway.com/manage`
 
     window.location.href = dashboardUrl
   }

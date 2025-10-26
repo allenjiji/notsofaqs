@@ -146,7 +146,7 @@ Rails.application.routes.draw do
     get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
   end
 
-  # Production tenant subdomain routes - serve tenant dashboard by default
+  # Production tenant subdomain routes - redirect root to hosted chat
   constraints ->(request) {
     if Rails.env.development?
       request.host.match?(/^[^.]+\.localhost$/) &&
@@ -158,20 +158,17 @@ Rails.application.routes.draw do
   } do
     # Asset routes (must come before the catch-all route)
     get 'manage/assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
-    get 'assets/*path', to: 'frontend#serve_tenant_dashboard_asset', constraints: { path: /.*/ }
+    get 'assets/*path', to: 'frontend#serve_hosted_chat_asset', constraints: { path: /.*/ }
 
-    # Tenant dashboard routes
+    # Tenant dashboard routes (authenticated - login page if not signed in)
     get 'manage/*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
     get 'manage', to: 'frontend#tenant_dashboard'
 
-    # Hosted chat routes
+    # Hosted chat routes (public)
     get 'ask', to: 'frontend#hosted_chat'
 
-    # Catch-all route for tenant dashboard (handles /callback, /login, etc.)
-    get '*path', to: 'frontend#tenant_dashboard', constraints: { path: /.*/ }
-
-    # Default to tenant dashboard for production tenant subdomains
-    get '/', to: 'frontend#tenant_dashboard'
+    # Default redirect to /ask (hosted chat) for production tenant subdomains
+    get '/', to: redirect('/ask')
   end
 
   # Main domain routes (localhost and getaskaway.com)

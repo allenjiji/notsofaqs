@@ -20,6 +20,7 @@ export default defineConfig({
       },
     },
   },
+  // Keep as /tenant-creation/ since routes expect assets at /tenant-creation/assets/*
   base: '/tenant-creation/',
   server: {
     port: 5176,

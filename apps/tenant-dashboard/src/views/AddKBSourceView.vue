@@ -220,7 +220,8 @@ function initializeForm(retryCount = 0) {
       styles: "height: 100%; width: 100%;",
       queryParams: {
         "dynamicHeight": true,
-        "email": authStore.user?.email
+        "email": authStore.user?.email,
+        "tenant_id": authStore.tenant?.id
       },
     })
 

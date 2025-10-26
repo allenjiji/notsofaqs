@@ -7,19 +7,19 @@
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
               <span class="text-white font-bold text-lg">AA</span>
-            </div>
+        </div>
             <div>
               <h1 class="text-xl font-bold text-gray-900">AskAway</h1>
               <p class="text-xs text-gray-500">AI-Powered FAQ Platform</p>
-            </div>
-          </div>
+        </div>
+      </div>
 
           <nav class="hidden md:flex items-center gap-8">
             <a href="#features" class="text-gray-600 hover:text-gray-900 font-medium">Features</a>
             <a href="#pricing" class="text-gray-600 hover:text-gray-900 font-medium">Pricing</a>
             <a href="#about" class="text-gray-600 hover:text-gray-900 font-medium">About</a>
             <a href="#docs" class="text-gray-600 hover:text-gray-900 font-medium">Docs</a>
-          </nav>
+    </nav>
 
           <div class="flex items-center gap-4">
             <a href="/create-app" class="text-gray-600 hover:text-gray-900 font-medium">Log in</a>

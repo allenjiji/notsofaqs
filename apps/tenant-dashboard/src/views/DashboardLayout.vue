@@ -10,22 +10,6 @@
                 {{ authStore.tenant?.name || 'Tenant Dashboard' }}
               </h1>
             </div>
-            <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
-              <router-link
-                to="/"
-                class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm"
-                :class="{ 'border-blue-500 text-gray-900': $route.name === 'DashboardHome' }"
-              >
-                Dashboard
-              </router-link>
-              <router-link
-                to="/kb-sources"
-                class="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm"
-                :class="{ 'border-blue-500 text-gray-900': $route.name === 'KBSources' }"
-              >
-                Knowledge Base
-              </router-link>
-            </div>
           </div>
           <div class="flex items-center">
             <div class="flex-shrink-0">
@@ -49,9 +33,54 @@
       </div>
     </nav>
 
+    <!-- Tabbed Interface -->
+    <div class="bg-gradient-to-b from-yellow-200 to-blue-600">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative">
+          <!-- Tab Container -->
+          <div class="flex space-x-0">
+            <!-- Dashboard Tab -->
+            <router-link
+              to="/"
+              class="relative z-10 px-6 py-3 text-sm font-medium rounded-t-lg transition-all duration-200"
+              :class="{
+                'bg-white text-blue-900 border-t-2 border-r-2 border-blue-900 shadow-lg': $route.name === 'DashboardHome',
+                'bg-yellow-100 text-blue-800 border-t border-r border-blue-800 hover:bg-yellow-50': $route.name !== 'DashboardHome'
+              }"
+            >
+              <div class="flex items-center space-x-2">
+                <div class="w-2 h-2 bg-blue-900 rounded-full"></div>
+                <div class="w-8 h-0.5 bg-blue-900"></div>
+                <div class="w-2 h-2 bg-blue-900 rounded-full"></div>
+              </div>
+              <span class="ml-2">Dashboard</span>
+            </router-link>
+
+            <!-- Knowledge Base Tab -->
+            <router-link
+              to="/kb-sources"
+              class="relative z-10 px-6 py-3 text-sm font-medium rounded-t-lg transition-all duration-200"
+              :class="{
+                'bg-white text-blue-900 border-t-2 border-r-2 border-blue-900 shadow-lg': $route.name === 'KBSources',
+                'bg-yellow-100 text-blue-800 border-t border-r border-blue-800 hover:bg-yellow-50': $route.name !== 'KBSources'
+              }"
+            >
+              <div class="flex items-center space-x-2">
+                <div class="w-6 h-0.5 bg-blue-900"></div>
+                <div class="w-2 h-2 bg-blue-900 rounded-full"></div>
+              </div>
+              <span class="ml-2">Knowledge Base</span>
+            </router-link>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Main content -->
     <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
-      <router-view />
+      <div class="bg-white rounded-lg shadow-sm border border-gray-200 min-h-96">
+        <router-view />
+      </div>
     </main>
   </div>
 </template>

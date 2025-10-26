@@ -1,5 +1,5 @@
 <template>
-  <div class="px-4 py-6 sm:px-0">
+  <div class="p-6">
     <!-- Welcome Header -->
     <div class="mb-8">
       <h1 class="text-2xl font-bold text-gray-900">

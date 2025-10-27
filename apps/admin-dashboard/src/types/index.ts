@@ -10,6 +10,7 @@ export interface User {
   auth0_id?: string
   auth0_picture?: string
   created_at: string
+  last_login_at?: string
 }
 
 export interface Tenant {
@@ -26,6 +27,7 @@ export interface Tenant {
   api_keys_count: number
   kb_sources_count: number
   conversations_count: number
+  messages_count?: number
   widget_config?: WidgetConfig
 }
 
@@ -140,6 +142,7 @@ export interface PlatformAnalytics {
     total_kb_sources: number
     active_kb_sources: number
     avg_messages_per_conversation: number
+    recent_signups?: number
   }
   tenant_growth: Record<string, number>
   top_tenants_by_conversations: Array<{

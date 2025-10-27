@@ -10,7 +10,7 @@
           </p>
         </div>
         <router-link
-          to="/kb-sources/add"
+          to="/manage/kb-sources/add"
           class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium"
         >
           Add Source
@@ -32,7 +32,7 @@
       <p class="mt-1 text-sm text-gray-500">Get started by adding your first knowledge base source.</p>
       <div class="mt-6">
         <router-link
-          to="/kb-sources/add"
+          to="/manage/kb-sources/add"
           class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium"
         >
           Add Source

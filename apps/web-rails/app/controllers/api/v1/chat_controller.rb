@@ -104,24 +104,24 @@ class Api::V1::ChatController < ApplicationController
 
   def identify_tenant_by_pubkey
     pub = request.headers["X-NONFAQS-PUBKEY"] || params[:pubkey]
-    
+
     # Try to find API key by public key
     api_key = ApiKey.find_by(public_key: pub)
-    
+
     if api_key
       @tenant = api_key.tenant
     else
       # Fallback: resolve tenant from subdomain for hosted chat
       tenant_slug = request.env['tenant.slug']
-      
+
       if tenant_slug.present?
         @tenant = Tenant.find_by(slug: tenant_slug, status: 'active')
-        
+
         if @tenant.nil?
           render json: { error: "Tenant not found or inactive" }, status: :not_found
           return
         end
-        
+
         # Verify tenant has at least one active API key
         unless @tenant.api_keys.where(status: 'active').exists?
           render json: { error: "Tenant has no active API keys" }, status: :forbidden

@@ -233,9 +233,9 @@ function getBaseUrl() {
 function getSubdomainUrl() {
   const hostname = window.location.hostname
   const tenantSlug = authStore.user?.tenant?.slug
-  
+
   if (!tenantSlug) return ''
-  
+
   if (hostname === 'localhost' || hostname.includes('.localhost')) {
     return `http://${tenantSlug}.localhost:3000`
   }
@@ -289,7 +289,7 @@ async function logout() {
 function goToDashboard() {
   if (authStore.user?.tenant) {
     const subdomainUrl = getSubdomainUrl()
-    window.location.href = subdomainUrl
+    window.location.href = `${subdomainUrl}/manage`
   }
 }
 </script>

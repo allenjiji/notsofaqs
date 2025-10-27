@@ -71,7 +71,7 @@
             <div class="space-y-2 text-sm text-gray-600">
               <div class="flex justify-between">
                 <span class="font-medium">Organization Subdomain:</span>
-                <span class="font-mono">{{ getBaseUrl() }}/{{ authStore.user?.tenant?.slug }}</span>
+                <span class="font-mono">{{ getSubdomainUrl() }}</span>
               </div>
 
               <div class="flex justify-between">
@@ -230,6 +230,18 @@ function getBaseUrl() {
   return 'https://getaskaway.com'
 }
 
+function getSubdomainUrl() {
+  const hostname = window.location.hostname
+  const tenantSlug = authStore.user?.tenant?.slug
+  
+  if (!tenantSlug) return ''
+  
+  if (hostname === 'localhost' || hostname.includes('.localhost')) {
+    return `http://${tenantSlug}.localhost:3000`
+  }
+  return `https://${tenantSlug}.getaskaway.com`
+}
+
 function formatDate(dateString: string | undefined) {
   if (!dateString) return 'Unknown'
   const date = new Date(dateString)
@@ -276,12 +288,8 @@ async function logout() {
 
 function goToDashboard() {
   if (authStore.user?.tenant) {
-    const hostname = window.location.hostname
-    const dashboardUrl = (hostname === 'localhost' || hostname.includes('.localhost'))
-      ? `http://localhost:3000/manage`
-      : `https://getaskaway.com/manage`
-
-    window.location.href = dashboardUrl
+    const subdomainUrl = getSubdomainUrl()
+    window.location.href = subdomainUrl
   }
 }
 </script>

@@ -13,8 +13,14 @@
       <div v-if="loading" class="loading-state">
         <div class="flex items-center space-x-2">
           <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
-          <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
-          <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+          <div
+            class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"
+            style="animation-delay: 0.2s"
+          ></div>
+          <div
+            class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"
+            style="animation-delay: 0.4s"
+          ></div>
           <span class="text-sm text-gray-500 ml-2">Generating answer...</span>
         </div>
       </div>

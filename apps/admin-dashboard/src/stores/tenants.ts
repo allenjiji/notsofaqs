@@ -11,7 +11,7 @@ export const useTenantsStore = defineStore('tenants', () => {
     current_page: 1,
     total_pages: 1,
     total_count: 0,
-    per_page: 10
+    per_page: 10,
   })
 
   async function fetchTenants(page = 1, perPage = 10) {
@@ -113,6 +113,6 @@ export const useTenantsStore = defineStore('tenants', () => {
     createTenant,
     updateTenant,
     deleteTenant,
-    validateSlug
+    validateSlug,
   }
 })

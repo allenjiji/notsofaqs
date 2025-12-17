@@ -11,7 +11,7 @@ export function formatDate(date: string | Date): string {
     month: 'short',
     day: 'numeric',
     hour: '2-digit',
-    minute: '2-digit'
+    minute: '2-digit',
   }).format(new Date(date))
 }
 
@@ -43,7 +43,11 @@ export function copyToClipboard(text: string): Promise<void> {
   }
 }
 
-export function generateWidgetCode(tenantSlug: string, publicKey: string, mode: 'modal' | 'inline' = 'modal'): string {
+export function generateWidgetCode(
+  tenantSlug: string,
+  publicKey: string,
+  mode: 'modal' | 'inline' = 'modal'
+): string {
   if (mode === 'modal') {
     return `<!-- Modal Widget -->
 <script src="https://morethanfaqs.com/widget/v1/widget.js"></script>
@@ -85,7 +89,10 @@ export function validateSlug(slug: string): { valid: boolean; message?: string }
   }
 
   if (!/^[a-z0-9-]+$/.test(slug)) {
-    return { valid: false, message: 'Slug can only contain lowercase letters, numbers, and hyphens' }
+    return {
+      valid: false,
+      message: 'Slug can only contain lowercase letters, numbers, and hyphens',
+    }
   }
 
   if (slug.startsWith('-') || slug.endsWith('-')) {

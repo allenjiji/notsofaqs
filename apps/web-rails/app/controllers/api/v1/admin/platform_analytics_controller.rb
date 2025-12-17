@@ -36,9 +36,9 @@ module Api
         def platform_overview_stats
           {
             total_tenants: Tenant.count,
-            active_tenants: Tenant.where(status: 'active').count,
-            inactive_tenants: Tenant.where(status: 'inactive').count,
-            suspended_tenants: Tenant.where(status: 'suspended').count,
+            active_tenants: Tenant.where(status: "active").count,
+            inactive_tenants: Tenant.where(status: "inactive").count,
+            suspended_tenants: Tenant.where(status: "suspended").count,
             total_conversations: Conversation.count,
             total_messages: Message.count,
             total_kb_sources: KbSource.count,
@@ -62,7 +62,7 @@ module Api
             total: conversations.count,
             by_source: conversations.group(:source).count,
             by_day: conversations.group_by_day(:created_at).count,
-            average_per_tenant: conversations.joins(:tenant).group('tenants.id').count.values.sum.to_f / Tenant.count
+            average_per_tenant: conversations.joins(:tenant).group("tenants.id").count.values.sum.to_f / Tenant.count
           }
         end
 
@@ -82,9 +82,9 @@ module Api
             total: KbSource.count,
             by_kind: KbSource.group(:kind).count,
             by_status: KbSource.group(:status).count,
-            active_sources: KbSource.where(status: 'active').count,
-            pending_sources: KbSource.where(status: 'pending').count,
-            failed_sources: KbSource.where(status: 'failed').count
+            active_sources: KbSource.where(status: "active").count,
+            pending_sources: KbSource.where(status: "pending").count,
+            failed_sources: KbSource.where(status: "failed").count
           }
         end
 
@@ -92,8 +92,8 @@ module Api
           {
             total: User.count,
             by_role: User.group(:role).count,
-            admin_users: User.where(role: 'admin').count,
-            tenant_users: User.where(role: 'tenant_user').count,
+            admin_users: User.where(role: "admin").count,
+            tenant_users: User.where(role: "tenant_user").count,
             users_with_tenants: User.joins(:tenant).count,
             users_without_tenants: User.left_joins(:tenant).where(tenants: { id: nil }).count
           }
@@ -112,8 +112,8 @@ module Api
         def top_active_tenants(date_range)
           Tenant.joins(:conversations)
                 .where(conversations: { created_at: date_range })
-                .group('tenants.id', 'tenants.name', 'tenants.slug')
-                .order('COUNT(conversations.id) DESC')
+                .group("tenants.id", "tenants.name", "tenants.slug")
+                .order("COUNT(conversations.id) DESC")
                 .limit(5)
                 .count
                 .map do |(tenant_id, name, slug), count|

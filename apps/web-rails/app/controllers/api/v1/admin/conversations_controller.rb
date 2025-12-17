@@ -5,7 +5,7 @@ module Api
     module Admin
       class ConversationsController < BaseController
         before_action :set_tenant
-        before_action :set_conversation, only: [:show, :destroy]
+        before_action :set_conversation, only: [ :show, :destroy ]
 
         # GET /api/v1/admin/tenants/:tenant_id/conversations
         def index
@@ -17,8 +17,8 @@ module Api
 
           # Apply filters
           @conversations = @conversations.where(source: params[:source]) if params[:source].present?
-          @conversations = @conversations.where('created_at >= ?', params[:from_date]) if params[:from_date].present?
-          @conversations = @conversations.where('created_at <= ?', params[:to_date]) if params[:to_date].present?
+          @conversations = @conversations.where("created_at >= ?", params[:from_date]) if params[:from_date].present?
+          @conversations = @conversations.where("created_at <= ?", params[:to_date]) if params[:to_date].present?
 
           render json: {
             conversations: @conversations.map(&method(:conversation_json)),
@@ -53,14 +53,14 @@ module Api
 
           # Apply same filters as index
           conversations = conversations.where(source: params[:source]) if params[:source].present?
-          conversations = conversations.where('created_at >= ?', params[:from_date]) if params[:from_date].present?
-          conversations = conversations.where('created_at <= ?', params[:to_date]) if params[:to_date].present?
+          conversations = conversations.where("created_at >= ?", params[:from_date]) if params[:from_date].present?
+          conversations = conversations.where("created_at <= ?", params[:to_date]) if params[:to_date].present?
 
           csv_data = generate_csv(conversations)
 
           send_data csv_data,
                     filename: "conversations_#{@tenant.slug}_#{Date.current.strftime('%Y%m%d')}.csv",
-                    type: 'text/csv'
+                    type: "text/csv"
         end
 
         private
@@ -69,9 +69,9 @@ module Api
           if current_user.admin?
             @tenant = Tenant.find(params[:tenant_id])
           else
-            @tenant = current_user.tenant
-            unless @tenant&.id == params[:tenant_id].to_i
-              render json: { error: 'Forbidden' }, status: :forbidden
+            @tenant = current_user.tenants.find_by(id: params[:tenant_id])
+            unless @tenant
+              render json: { error: "Forbidden" }, status: :forbidden
             end
           end
         end
@@ -104,10 +104,10 @@ module Api
         end
 
         def generate_csv(conversations)
-          require 'csv'
+          require "csv"
 
           CSV.generate do |csv|
-            csv << ['Conversation ID', 'Source', 'Session ID', 'Messages Count', 'Created At', 'Last Message At']
+            csv << [ "Conversation ID", "Source", "Session ID", "Messages Count", "Created At", "Last Message At" ]
 
             conversations.each do |conversation|
               csv << [

@@ -7,7 +7,7 @@ class KbSource < ApplicationRecord
   validates :kind, presence: true
   validate :validate_source_data
 
-  scope :from_neetoform, -> { where("metadata->>'source' = ?", 'neetoform') }
+  scope :from_neetoform, -> { where("metadata->>'source' = ?", "neetoform") }
   scope :by_submission_id, ->(submission_id) { where("metadata->>'submission_id' = ?", submission_id) }
 
   def neetoform_source?

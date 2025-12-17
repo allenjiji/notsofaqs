@@ -3,49 +3,57 @@
     <div class="mb-8 flex items-center justify-between">
       <div>
         <h1 class="text-2xl font-bold text-gray-900">Tenants</h1>
-        <p class="mt-2 text-sm text-gray-600">
-          Manage all your tenants and their configurations.
-        </p>
+        <p class="mt-2 text-sm text-gray-600">Manage all your tenants and their configurations.</p>
       </div>
-      <Button @click="showCreateModal = true">
-        Create Tenant
-      </Button>
+      <Button @click="showCreateModal = true"> Create Tenant </Button>
     </div>
 
     <!-- Tenants Table -->
     <Card class="overflow-hidden">
       <div v-if="loading" class="text-center py-8">
-        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+        <div
+          class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"
+        ></div>
         <p class="mt-2 text-sm text-gray-500">Loading tenants...</p>
       </div>
 
       <div v-else-if="tenantsStore.tenants.length === 0" class="text-center py-8">
         <p class="text-gray-500">No tenants found. Create your first tenant to get started.</p>
-        <Button @click="showCreateModal = true" class="mt-4">
-          Create Tenant
-        </Button>
+        <Button @click="showCreateModal = true" class="mt-4"> Create Tenant </Button>
       </div>
 
       <div v-else class="overflow-x-auto">
         <table class="min-w-full divide-y divide-gray-200">
           <thead class="bg-gray-50">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Tenant
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Status
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Conversations
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 KB Sources
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Created
               </th>
-              <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Actions
               </th>
             </tr>
@@ -60,7 +68,9 @@
               <td class="px-6 py-4 whitespace-nowrap">
                 <div class="flex items-center">
                   <div class="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center">
-                    <span class="text-sm font-medium text-gray-700">{{ tenant.name.charAt(0).toUpperCase() }}</span>
+                    <span class="text-sm font-medium text-gray-700">{{
+                      tenant.name.charAt(0).toUpperCase()
+                    }}</span>
                   </div>
                   <div class="ml-4">
                     <div class="text-sm font-medium text-gray-900">{{ tenant.name }}</div>
@@ -71,7 +81,11 @@
               <td class="px-6 py-4 whitespace-nowrap">
                 <span
                   class="inline-flex px-2 py-1 text-xs font-semibold rounded-full"
-                  :class="tenant.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'"
+                  :class="
+                    tenant.status === 'active'
+                      ? 'bg-green-100 text-green-800'
+                      : 'bg-gray-100 text-gray-800'
+                  "
                 >
                   {{ tenant.status || 'active' }}
                 </span>
@@ -99,7 +113,10 @@
       </div>
 
       <!-- Pagination -->
-      <div v-if="tenantsStore.pagination.total_pages > 1" class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6">
+      <div
+        v-if="tenantsStore.pagination.total_pages > 1"
+        class="bg-white px-4 py-3 flex items-center justify-between border-t border-gray-200 sm:px-6"
+      >
         <div class="flex-1 flex justify-between sm:hidden">
           <Button
             variant="outline"
@@ -122,9 +139,16 @@
           <div>
             <p class="text-sm text-gray-700">
               Showing
-              <span class="font-medium">{{ (tenantsStore.pagination.current_page - 1) * tenantsStore.pagination.per_page + 1 }}</span>
+              <span class="font-medium">{{
+                (tenantsStore.pagination.current_page - 1) * tenantsStore.pagination.per_page + 1
+              }}</span>
               to
-              <span class="font-medium">{{ Math.min(tenantsStore.pagination.current_page * tenantsStore.pagination.per_page, tenantsStore.pagination.total_count) }}</span>
+              <span class="font-medium">{{
+                Math.min(
+                  tenantsStore.pagination.current_page * tenantsStore.pagination.per_page,
+                  tenantsStore.pagination.total_count
+                )
+              }}</span>
               of
               <span class="font-medium">{{ tenantsStore.pagination.total_count }}</span>
               results
@@ -143,7 +167,9 @@
               <Button
                 variant="outline"
                 size="sm"
-                :disabled="tenantsStore.pagination.current_page === tenantsStore.pagination.total_pages"
+                :disabled="
+                  tenantsStore.pagination.current_page === tenantsStore.pagination.total_pages
+                "
                 @click="loadPage(tenantsStore.pagination.current_page + 1)"
               >
                 Next
@@ -161,10 +187,7 @@
       @click="showCreateModal = false"
     >
       <div class="flex min-h-screen items-center justify-center p-4">
-        <div
-          class="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6"
-          @click.stop
-        >
+        <div class="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6" @click.stop>
           <h3 class="text-lg font-medium text-gray-900 mb-4">Create New Tenant</h3>
 
           <form @submit.prevent="handleCreateTenant">
@@ -200,17 +223,10 @@
             </div>
 
             <div class="mt-6 flex justify-end space-x-3">
-              <Button
-                type="button"
-                variant="outline"
-                @click="showCreateModal = false"
-              >
+              <Button type="button" variant="outline" @click="showCreateModal = false">
                 Cancel
               </Button>
-              <Button
-                type="submit"
-                :disabled="createLoading"
-              >
+              <Button type="submit" :disabled="createLoading">
                 {{ createLoading ? 'Creating...' : 'Create Tenant' }}
               </Button>
             </div>
@@ -241,7 +257,7 @@ const createError = ref('')
 
 const createForm = ref({
   name: '',
-  slug: ''
+  slug: '',
 })
 
 onMounted(async () => {

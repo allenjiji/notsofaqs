@@ -29,7 +29,7 @@ module WebRails
     config.autoload_lib(ignore: %w[assets tasks])
 
     # Add constants directory to autoload paths
-    config.autoload_paths << Rails.root.join('app', 'constants')
+    config.autoload_paths << Rails.root.join("app", "constants")
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -49,7 +49,7 @@ module WebRails
     config.cache_store = :solid_cache_store
 
     # Add tenant resolver middleware
-    require_relative '../app/middleware/tenant_resolver'
+    require_relative "../app/middleware/tenant_resolver"
     config.middleware.use TenantResolver
   end
 end

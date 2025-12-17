@@ -13,7 +13,7 @@ This is a monorepo containing multiple applications and packages:
 - **apps/hosted-chat/**: Vue.js full-page chat application
 - **apps/admin-dashboard/**: Vue.js admin interface for platform management
 - **apps/tenant-dashboard/**: Vue.js interface for tenant users
-- **apps/widget-embed/**: Vue.js embeddable chat widget
+- **Widget Embed**: Embeddable chat widget (planned, not yet implemented)
 - **packages/**: Shared libraries and components
 
 ### Prerequisites
@@ -154,12 +154,8 @@ askaway/
 │   ├── hosted-chat/             # Vue.js full-page chat
 │   ├── admin-dashboard/         # Vue.js admin interface
 │   ├── tenant-dashboard/        # Vue.js tenant interface
-│   └── widget-embed/            # Vue.js embeddable widget
 ├── packages/
-│   ├── widget-loader/           # Plain JS loader
-│   ├── ui/                      # Shared UI components
-│   ├── ts-types/                # Shared TS types
-│   └── js-sdk/                  # Optional SDK
+│   └── shared-constants/        # Shared constants
 ├── scripts/                     # Development and build scripts
 ├── docker-compose.yml
 ├── package.json                 # JS workspaces root

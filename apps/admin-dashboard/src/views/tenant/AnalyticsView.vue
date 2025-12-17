@@ -2,14 +2,14 @@
   <div>
     <div class="mb-8">
       <h2 class="text-xl font-bold text-gray-900">Analytics</h2>
-      <p class="mt-2 text-sm text-gray-600">
-        View analytics and insights for {{ tenant.name }}.
-      </p>
+      <p class="mt-2 text-sm text-gray-600">View analytics and insights for {{ tenant.name }}.</p>
     </div>
 
     <Card class="p-6">
       <div v-if="loading" class="text-center py-8">
-        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+        <div
+          class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"
+        ></div>
         <p class="mt-2 text-sm text-gray-500">Loading analytics...</p>
       </div>
 
@@ -18,7 +18,9 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-blue-50 p-4 rounded-lg">
             <p class="text-sm font-medium text-blue-600">Total Conversations</p>
-            <p class="text-2xl font-bold text-blue-900">{{ analytics.overview.total_conversations }}</p>
+            <p class="text-2xl font-bold text-blue-900">
+              {{ analytics.overview.total_conversations }}
+            </p>
           </div>
           <div class="bg-green-50 p-4 rounded-lg">
             <p class="text-sm font-medium text-green-600">Total QNAs</p>
@@ -26,11 +28,15 @@
           </div>
           <div class="bg-yellow-50 p-4 rounded-lg">
             <p class="text-sm font-medium text-yellow-600">Active Sources</p>
-            <p class="text-2xl font-bold text-yellow-900">{{ analytics.overview.active_sources }}</p>
+            <p class="text-2xl font-bold text-yellow-900">
+              {{ analytics.overview.active_sources }}
+            </p>
           </div>
           <div class="bg-purple-50 p-4 rounded-lg">
             <p class="text-sm font-medium text-purple-600">Avg Messages/Conv</p>
-            <p class="text-2xl font-bold text-purple-900">{{ analytics.overview.avg_messages_per_conversation }}</p>
+            <p class="text-2xl font-bold text-purple-900">
+              {{ analytics.overview.avg_messages_per_conversation }}
+            </p>
           </div>
         </div>
 
@@ -62,7 +68,9 @@
                 <p class="text-sm font-medium text-gray-900">{{ source.url }}</p>
                 <p class="text-sm text-gray-500">{{ source.kind }} • {{ source.status }}</p>
               </div>
-              <span class="text-sm font-medium text-gray-600">{{ source.conversations_count }} conversations</span>
+              <span class="text-sm font-medium text-gray-600"
+                >{{ source.conversations_count }} conversations</span
+              >
             </div>
           </div>
         </div>
@@ -87,21 +95,21 @@ const analytics = ref<AnalyticsData>({
     total_conversations: 0,
     total_messages: 0,
     active_sources: 0,
-    avg_messages_per_conversation: 0
+    avg_messages_per_conversation: 0,
   },
   conversations: {
     total: 0,
     by_source: {},
-    by_day: {}
+    by_day: {},
   },
   messages: {
     total: 0,
     by_role: {},
-    by_day: {}
+    by_day: {},
   },
   top_questions: [],
   sources: [],
-  daily_activity: {}
+  daily_activity: {},
 })
 
 const loading = ref(false)

@@ -6,7 +6,7 @@
         :key="index"
         :class="[
           'text-sm text-gray-600 cursor-pointer hover:text-gray-800',
-          currentIndex === index ? 'fade-in' : 'fade-out'
+          currentIndex === index ? 'fade-in' : 'fade-out',
         ]"
         @click="$emit('ask-sample', question)"
       >
@@ -33,7 +33,7 @@ const sampleQuestions = [
   'How can I contact support?',
   'What features are available?',
   'How do I customize the appearance?',
-  'Is there a free trial?'
+  'Is there a free trial?',
 ]
 
 const currentIndex = ref(0)

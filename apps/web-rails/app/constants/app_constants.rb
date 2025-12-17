@@ -3,26 +3,26 @@
 module AppConstants
   # Admin emails that have full platform access
   ADMIN_EMAILS = [
-    'allunaduvilaveettil@gmail.com'
+    "allunaduvilaveettil@gmail.com"
   ].freeze
 
   # Subdomains that are reserved and cannot be used by tenants
   RESERVED_SUBDOMAINS = [
-    'admin',
-    'www',
-    'api'
+    "admin",
+    "www",
+    "api"
   ].freeze
 
   # Base domains for different environments
-  BASE_DOMAIN_DEV = 'localhost:3000'
-  BASE_DOMAIN_PROD = 'getaskaway.com'
+  BASE_DOMAIN_DEV = "localhost:3000"
+  BASE_DOMAIN_PROD = "getaskaway.com"
 
   # Helper method to get the appropriate base domain based on environment
   def self.base_domain(env = Rails.env)
     case env
-    when 'development', 'test'
+    when "development", "test"
       BASE_DOMAIN_DEV
-    when 'production'
+    when "production"
       BASE_DOMAIN_PROD
     else
       BASE_DOMAIN_PROD # Default to production for safety

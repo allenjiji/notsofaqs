@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class Api::V1::WebhooksController < ApplicationController
-  before_action :verify_webhook_signature, only: [:neetoform]
+  before_action :verify_webhook_signature, only: [ :neetoform ]
 
   def neetoform
     begin
@@ -22,7 +22,7 @@ class Api::V1::WebhooksController < ApplicationController
 
       if tenant.nil?
         Rails.logger.error "No tenant found for tenant_id: #{tenant_id}, email: #{user_email}"
-        render json: { error: 'Tenant not found' }, status: :not_found
+        render json: { error: "Tenant not found" }, status: :not_found
         return
       end
 
@@ -31,13 +31,13 @@ class Api::V1::WebhooksController < ApplicationController
 
       if result[:success]
         render json: {
-          message: 'Webhook processed successfully',
+          message: "Webhook processed successfully",
           kb_sources_created: result[:kb_sources_created],
           submission_id: webhook_data[:id]
         }
       else
         render json: {
-          error: 'Failed to process webhook',
+          error: "Failed to process webhook",
           details: result[:errors]
         }, status: :unprocessable_entity
       end
@@ -45,7 +45,7 @@ class Api::V1::WebhooksController < ApplicationController
     rescue => e
       Rails.logger.error "NeetoForm webhook error: #{e.message}"
       Rails.logger.error e.backtrace.join("\n")
-      render json: { error: 'Internal server error' }, status: :internal_server_error
+      render json: { error: "Internal server error" }, status: :internal_server_error
     end
   end
 

@@ -4,14 +4,16 @@
       <!-- Progress Steps -->
       <div class="mb-8">
         <div class="flex items-center justify-between">
-          <div
-            v-for="(step, index) in steps"
-            :key="index"
-            class="flex items-center"
-          >
+          <div v-for="(step, index) in steps" :key="index" class="flex items-center">
             <div
               class="flex items-center justify-center w-8 h-8 rounded-full text-sm font-medium"
-              :class="currentStep > index ? 'bg-blue-600 text-white' : currentStep === index ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600'"
+              :class="
+                currentStep > index
+                  ? 'bg-blue-600 text-white'
+                  : currentStep === index
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-200 text-gray-600'
+              "
             >
               {{ index + 1 }}
             </div>
@@ -30,7 +32,9 @@
         <!-- Step 1: Account Setup -->
         <div v-if="currentStep === 0">
           <h2 class="text-2xl font-bold text-gray-900 mb-6">Account Setup</h2>
-          <p class="text-gray-600 mb-6">Let's set up your tenant account with a unique subdomain.</p>
+          <p class="text-gray-600 mb-6">
+            Let's set up your tenant account with a unique subdomain.
+          </p>
 
           <form @submit.prevent="nextStep" class="space-y-6">
             <div>
@@ -97,43 +101,24 @@
                   type="color"
                   class="h-10 w-20 rounded border border-gray-300"
                 />
-                <Input
-                  v-model="form.primary_color"
-                  class="flex-1"
-                  placeholder="#3B82F6"
-                />
+                <Input v-model="form.primary_color" class="flex-1" placeholder="#3B82F6" />
               </div>
             </div>
 
             <div>
               <Label for="bubbleText">Widget Button Text</Label>
-              <Input
-                id="bubbleText"
-                v-model="form.bubble_text"
-                class="mt-1"
-                placeholder="Ask AI"
-              />
+              <Input id="bubbleText" v-model="form.bubble_text" class="mt-1" placeholder="Ask AI" />
             </div>
 
             <div>
               <Label>Widget Position</Label>
               <div class="mt-2 space-y-2">
                 <label class="flex items-center">
-                  <input
-                    v-model="form.position"
-                    type="radio"
-                    value="modal"
-                    class="mr-2"
-                  />
+                  <input v-model="form.position" type="radio" value="modal" class="mr-2" />
                   Modal (Center Screen)
                 </label>
                 <label class="flex items-center">
-                  <input
-                    v-model="form.position"
-                    type="radio"
-                    value="inline"
-                    class="mr-2"
-                  />
+                  <input v-model="form.position" type="radio" value="inline" class="mr-2" />
                   Inline (Embedded)
                 </label>
               </div>
@@ -177,22 +162,16 @@
         <!-- Step 4: Widget Installation -->
         <div v-if="currentStep === 3">
           <h2 class="text-2xl font-bold text-gray-900 mb-6">Widget Installation</h2>
-          <p class="text-gray-600 mb-6">Copy this code to your website to enable the AI chat widget.</p>
+          <p class="text-gray-600 mb-6">
+            Copy this code to your website to enable the AI chat widget.
+          </p>
 
           <div class="space-y-6">
             <div>
               <Label>Your API Key</Label>
               <div class="mt-1 flex items-center space-x-2">
-                <Input
-                  :value="apiKey"
-                  readonly
-                  class="flex-1"
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  @click="copyToClipboard(apiKey)"
-                >
+                <Input :value="apiKey" readonly class="flex-1" />
+                <Button type="button" variant="outline" @click="copyToClipboard(apiKey)">
                   Copy
                 </Button>
               </div>
@@ -201,7 +180,9 @@
             <div>
               <Label>Widget Installation Code</Label>
               <div class="mt-1">
-                <pre class="bg-gray-100 p-4 rounded-md text-sm overflow-x-auto"><code>{{ widgetCode }}</code></pre>
+                <pre
+                  class="bg-gray-100 p-4 rounded-md text-sm overflow-x-auto"
+                ><code>{{ widgetCode }}</code></pre>
                 <Button
                   type="button"
                   variant="outline"
@@ -225,14 +206,27 @@
         <!-- Step 5: Success -->
         <div v-if="currentStep === 4">
           <div class="text-center">
-            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
-              <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            <div
+              class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100"
+            >
+              <svg
+                class="h-6 w-6 text-green-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M5 13l4 4L19 7"
+                />
               </svg>
             </div>
             <h2 class="mt-4 text-2xl font-bold text-gray-900">Setup Complete!</h2>
             <p class="mt-2 text-gray-600">
-              Your tenant has been created successfully. You can now start using your AI chat widget.
+              Your tenant has been created successfully. You can now start using your AI chat
+              widget.
             </p>
 
             <div class="mt-6 space-y-4">
@@ -242,9 +236,7 @@
               </div>
 
               <div class="flex justify-center space-x-4">
-                <Button @click="$router.push('/')">
-                  Go to Dashboard
-                </Button>
+                <Button @click="$router.push('/')"> Go to Dashboard </Button>
                 <Button variant="outline" @click="$router.push(`/tenants/${createdTenantId}`)">
                   View Tenant Details
                 </Button>
@@ -255,19 +247,10 @@
 
         <!-- Navigation Buttons -->
         <div v-if="currentStep < 4" class="mt-8 flex justify-between">
-          <Button
-            v-if="currentStep > 0"
-            variant="outline"
-            @click="prevStep"
-          >
-            Previous
-          </Button>
+          <Button v-if="currentStep > 0" variant="outline" @click="prevStep"> Previous </Button>
           <div v-else></div>
 
-          <Button
-            @click="currentStep === 3 ? createTenant() : nextStep()"
-            :disabled="!canProceed"
-          >
+          <Button @click="currentStep === 3 ? createTenant() : nextStep()" :disabled="!canProceed">
             {{ currentStep === 3 ? 'Create Tenant' : 'Next' }}
           </Button>
         </div>
@@ -299,7 +282,7 @@ const steps = [
   { title: 'Branding' },
   { title: 'Knowledge Base' },
   { title: 'Widget Code' },
-  { title: 'Complete' }
+  { title: 'Complete' },
 ]
 
 const form = ref({
@@ -309,24 +292,30 @@ const form = ref({
   primary_color: '#3B82F6',
   bubble_text: 'Ask AI',
   position: 'modal',
-  kb_url: ''
+  kb_url: '',
 })
 
 const slugCheck = ref({
   loading: false,
-  available: null as boolean | null
+  available: null as boolean | null,
 })
 
 const apiKey = ref('pub_' + Math.random().toString(36).substr(2, 9))
 
 const widgetCode = computed(() => {
-  return generateWidgetCode(form.value.slug, apiKey.value, form.value.position as 'modal' | 'inline')
+  return generateWidgetCode(
+    form.value.slug,
+    apiKey.value,
+    form.value.position as 'modal' | 'inline'
+  )
 })
 
 const canProceed = computed(() => {
   switch (currentStep.value) {
     case 0:
-      return form.value.name && form.value.slug && form.value.email && slugCheck.value.available === true
+      return (
+        form.value.name && form.value.slug && form.value.email && slugCheck.value.available === true
+      )
     case 1:
       return true
     case 2:
@@ -338,16 +327,19 @@ const canProceed = computed(() => {
   }
 })
 
-watch(() => form.value.slug, () => {
-  if (form.value.slug) {
-    const validation = validateSlug(form.value.slug)
-    if (!validation.valid) {
-      slugCheck.value.available = false
-      return
+watch(
+  () => form.value.slug,
+  () => {
+    if (form.value.slug) {
+      const validation = validateSlug(form.value.slug)
+      if (!validation.valid) {
+        slugCheck.value.available = false
+        return
+      }
+      checkSlugAvailability()
     }
-    checkSlugAvailability()
   }
-})
+)
 
 async function checkSlugAvailability() {
   if (!form.value.slug) return
@@ -381,7 +373,7 @@ async function createTenant() {
       name: form.value.name,
       slug: form.value.slug,
       primary_color: form.value.primary_color,
-      status: 'active'
+      status: 'active',
     })
 
     createdTenantId.value = tenant.id

@@ -30,7 +30,7 @@ module Api
         # GET /api/v1/tenant/widget_config/installation
         def installation
           widget_config = @tenant.widget_config || @tenant.build_widget_config
-          api_key = @tenant.api_keys.where(status: 'active').first
+          api_key = @tenant.api_keys.where(status: "active").first
 
           render json: {
             tenant_slug: @tenant.slug,
@@ -48,7 +48,7 @@ module Api
         def widget_config_params
           params.require(:widget_config).permit(
             :bubble_text, :position, :primary_color, :secondary_color,
-            theme: [:bg, :text, :primary, :secondary]
+            theme: [ :bg, :text, :primary, :secondary ]
           )
         end
 

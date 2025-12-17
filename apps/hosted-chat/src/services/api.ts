@@ -16,10 +16,7 @@ class ApiClient {
     }
   }
 
-  private async request<T>(
-    endpoint: string,
-    options: RequestInit = {}
-  ): Promise<T> {
+  private async request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
     const url = `${this.baseUrl}${endpoint}`
     const config: RequestInit = {
       ...options,
@@ -50,11 +47,7 @@ class ApiClient {
     return this.request<T>(endpoint, { method: 'GET', headers })
   }
 
-  async post<T>(
-    endpoint: string,
-    data?: any,
-    headers?: Record<string, string>
-  ): Promise<T> {
+  async post<T>(endpoint: string, data?: any, headers?: Record<string, string>): Promise<T> {
     return this.request<T>(endpoint, {
       method: 'POST',
       body: data ? JSON.stringify(data) : undefined,
@@ -62,11 +55,7 @@ class ApiClient {
     })
   }
 
-  async put<T>(
-    endpoint: string,
-    data?: any,
-    headers?: Record<string, string>
-  ): Promise<T> {
+  async put<T>(endpoint: string, data?: any, headers?: Record<string, string>): Promise<T> {
     return this.request<T>(endpoint, {
       method: 'PUT',
       body: data ? JSON.stringify(data) : undefined,
@@ -151,10 +140,9 @@ export class WidgetConfigApiService {
    * Update widget configuration for a tenant
    */
   async updateConfig(tenantId: string, config: Partial<WidgetConfig>): Promise<WidgetConfig> {
-    const data = await this.client.put<WidgetConfig>(
-      `/widget_config?tenant_id=${tenantId}`,
-      { widget_config: config }
-    )
+    const data = await this.client.put<WidgetConfig>(`/widget_config?tenant_id=${tenantId}`, {
+      widget_config: config,
+    })
     return WidgetConfigSchema.parse(data)
   }
 }

@@ -8,7 +8,7 @@ import type {
   LoginRequest,
   LoginResponse,
   ApiResponse,
-  PaginatedResponse
+  PaginatedResponse,
 } from '@/types'
 
 class ApiClient {
@@ -40,7 +40,7 @@ class ApiClient {
       hostname: window.location.hostname,
       viteApiBaseUrl: import.meta.env.VITE_API_BASE_URL,
       resolvedBaseUrl: baseURL,
-      isDev: import.meta.env.DEV
+      isDev: import.meta.env.DEV,
     })
 
     this.client = axios.create({
@@ -51,7 +51,7 @@ class ApiClient {
     })
 
     // Add request interceptor to include auth token
-    this.client.interceptors.request.use((config) => {
+    this.client.interceptors.request.use(config => {
       const token = localStorage.getItem('auth_token')
       if (token) {
         config.headers.Authorization = `Bearer ${token}`
@@ -61,8 +61,8 @@ class ApiClient {
 
     // Add response interceptor to handle auth errors
     this.client.interceptors.response.use(
-      (response) => response,
-      (error) => {
+      response => response,
+      error => {
         if (error.response?.status === 401) {
           localStorage.removeItem('auth_token')
           window.location.href = '/login'
@@ -74,13 +74,17 @@ class ApiClient {
 
   // Auth endpoints
   async loginWithAuth0(auth0Token: string, auth0User: any): Promise<LoginResponse> {
-    const response: AxiosResponse<LoginResponse> = await this.client.post('/auth/login', {
-      user_info: auth0User
-    }, {
-      headers: {
-        Authorization: `Bearer ${auth0Token}`
+    const response: AxiosResponse<LoginResponse> = await this.client.post(
+      '/auth/login',
+      {
+        user_info: auth0User,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${auth0Token}`,
+        },
       }
-    })
+    )
     return response.data
   }
 
@@ -89,7 +93,8 @@ class ApiClient {
   }
 
   async me(): Promise<{ user: User; tenant: Tenant | null }> {
-    const response: AxiosResponse<{ user: User; tenant: Tenant | null }> = await this.client.get('/auth/me')
+    const response: AxiosResponse<{ user: User; tenant: Tenant | null }> =
+      await this.client.get('/auth/me')
     return response.data
   }
 
@@ -127,8 +132,12 @@ class ApiClient {
     return response.data
   }
 
-  async updateWidgetConfig(config: Partial<WidgetConfig>): Promise<{ widget_config: WidgetConfig }> {
-    const response = await this.client.put('/tenant_dashboard/widget_config', { widget_config: config })
+  async updateWidgetConfig(
+    config: Partial<WidgetConfig>
+  ): Promise<{ widget_config: WidgetConfig }> {
+    const response = await this.client.put('/tenant_dashboard/widget_config', {
+      widget_config: config,
+    })
     return response.data
   }
 

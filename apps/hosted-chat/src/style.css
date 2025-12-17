@@ -76,7 +76,9 @@
   .input-primary:focus {
     background: #ffffff;
     border-color: var(--nfq-primary);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1), 0 10px 25px rgba(0, 0, 0, 0.1);
+    box-shadow:
+      0 0 0 3px rgba(79, 70, 229, 0.1),
+      0 10px 25px rgba(0, 0, 0, 0.1);
   }
 
   .card {

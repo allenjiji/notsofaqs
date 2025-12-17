@@ -12,7 +12,7 @@ module Api
               kb_sources_count: @tenant.kb_sources.count,
               conversations_count: @tenant.conversations.count,
               messages_count: @tenant.conversations.joins(:messages).count,
-              api_keys_count: @tenant.api_keys.where(status: 'active').count
+              api_keys_count: @tenant.api_keys.where(status: "active").count
             },
             recent_conversations: recent_conversations_json,
             widget_config: widget_config_json(@tenant.widget_config)

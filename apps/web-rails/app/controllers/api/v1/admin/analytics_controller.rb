@@ -51,9 +51,9 @@ module Api
           if current_user.admin?
             @tenant = Tenant.find(params[:tenant_id])
           else
-            @tenant = current_user.tenant
-            unless @tenant&.id == params[:tenant_id].to_i
-              render json: { error: 'Forbidden' }, status: :forbidden
+            @tenant = current_user.tenants.find_by(id: params[:tenant_id])
+            unless @tenant
+              render json: { error: "Forbidden" }, status: :forbidden
             end
           end
         end
@@ -71,7 +71,7 @@ module Api
           {
             total_conversations: conversations.count,
             total_messages: messages.count,
-            active_sources: @tenant.kb_sources.where(status: 'active').count,
+            active_sources: @tenant.kb_sources.where(status: "active").count,
             avg_messages_per_conversation: conversations.count > 0 ? (messages.count.to_f / conversations.count).round(2) : 0
           }
         end
@@ -100,9 +100,9 @@ module Api
         def top_questions(date_range)
           Message.joins(:conversation)
                  .where(conversations: { tenant_id: @tenant.id, created_at: date_range })
-                 .where(role: 'user')
+                 .where(role: "user")
                  .group(:content)
-                 .order(Arel.sql('count(*) DESC'))
+                 .order(Arel.sql("count(*) DESC"))
                  .limit(10)
                  .count
                  .map { |content, count| { question: content, count: count } }

@@ -13,7 +13,7 @@ AskAway is a comprehensive RAG (Retrieval-Augmented Generation) platform that pr
 3. **Hosted Chat** (`apps/hosted-chat/`) - Vue.js full-page chat application
 4. **Admin Dashboard** (`apps/admin-dashboard/`) - Vue.js admin interface for platform management
 5. **Tenant Dashboard** (`apps/tenant-dashboard/`) - Vue.js interface for tenant users
-6. **Widget Embed** (`apps/widget-embed/`) - Vue.js embeddable chat widget (placeholder)
+6. **Widget Embed** - Embeddable chat widget (not yet implemented)
 7. **Shared Packages** (`packages/`) - Shared libraries and components
 
 ### Technology Stack

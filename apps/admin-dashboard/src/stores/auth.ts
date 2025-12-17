@@ -89,6 +89,6 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     handleAuthCallback,
     logout,
-    checkAuth
+    checkAuth,
   }
 })

@@ -64,10 +64,12 @@ export const WidgetConfigSchema = z.object({
   primary_color: z.string().optional(),
   secondary_color: z.string().nullable().optional(),
   logo_url: z.string().nullable().optional(),
-  theme: z.object({
-    primary: z.string().optional(),
-    secondary: z.string().optional(),
-    bg: z.string().optional(),
-    text: z.string().optional(),
-  }).optional(),
+  theme: z
+    .object({
+      primary: z.string().optional(),
+      secondary: z.string().optional(),
+      bg: z.string().optional(),
+      text: z.string().optional(),
+    })
+    .optional(),
 })

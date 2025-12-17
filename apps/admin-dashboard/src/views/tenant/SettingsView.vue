@@ -2,9 +2,7 @@
   <div>
     <div class="mb-8">
       <h2 class="text-xl font-bold text-gray-900">Settings</h2>
-      <p class="mt-2 text-sm text-gray-600">
-        Configure settings for {{ tenant.name }}.
-      </p>
+      <p class="mt-2 text-sm text-gray-600">Configure settings for {{ tenant.name }}.</p>
     </div>
 
     <div class="space-y-6">
@@ -14,12 +12,7 @@
         <form @submit.prevent="updateTenant" class="space-y-4">
           <div>
             <Label for="name">Tenant Name</Label>
-            <Input
-              id="name"
-              v-model="form.name"
-              required
-              class="mt-1"
-            />
+            <Input id="name" v-model="form.name" required class="mt-1" />
           </div>
 
           <div>
@@ -31,11 +24,7 @@
                 type="color"
                 class="h-10 w-20 rounded border border-gray-300"
               />
-              <Input
-                v-model="form.primary_color"
-                class="flex-1"
-                placeholder="#3B82F6"
-              />
+              <Input v-model="form.primary_color" class="flex-1" placeholder="#3B82F6" />
             </div>
           </div>
 
@@ -85,16 +74,18 @@
             <div class="flex items-center space-x-2">
               <span
                 class="inline-flex px-2 py-1 text-xs font-semibold rounded-full"
-                :class="key.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'"
+                :class="
+                  key.status === 'active'
+                    ? 'bg-green-100 text-green-800'
+                    : 'bg-gray-100 text-gray-800'
+                "
               >
                 {{ key.status }}
               </span>
               <Button variant="outline" size="sm" @click="regenerateKey(key.id)">
                 Regenerate
               </Button>
-              <Button variant="outline" size="sm" @click="revokeKey(key.id)">
-                Revoke
-              </Button>
+              <Button variant="outline" size="sm" @click="revokeKey(key.id)"> Revoke </Button>
             </div>
           </div>
           <Button @click="createApiKey" :disabled="creatingKey">
@@ -112,11 +103,7 @@
             <p class="text-sm text-gray-500">
               Permanently delete this tenant and all associated data. This action cannot be undone.
             </p>
-            <Button
-              variant="destructive"
-              class="mt-2"
-              @click="showDeleteModal = true"
-            >
+            <Button variant="destructive" class="mt-2" @click="showDeleteModal = true">
               Delete Tenant
             </Button>
           </div>
@@ -131,18 +118,13 @@
       @click="showDeleteModal = false"
     >
       <div class="flex min-h-screen items-center justify-center p-4">
-        <div
-          class="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6"
-          @click.stop
-        >
+        <div class="relative bg-white rounded-lg shadow-xl max-w-md w-full p-6" @click.stop>
           <h3 class="text-lg font-medium text-gray-900 mb-4">Delete Tenant</h3>
           <p class="text-sm text-gray-600 mb-6">
             Are you sure you want to delete "{{ tenant.name }}"? This action cannot be undone.
           </p>
           <div class="flex justify-end space-x-3">
-            <Button variant="outline" @click="showDeleteModal = false">
-              Cancel
-            </Button>
+            <Button variant="outline" @click="showDeleteModal = false"> Cancel </Button>
             <Button variant="destructive" @click="deleteTenant" :disabled="deleting">
               {{ deleting ? 'Deleting...' : 'Delete' }}
             </Button>
@@ -175,7 +157,7 @@ const toast = useToast()
 const form = ref({
   name: props.tenant.name,
   primary_color: props.tenant.primary_color || '#3B82F6',
-  status: props.tenant.status || 'active'
+  status: props.tenant.status || 'active',
 })
 
 const apiKeys = ref<ApiKey[]>([])

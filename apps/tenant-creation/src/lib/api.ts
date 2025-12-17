@@ -9,7 +9,10 @@ if (import.meta.env.VITE_API_BASE_URL) {
   API_BASE = import.meta.env.VITE_API_BASE_URL
 }
 // Priority 2: For localhost development
-else if (window.location.hostname.includes('localhost') || window.location.hostname.includes('localdomain')) {
+else if (
+  window.location.hostname.includes('localhost') ||
+  window.location.hostname.includes('localdomain')
+) {
   API_BASE = `http://${window.location.hostname}:3000/api/v1`
 }
 // Priority 3: For production getaskaway.com subdomains
@@ -26,7 +29,7 @@ console.log('Tenant Creation API Configuration:', {
   hostname: window.location.hostname,
   viteApiBaseUrl: import.meta.env.VITE_API_BASE_URL,
   resolvedBaseUrl: API_BASE,
-  isDev: import.meta.env.DEV
+  isDev: import.meta.env.DEV,
 })
 
 // Create axios instance
@@ -38,7 +41,7 @@ const api = axios.create({
 })
 
 // Add auth token to requests
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(config => {
   const token = localStorage.getItem('auth_token')
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
@@ -48,8 +51,8 @@ api.interceptors.request.use((config) => {
 
 // Handle auth errors
 api.interceptors.response.use(
-  (response) => response,
-  (error) => {
+  response => response,
+  error => {
     if (error.response?.status === 401) {
       // Redirect to Auth0 login
       const auth0Domain = import.meta.env.VITE_AUTH0_DOMAIN
@@ -74,15 +77,19 @@ export const authApi = {
   },
 
   async loginWithAuth0(auth0Token: string, auth0User: any): Promise<{ user: User; token: string }> {
-    const response = await api.post('/auth/login', {
-      user_info: auth0User
-    }, {
-      headers: {
-        Authorization: `Bearer ${auth0Token}`
+    const response = await api.post(
+      '/auth/login',
+      {
+        user_info: auth0User,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${auth0Token}`,
+        },
       }
-    })
+    )
     return response.data
-  }
+  },
 }
 
 export const tenantApi = {
@@ -93,10 +100,10 @@ export const tenantApi = {
 
   async validateSlug(slug: string): Promise<SlugValidationResponse> {
     const response = await api.get('/tenant_creation/validate_slug', {
-      params: { slug }
+      params: { slug },
     })
     return response.data
-  }
+  },
 }
 
 export default api

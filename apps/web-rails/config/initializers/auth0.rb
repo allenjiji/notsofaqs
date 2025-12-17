@@ -4,10 +4,10 @@
 
 # Auth0 configuration constants
 AUTH0_CONFIG = {
-  domain: ENV['AUTH0_DOMAIN'],
-  client_id: ENV['AUTH0_CLIENT_ID'],
-  client_secret: ENV['AUTH0_CLIENT_SECRET'],
-  audience: ENV['AUTH0_AUDIENCE'],
+  domain: ENV["AUTH0_DOMAIN"],
+  client_id: ENV["AUTH0_CLIENT_ID"],
+  client_secret: ENV["AUTH0_CLIENT_SECRET"],
+  audience: ENV["AUTH0_AUDIENCE"],
   issuer: "https://#{ENV['AUTH0_DOMAIN']}/",
-  algorithms: ['RS256']
+  algorithms: [ "RS256" ]
 }.freeze

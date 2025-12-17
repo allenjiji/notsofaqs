@@ -33,12 +33,12 @@ class Auth0Service
 
         # Fallback to JWT token data if UserInfo endpoint fails
         {
-          'sub' => decoded_token['sub'],
-          'email' => decoded_token['email'],
-          'given_name' => decoded_token['given_name'],
-          'family_name' => decoded_token['family_name'],
-          'name' => decoded_token['name'],
-          'picture' => decoded_token['picture']
+          "sub" => decoded_token["sub"],
+          "email" => decoded_token["email"],
+          "given_name" => decoded_token["given_name"],
+          "family_name" => decoded_token["family_name"],
+          "name" => decoded_token["name"],
+          "picture" => decoded_token["picture"]
         }
       rescue => e
         Rails.logger.error "Failed to get user info: #{e.message}"
@@ -53,8 +53,8 @@ class Auth0Service
       begin
         response = HTTParty.get("https://#{AUTH0_CONFIG[:domain]}/userinfo", {
           headers: {
-            'Authorization' => "Bearer #{token}",
-            'Content-Type' => 'application/json'
+            "Authorization" => "Bearer #{token}",
+            "Content-Type" => "application/json"
           }
         })
 

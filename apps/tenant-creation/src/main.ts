@@ -16,14 +16,14 @@ const router = createRouter({
     {
       path: '/create-app',
       name: 'tenant-creation',
-      component: TenantCreationView
+      component: TenantCreationView,
     },
     {
       path: '/callback',
       name: 'callback',
-      component: CallbackView
-    }
-  ]
+      component: CallbackView,
+    },
+  ],
 })
 
 // Create app

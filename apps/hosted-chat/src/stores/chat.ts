@@ -50,8 +50,7 @@ export const useChatStore = defineStore('chat', () => {
         conversationId.value = conversation.conversation_id
         messages.value = conversation.messages
       }
-    } catch (err) {
-    }
+    } catch (err) {}
   }
 
   async function askQuestion(runtime: RuntimeConfig, questionText?: string) {
@@ -79,7 +78,7 @@ export const useChatStore = defineStore('chat', () => {
         id: response.user_message_id,
         role: 'user',
         content: questionToAsk,
-        created_at: new Date().toISOString()
+        created_at: new Date().toISOString(),
       })
 
       // Add assistant response
@@ -88,7 +87,7 @@ export const useChatStore = defineStore('chat', () => {
         role: 'assistant',
         content: response.answer || 'No response generated',
         created_at: new Date().toISOString(),
-        citations: response.sources
+        citations: response.sources,
       })
 
       // Clear the question after successful submission

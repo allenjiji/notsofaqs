@@ -9,7 +9,7 @@ class Api::V1::ChatController < ApplicationController
 
     # Save user message
     user_message = @conversation.messages.create!(
-      role: 'user',
+      role: "user",
       content: question,
       citations: {
         user_agent: request.user_agent,
@@ -32,21 +32,21 @@ class Api::V1::ChatController < ApplicationController
 
       # Save AI response
       ai_message = @conversation.messages.create!(
-        role: 'assistant',
-        content: ai_response['answer_html'] || ai_response['answer'] || ai_response['response'] || 'No response generated',
+        role: "assistant",
+        content: ai_response["answer_html"] || ai_response["answer"] || ai_response["response"] || "No response generated",
         citations: {
-          sources: ai_response['citations'] || ai_response['sources'] || [],
-          model: ai_response['model'] || 'unknown',
-          processing_time: ai_response['processing_time'] || nil,
-          confidence: ai_response['confidence'] || nil,
+          sources: ai_response["citations"] || ai_response["sources"] || [],
+          model: ai_response["model"] || "unknown",
+          processing_time: ai_response["processing_time"] || nil,
+          confidence: ai_response["confidence"] || nil,
           timestamp: Time.current.iso8601
         }
       )
 
       # Return enhanced response with message IDs
       render json: {
-        answer: ai_response['answer_html'] || ai_response['answer'] || ai_response['response'],
-        sources: ai_response['citations'] || ai_response['sources'] || [],
+        answer: ai_response["answer_html"] || ai_response["answer"] || ai_response["response"],
+        sources: ai_response["citations"] || ai_response["sources"] || [],
         conversation_id: @conversation.id,
         message_id: ai_message.id,
         user_message_id: user_message.id
@@ -54,8 +54,8 @@ class Api::V1::ChatController < ApplicationController
     else
       # Save error message
       error_message = @conversation.messages.create!(
-        role: 'assistant',
-        content: 'Sorry, I encountered an error processing your request. Please try again.',
+        role: "assistant",
+        content: "Sorry, I encountered an error processing your request. Please try again.",
         citations: {
           error: true,
           status: resp.status,
@@ -112,10 +112,10 @@ class Api::V1::ChatController < ApplicationController
       @tenant = api_key.tenant
     else
       # Fallback: resolve tenant from subdomain for hosted chat
-      tenant_slug = request.env['tenant.slug']
+      tenant_slug = request.env["tenant.slug"]
 
       if tenant_slug.present?
-        @tenant = Tenant.find_by(slug: tenant_slug, status: 'active')
+        @tenant = Tenant.find_by(slug: tenant_slug, status: "active")
 
         if @tenant.nil?
           render json: { error: "Tenant not found or inactive" }, status: :not_found
@@ -123,13 +123,13 @@ class Api::V1::ChatController < ApplicationController
         end
 
         # Verify tenant has at least one active API key
-        unless @tenant.api_keys.where(status: 'active').exists?
+        unless @tenant.api_keys.where(status: "active").exists?
           render json: { error: "Tenant has no active API keys" }, status: :forbidden
-          return
+          nil
         end
       else
         render json: { error: "No tenant or API key provided" }, status: :unauthorized
-        return
+        nil
       end
     end
 
@@ -144,7 +144,7 @@ class Api::V1::ChatController < ApplicationController
     session_id = params[:session_id] || request.headers["X-Session-ID"] || SecureRandom.uuid
 
     @conversation = @tenant.conversations.find_or_create_by(user_session_id: session_id) do |conv|
-      conv.source = 'hosted_chat'
+      conv.source = "hosted_chat"
       conv.pubkey_used = request.headers["X-NONFAQS-PUBKEY"] || params[:pubkey]
     end
   end

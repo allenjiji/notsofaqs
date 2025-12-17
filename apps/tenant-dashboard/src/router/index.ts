@@ -8,16 +8,16 @@ const router = createRouter({
       path: '/login',
       name: 'Login',
       component: () => import('@/views/LoginView.vue'),
-      meta: { requiresGuest: true }
+      meta: { requiresGuest: true },
     },
     {
       path: '/callback',
       name: 'AuthCallback',
-      component: () => import('@/views/AuthCallbackView.vue')
+      component: () => import('@/views/AuthCallbackView.vue'),
     },
     {
       path: '/',
-      redirect: '/manage'
+      redirect: '/manage',
     },
     {
       path: '/manage',
@@ -28,31 +28,31 @@ const router = createRouter({
         {
           path: '',
           name: 'ManageDashboardHome',
-          component: () => import('@/views/DashboardView.vue')
+          component: () => import('@/views/DashboardView.vue'),
         },
         {
           path: 'kb-sources',
           name: 'ManageKBSources',
-          component: () => import('@/views/KBSourcesView.vue')
+          component: () => import('@/views/KBSourcesView.vue'),
         },
         {
           path: 'kb-sources/add',
           name: 'ManageAddKBSource',
-          component: () => import('@/views/AddKBSourceView.vue')
+          component: () => import('@/views/AddKBSourceView.vue'),
         },
         {
           path: 'conversations',
           name: 'ManageConversations',
-          component: () => import('@/views/ConversationsView.vue')
+          component: () => import('@/views/ConversationsView.vue'),
         },
         {
           path: 'sessions',
           name: 'ManageSessions',
-          component: () => import('@/views/SessionsView.vue')
-        }
-      ]
-    }
-  ]
+          component: () => import('@/views/SessionsView.vue'),
+        },
+      ],
+    },
+  ],
 })
 
 // Navigation guard

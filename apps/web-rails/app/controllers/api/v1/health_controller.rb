@@ -3,11 +3,10 @@
 module Api
   module V1
     class HealthController < ApplicationController
-
       def show
         # Basic health check
         status = {
-          status: 'healthy',
+          status: "healthy",
           timestamp: Time.current.iso8601,
           version: Rails.version,
           environment: Rails.env
@@ -15,31 +14,31 @@ module Api
 
         # Check database connection
         begin
-          ActiveRecord::Base.connection.execute('SELECT 1')
-          status[:database] = 'connected'
+          ActiveRecord::Base.connection.execute("SELECT 1")
+          status[:database] = "connected"
         rescue => e
-          status[:database] = 'error'
+          status[:database] = "error"
           status[:database_error] = e.message
         end
 
         # Check AI API connection (optional)
         begin
-          ai_base_url = ENV['AI_BASE_URL']
+          ai_base_url = ENV["AI_BASE_URL"]
           if ai_base_url.present?
             response = HTTParty.get("#{ai_base_url}/health", timeout: 5)
-            status[:ai_api] = response.success? ? 'connected' : 'error'
+            status[:ai_api] = response.success? ? "connected" : "error"
           else
-            status[:ai_api] = 'not_configured'
-            status[:ai_api_error] = 'AI_BASE_URL environment variable not set'
+            status[:ai_api] = "not_configured"
+            status[:ai_api_error] = "AI_BASE_URL environment variable not set"
           end
         rescue => e
-          status[:ai_api] = 'error'
+          status[:ai_api] = "error"
           status[:ai_api_error] = e.message
         end
 
         # Only fail health check if database is not connected
         # AI API failure should not fail the health check
-        render json: status, status: status[:database] == 'connected' ? :ok : :service_unavailable
+        render json: status, status: status[:database] == "connected" ? :ok : :service_unavailable
       end
     end
   end

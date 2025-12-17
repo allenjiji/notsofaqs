@@ -23,21 +23,41 @@
             :style="{ backgroundColor: 'var(--nfq-primary)' }"
             aria-label="Ask question"
           >
-            <svg v-if="!loading" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+            <svg
+              v-if="!loading"
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+              ></path>
             </svg>
-            <div v-else class="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            <div
+              v-else
+              class="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"
+            ></div>
           </button>
         </div>
       </div>
 
       <!-- Error message -->
-      <div v-if="error" class="text-sm text-red-600 bg-red-50/90 backdrop-blur-sm px-4 py-3 rounded-xl border border-red-200">
+      <div
+        v-if="error"
+        class="text-sm text-red-600 bg-red-50/90 backdrop-blur-sm px-4 py-3 rounded-xl border border-red-200"
+      >
         {{ error }}
       </div>
 
       <!-- Dev controls -->
-      <div v-if="showDevControls" class="space-y-3 p-4 bg-white/50 backdrop-blur-sm rounded-xl border border-white/20">
+      <div
+        v-if="showDevControls"
+        class="space-y-3 p-4 bg-white/50 backdrop-blur-sm rounded-xl border border-white/20"
+      >
         <h3 class="text-sm font-medium text-gray-700">Dev Controls</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>

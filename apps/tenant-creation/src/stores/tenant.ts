@@ -28,14 +28,14 @@ export const useTenantStore = defineStore('tenant', () => {
       slugValidation.value = {
         slug,
         valid: response.valid,
-        message: response.message || response.error
+        message: response.message || response.error,
       }
       return response.valid
     } catch (err: any) {
       slugValidation.value = {
         slug,
         valid: false,
-        message: err.response?.data?.error || 'Failed to validate slug'
+        message: err.response?.data?.error || 'Failed to validate slug',
       }
       return false
     }
@@ -56,7 +56,6 @@ export const useTenantStore = defineStore('tenant', () => {
     createTenant,
     validateSlug,
     clearError,
-    clearSlugValidation
+    clearSlugValidation,
   }
 })
-

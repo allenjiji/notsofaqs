@@ -8,18 +8,18 @@ const router = createRouter({
       path: '/login',
       name: 'Login',
       component: () => import('@/views/LoginView.vue'),
-      meta: { requiresGuest: true }
+      meta: { requiresGuest: true },
     },
     {
       path: '/callback',
       name: 'AuthCallback',
-      component: () => import('@/views/AuthCallbackView.vue')
+      component: () => import('@/views/AuthCallbackView.vue'),
     },
     {
       path: '/onboarding',
       name: 'Onboarding',
       component: () => import('@/views/OnboardingView.vue'),
-      meta: { requiresAuth: true }
+      meta: { requiresAuth: true },
     },
     {
       path: '/',
@@ -29,12 +29,12 @@ const router = createRouter({
         {
           path: '',
           name: 'Dashboard',
-          component: () => import('@/views/DashboardView.vue')
+          component: () => import('@/views/DashboardView.vue'),
         },
         {
           path: 'tenants',
           name: 'Tenants',
-          component: () => import('@/views/TenantsView.vue')
+          component: () => import('@/views/TenantsView.vue'),
         },
         {
           path: 'tenants/:id',
@@ -44,33 +44,33 @@ const router = createRouter({
             {
               path: '',
               name: 'TenantOverview',
-              component: () => import('@/views/tenant/OverviewView.vue')
+              component: () => import('@/views/tenant/OverviewView.vue'),
             },
             {
               path: 'kb-sources',
               name: 'TenantKBSources',
-              component: () => import('@/views/tenant/KBSourcesView.vue')
+              component: () => import('@/views/tenant/KBSourcesView.vue'),
             },
             {
               path: 'conversations',
               name: 'TenantConversations',
-              component: () => import('@/views/tenant/ConversationsView.vue')
+              component: () => import('@/views/tenant/ConversationsView.vue'),
             },
             {
               path: 'analytics',
               name: 'TenantAnalytics',
-              component: () => import('@/views/tenant/AnalyticsView.vue')
+              component: () => import('@/views/tenant/AnalyticsView.vue'),
             },
             {
               path: 'settings',
               name: 'TenantSettings',
-              component: () => import('@/views/tenant/SettingsView.vue')
-            }
-          ]
-        }
-      ]
-    }
-  ]
+              component: () => import('@/views/tenant/SettingsView.vue'),
+            },
+          ],
+        },
+      ],
+    },
+  ],
 })
 
 router.beforeEach((to, from, next) => {

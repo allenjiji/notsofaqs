@@ -4,9 +4,7 @@
       <div class="text-center">
         <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
         <h1 class="mt-4 text-xl font-semibold text-gray-900">Completing Sign In...</h1>
-        <p class="mt-2 text-sm text-gray-600">
-          Please wait while we set up your account
-        </p>
+        <p class="mt-2 text-sm text-gray-600">Please wait while we set up your account</p>
       </div>
     </div>
   </div>

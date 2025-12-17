@@ -79,7 +79,6 @@ export function getRuntimeConfig(): RuntimeConfig {
     mock: urlParams.mock,
   }
 
-
   return config
 }
 

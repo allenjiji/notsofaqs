@@ -6,37 +6,37 @@ class IngestKbSourceJob < ApplicationJob
     tenant_slug = kb.tenant.slug
 
     payload = case kb.kind
-      when "url"
-        [{ type: "url", tenant_id: tenant_slug, data: kb.url }]
-      when "pdf"
+    when "url"
+        [ { type: "url", tenant_id: tenant_slug, data: kb.url } ]
+    when "pdf"
         if kb.url.present? && kb.metadata&.dig("source") == "neetoform"
           # Handle NeetoForm file URLs
           handle_neetoform_file(kb, "pdf", tenant_slug)
         elsif kb.filename.present?
           # Handle local files
           b64 = Base64.strict_encode64(File.read(kb.filename))
-          [{ type: "pdf", tenant_id: tenant_slug, data: b64 }]
+          [ { type: "pdf", tenant_id: tenant_slug, data: b64 } ]
         else
           []
         end
-      when "markdown"
+    when "markdown"
         if kb.metadata&.dig("content").present?
           # Handle text content from NeetoForm
           b64 = Base64.strict_encode64(kb.metadata["content"])
-          [{ type: "md", tenant_id: tenant_slug, data: b64 }]
+          [ { type: "md", tenant_id: tenant_slug, data: b64 } ]
         elsif kb.url.present? && kb.metadata&.dig("source") == "neetoform"
           # Handle NeetoForm file URLs for markdown files
           handle_neetoform_file(kb, "md", tenant_slug)
         elsif kb.filename.present?
           # Handle local files
           b64 = Base64.strict_encode64(File.read(kb.filename))
-          [{ type: "md", tenant_id: tenant_slug, data: b64 }]
+          [ { type: "md", tenant_id: tenant_slug, data: b64 } ]
         else
           []
         end
-      else
+    else
         []
-      end
+    end
 
     return if payload.empty?
 
@@ -74,7 +74,7 @@ class IngestKbSourceJob < ApplicationJob
       if response.success?
         # Convert to base64
         b64 = Base64.strict_encode64(response.body)
-        [{ type: file_type, tenant_id: tenant_slug, data: b64 }]
+        [ { type: file_type, tenant_id: tenant_slug, data: b64 } ]
       else
         Rails.logger.error "Failed to download file from NeetoForm URL: #{kb.url}, status: #{response.status}"
         []

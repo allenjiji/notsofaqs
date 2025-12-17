@@ -2,14 +2,14 @@
   <div>
     <div class="mb-8">
       <h2 class="text-xl font-bold text-gray-900">Conversations</h2>
-      <p class="mt-2 text-sm text-gray-600">
-        View and manage conversations for {{ tenant.name }}.
-      </p>
+      <p class="mt-2 text-sm text-gray-600">View and manage conversations for {{ tenant.name }}.</p>
     </div>
 
     <Card class="p-6">
       <div v-if="loading" class="text-center py-8">
-        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+        <div
+          class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"
+        ></div>
         <p class="mt-2 text-sm text-gray-500">Loading conversations...</p>
       </div>
 
@@ -25,12 +25,24 @@
         >
           <div class="flex items-center">
             <div class="h-10 w-10 rounded-full bg-gray-300 flex items-center justify-center">
-              <svg class="h-5 w-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              <svg
+                class="h-5 w-5 text-gray-600"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                />
               </svg>
             </div>
             <div class="ml-4">
-              <p class="text-sm font-medium text-gray-900">{{ conversation.messages_count }} messages</p>
+              <p class="text-sm font-medium text-gray-900">
+                {{ conversation.messages_count }} messages
+              </p>
               <p class="text-sm text-gray-500">{{ formatDate(conversation.created_at) }}</p>
             </div>
           </div>

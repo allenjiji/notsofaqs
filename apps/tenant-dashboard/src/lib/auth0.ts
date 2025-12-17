@@ -13,8 +13,8 @@ class Auth0Service {
       authorizationParams: {
         redirect_uri: window.location.origin + '/callback',
         audience: import.meta.env.VITE_AUTH0_AUDIENCE,
-        scope: 'openid email profile'
-      }
+        scope: 'openid email profile',
+      },
     })
 
     this.isInitialized = true
@@ -26,8 +26,8 @@ class Auth0Service {
 
     await this.client.loginWithRedirect({
       authorizationParams: {
-        connection: 'google-oauth2'
-      }
+        connection: 'google-oauth2',
+      },
     })
   }
 
@@ -37,8 +37,8 @@ class Auth0Service {
 
     await this.client.logout({
       logoutParams: {
-        returnTo: window.location.origin
-      }
+        returnTo: window.location.origin,
+      },
     })
   }
 

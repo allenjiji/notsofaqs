@@ -16,8 +16,18 @@
 
     <div v-else-if="sessions.length === 0" class="text-center py-12">
       <div class="text-gray-500">
-        <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        <svg
+          class="w-12 h-12 mx-auto mb-4 text-gray-400"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+          />
         </svg>
         <h3 class="text-lg font-medium text-gray-900 mb-2">No sessions found</h3>
         <p class="text-gray-600">No chat sessions have been recorded yet.</p>
@@ -49,13 +59,21 @@
                   <div class="text-xs text-gray-500 mt-1">
                     {{ formatDate(session.created_at) }}
                   </div>
-                  <div class="text-xs text-gray-500">
-                    {{ session.message_count || 0 }} messages
-                  </div>
+                  <div class="text-xs text-gray-500">{{ session.message_count || 0 }} messages</div>
                 </div>
                 <div class="ml-2 flex-shrink-0">
-                  <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  <svg
+                    class="w-4 h-4 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    />
                   </svg>
                 </div>
               </div>
@@ -66,9 +84,22 @@
 
       <!-- Session Details -->
       <div class="lg:col-span-2">
-        <div v-if="!selectedSession" class="bg-white rounded-lg border border-gray-200 p-8 text-center">
-          <svg class="w-12 h-12 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        <div
+          v-if="!selectedSession"
+          class="bg-white rounded-lg border border-gray-200 p-8 text-center"
+        >
+          <svg
+            class="w-12 h-12 mx-auto mb-4 text-gray-400"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+            />
           </svg>
           <h3 class="text-lg font-medium text-gray-900 mb-2">Select a session</h3>
           <p class="text-gray-600">Choose a session from the list to view the Q&A conversation.</p>
@@ -93,11 +124,7 @@
             </div>
 
             <div v-else class="space-y-6">
-              <div
-                v-for="qaPair in sessionMessages"
-                :key="qaPair.id"
-                class="qa-pair"
-              >
+              <div v-for="qaPair in sessionMessages" :key="qaPair.id" class="qa-pair">
                 <!-- Question -->
                 <div class="question-section">
                   <h4 class="question-heading">{{ qaPair.question }}</h4>
@@ -155,7 +182,7 @@ const groupMessagesIntoPairs = (messages: any[]): QAPair[] => {
       pairs.push({
         id: `${question.id}-${answer.id}`,
         question: question.content,
-        answer: answer.content
+        answer: answer.content,
       })
     }
   }
@@ -192,7 +219,11 @@ async function selectSession(session: Session) {
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString)
-  return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  return (
+    date.toLocaleDateString() +
+    ' ' +
+    date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  )
 }
 
 onMounted(() => {

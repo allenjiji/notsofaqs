@@ -5,7 +5,7 @@ module Api
     module Admin
       class ApiKeysController < BaseController
         before_action :set_tenant
-        before_action :set_api_key, only: [:show, :update, :destroy]
+        before_action :set_api_key, only: [ :show, :update, :destroy ]
 
         # GET /api/v1/admin/tenants/:tenant_id/api_keys
         def index
@@ -26,7 +26,7 @@ module Api
           @api_key = @tenant.api_keys.build(api_key_params)
           @api_key.public_key = "pub_#{@tenant.slug}_#{SecureRandom.hex(8)}"
           @api_key.secret_digest = BCrypt::Password.create(SecureRandom.hex(16))
-          @api_key.status = 'active'
+          @api_key.status = "active"
 
           if @api_key.save
             render json: api_key_json(@api_key), status: :created
@@ -68,9 +68,9 @@ module Api
           if current_user.admin?
             @tenant = Tenant.find(params[:tenant_id])
           else
-            @tenant = current_user.tenant
-            unless @tenant&.id == params[:tenant_id].to_i
-              render json: { error: 'Forbidden' }, status: :forbidden
+            @tenant = current_user.tenants.find_by(id: params[:tenant_id])
+            unless @tenant
+              render json: { error: "Forbidden" }, status: :forbidden
             end
           end
         end

@@ -35,9 +35,9 @@ module Api
           kb_source = @tenant.kb_sources.find(params[:id])
           kb_source.destroy
 
-          render json: { message: 'KB source deleted successfully' }
+          render json: { message: "KB source deleted successfully" }
         rescue ActiveRecord::RecordNotFound
-          render json: { error: 'KB source not found' }, status: :not_found
+          render json: { error: "KB source not found" }, status: :not_found
         end
 
         # POST /api/v1/tenant/kb_sources/:id/ingest
@@ -47,9 +47,9 @@ module Api
           # Trigger ingestion job
           IngestKbSourceJob.perform_later(kb_source.id)
 
-          render json: { message: 'Ingestion started' }
+          render json: { message: "Ingestion started" }
         rescue ActiveRecord::RecordNotFound
-          render json: { error: 'KB source not found' }, status: :not_found
+          render json: { error: "KB source not found" }, status: :not_found
         end
 
         private

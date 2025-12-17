@@ -16,7 +16,7 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
 
     # Production origins
     if Rails.env.production?
-      allowed_origins = ENV['ALLOWED_ORIGINS']&.split(',') || []
+      allowed_origins = ENV["ALLOWED_ORIGINS"]&.split(",") || []
       origins allowed_origins,
               "https://getaskaway.com", "https://admin.getaskaway.com",
               /^https:\/\/[a-zA-Z0-9-]+\.getaskaway\.com$/
@@ -24,7 +24,7 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
 
     resource "/api/*",
       headers: :any,
-      methods: [:get, :post, :put, :patch, :delete, :options],
-      expose: ["X-Request-Id"]
+      methods: [ :get, :post, :put, :patch, :delete, :options ],
+      expose: [ "X-Request-Id" ]
   end
 end

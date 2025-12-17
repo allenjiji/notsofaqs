@@ -10,7 +10,11 @@
                 <div>
                   <router-link to="/manage/kb-sources" class="text-gray-400 hover:text-gray-500">
                     <svg class="flex-shrink-0 h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                      <path
+                        fill-rule="evenodd"
+                        d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                        clip-rule="evenodd"
+                      />
                     </svg>
                     <span class="sr-only">Back</span>
                   </router-link>
@@ -18,18 +22,37 @@
               </li>
               <li>
                 <div class="flex items-center">
-                  <svg class="flex-shrink-0 h-5 w-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                  <svg
+                    class="flex-shrink-0 h-5 w-5 text-gray-300"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd"
+                    />
                   </svg>
-                  <router-link to="/manage/kb-sources" class="ml-4 text-sm font-medium text-gray-500 hover:text-gray-700">
+                  <router-link
+                    to="/manage/kb-sources"
+                    class="ml-4 text-sm font-medium text-gray-500 hover:text-gray-700"
+                  >
                     Knowledge Base Sources
                   </router-link>
                 </div>
               </li>
               <li>
                 <div class="flex items-center">
-                  <svg class="flex-shrink-0 h-5 w-5 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                  <svg
+                    class="flex-shrink-0 h-5 w-5 text-gray-300"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                      clip-rule="evenodd"
+                    />
                   </svg>
                   <span class="ml-4 text-sm font-medium text-gray-500" aria-current="page">
                     Add Source
@@ -47,7 +70,7 @@
     </div>
 
     <!-- Always present container for NeetoForm (hidden when not needed) -->
-    <div id="inline-embed-container" style="display: none;"></div>
+    <div id="inline-embed-container" style="display: none"></div>
 
     <!-- Loading state -->
     <div v-if="loading" class="text-center py-12">
@@ -60,7 +83,11 @@
       <div class="flex">
         <div class="flex-shrink-0">
           <svg class="h-5 w-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+            <path
+              fill-rule="evenodd"
+              d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+              clip-rule="evenodd"
+            />
           </svg>
         </div>
         <div class="ml-3">
@@ -80,30 +107,42 @@
       </div>
     </div>
 
-
-
     <!-- NeetoForm container -->
     <div v-else class="bg-white shadow rounded-lg">
       <div>
-        <div style="width: 100%; min-height: 600px;" id="neetoform-display-container">
+        <div style="width: 100%; min-height: 600px" id="neetoform-display-container">
           <!-- NeetoForm widget will be moved here after initialization -->
         </div>
       </div>
     </div>
 
     <!-- Success message -->
-    <div v-if="showSuccess" class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+    <div
+      v-if="showSuccess"
+      class="fixed inset-0 bg-gray-600 bg-opacity-50 overflow-y-auto h-full w-full z-50"
+    >
       <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-md bg-white">
         <div class="mt-3 text-center">
           <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100">
-            <svg class="h-6 w-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            <svg
+              class="h-6 w-6 text-green-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M5 13l4 4L19 7"
+              ></path>
             </svg>
           </div>
           <h3 class="text-lg font-medium text-gray-900 mt-4">Success!</h3>
           <div class="mt-2">
             <p class="text-sm text-gray-500">
-              Your knowledge base sources have been added successfully. They will be processed and available shortly.
+              Your knowledge base sources have been added successfully. They will be processed and
+              available shortly.
             </p>
           </div>
           <div class="mt-6">
@@ -147,7 +186,6 @@ function goBack() {
   router.push('/manage/kb-sources')
 }
 
-
 function loadNeetoForm() {
   loading.value = true
   error.value = ''
@@ -168,9 +206,9 @@ function loadNeetoForm() {
   // Load NeetoForm scripts
   if (!window.neetoForm) {
     window.neetoForm = {
-      embed: function() {
-        (window.neetoForm.q = window.neetoForm.q || []).push(arguments)
-      }
+      embed: function () {
+        ;(window.neetoForm.q = window.neetoForm.q || []).push(arguments)
+      },
     }
   }
 
@@ -183,7 +221,8 @@ function loadNeetoForm() {
       initializeForm()
     }
     script.onerror = () => {
-      error.value = 'Failed to load the form script. Please check your internet connection and try again.'
+      error.value =
+        'Failed to load the form script. Please check your internet connection and try again.'
       loading.value = false
     }
     document.head.appendChild(script)
@@ -213,15 +252,17 @@ function initializeForm(retryCount = 0) {
     container.innerHTML = ''
 
     window.neetoForm.embed({
-      type: "inline",
-      id: import.meta.env.PROD ? "a0cbe1ba-8c54-4f43-beaf-c0d503b5cc20" : "e99082c1-fce2-423c-8341-3f3f58a77e3e",
-      organization: "allencor",
-      elementSelector: "#inline-embed-container",
-      styles: "height: 100%; width: 100%;",
+      type: 'inline',
+      id: import.meta.env.PROD
+        ? 'a0cbe1ba-8c54-4f43-beaf-c0d503b5cc20'
+        : 'e99082c1-fce2-423c-8341-3f3f58a77e3e',
+      organization: 'allencor',
+      elementSelector: '#inline-embed-container',
+      styles: 'height: 100%; width: 100%;',
       queryParams: {
-        "dynamicHeight": true,
-        "email": authStore.user?.email,
-        "tenant_id": authStore.tenant?.id
+        dynamicHeight: true,
+        email: authStore.user?.email,
+        tenant_id: authStore.tenant?.id,
       },
     })
 
@@ -253,7 +294,7 @@ function handleFormSuccess() {
 }
 
 // Watch for when error is cleared to retry loading
-watch(error, (newError) => {
+watch(error, newError => {
   if (!newError && !neetoFormLoaded.value) {
     setTimeout(() => loadNeetoForm(), 100)
   }

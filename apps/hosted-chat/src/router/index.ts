@@ -5,7 +5,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      redirect: '/ask'
+      redirect: '/ask',
     },
     {
       path: '/ask',

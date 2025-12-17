@@ -26,7 +26,10 @@ export const useAnalyticsStore = defineStore('analytics', () => {
   }
 
   // Tenant-specific analytics
-  async function fetchTenantAnalytics(tenantId: number, dateRange?: { from_date?: string; to_date?: string }) {
+  async function fetchTenantAnalytics(
+    tenantId: number,
+    dateRange?: { from_date?: string; to_date?: string }
+  ) {
     try {
       loading.value = true
       error.value = null
@@ -66,6 +69,6 @@ export const useAnalyticsStore = defineStore('analytics', () => {
     fetchTenantAnalytics,
     getTenantAnalytics,
     clearError,
-    clearAnalytics
+    clearAnalytics,
   }
 })

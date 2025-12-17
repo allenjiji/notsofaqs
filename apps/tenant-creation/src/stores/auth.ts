@@ -123,7 +123,7 @@ export const useAuthStore = defineStore('auth', () => {
         // Expected format: { user: {...}, tenant: {...} }
         user.value = {
           ...response.user,
-          tenant: response.tenant
+          tenant: response.tenant,
         }
       } else {
         // Direct user object format
@@ -157,6 +157,6 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     auth0Logout,
     handleAuthCallback,
-    checkAuth
+    checkAuth,
   }
 })

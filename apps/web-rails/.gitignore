@@ -243,3 +243,4 @@ $RECYCLE.BIN/
 .directory
 .Trash-*
 .nfs*
+/config/credentials/production.key

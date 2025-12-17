@@ -3,7 +3,9 @@
     <!-- Loading state for tenant initialization -->
     <div v-if="tenantStore.loading" class="min-h-screen flex items-center justify-center">
       <div class="text-center">
-        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+        <div
+          class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"
+        ></div>
         <p class="text-gray-600">Loading tenant configuration...</p>
       </div>
     </div>
@@ -14,7 +16,12 @@
         <div class="bg-red-50 border border-red-200 rounded-lg p-6">
           <div class="text-red-600 mb-2">
             <svg class="w-8 h-8 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"
+              />
             </svg>
           </div>
           <h3 class="text-lg font-medium text-red-800 mb-2">Configuration Error</h3>
@@ -65,11 +72,7 @@
           </div>
 
           <!-- Previous Q&A pairs -->
-          <div
-            v-for="qaPair in qaPairs"
-            :key="qaPair.id"
-            class="qa-pair"
-          >
+          <div v-for="qaPair in qaPairs" :key="qaPair.id" class="qa-pair">
             <!-- Question -->
             <div class="question-section">
               <h2 class="question-heading">{{ qaPair.question }}</h2>
@@ -85,11 +88,7 @@
         </div>
 
         <div v-else-if="chatStore.hasMessages" class="max-w-4xl mx-auto px-4 pb-6 space-y-8">
-          <div
-            v-for="qaPair in qaPairs"
-            :key="qaPair.id"
-            class="qa-pair"
-          >
+          <div v-for="qaPair in qaPairs" :key="qaPair.id" class="qa-pair">
             <!-- Question -->
             <div class="question-section">
               <h2 class="question-heading">{{ qaPair.question }}</h2>
@@ -108,7 +107,6 @@
         <EmptyState v-else @ask-sample="handleSampleQuestion" />
       </main>
     </template>
-
 
     <!-- Theme toggle (dev only) -->
     <div v-if="showThemeToggle" class="fixed top-4 right-4 z-50">
@@ -188,7 +186,7 @@ const qaPairs = computed(() => {
         pairs.push({
           id: `${message.id}-${nextMessage.id}`,
           question: message.content,
-          answer: nextMessage.content
+          answer: nextMessage.content,
         })
         i += 2 // Skip both user and assistant messages
       } else {
@@ -253,9 +251,13 @@ async function initializeStores() {
 }
 
 // Watch for runtime config changes
-watch(runtimeConfig, () => {
-  initializeStores()
-}, { deep: true })
+watch(
+  runtimeConfig,
+  () => {
+    initializeStores()
+  },
+  { deep: true }
+)
 
 // Initialize app
 onMounted(async () => {

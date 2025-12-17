@@ -2,15 +2,15 @@
   <div>
     <div class="mb-6">
       <h2 class="text-lg font-medium text-gray-900">Users</h2>
-      <p class="mt-1 text-sm text-gray-600">
-        Manage users for {{ tenant.name }}
-      </p>
+      <p class="mt-1 text-sm text-gray-600">Manage users for {{ tenant.name }}</p>
     </div>
 
     <!-- Users Table -->
     <Card class="overflow-hidden">
       <div v-if="loading" class="text-center py-8">
-        <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"></div>
+        <div
+          class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900"
+        ></div>
         <p class="mt-2 text-sm text-gray-500">Loading users...</p>
       </div>
 
@@ -22,19 +22,29 @@
         <table class="min-w-full divide-y divide-gray-200">
           <thead class="bg-gray-50">
             <tr>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 User
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Role
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Status
               </th>
-              <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Last Login
               </th>
-              <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th
+                class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider"
+              >
                 Actions
               </th>
             </tr>
@@ -57,7 +67,9 @@
                 </div>
               </td>
               <td class="px-6 py-4 whitespace-nowrap">
-                <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
+                <span
+                  class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800"
+                >
                   {{ user.role }}
                 </span>
               </td>
@@ -79,10 +91,7 @@
                 >
                   {{ user.active ? 'Deactivate' : 'Activate' }}
                 </button>
-                <button
-                  @click="viewUserDetails(user)"
-                  class="text-gray-600 hover:text-gray-900"
-                >
+                <button @click="viewUserDetails(user)" class="text-gray-600 hover:text-gray-900">
                   View Details
                 </button>
               </td>
@@ -129,7 +138,7 @@ async function loadUsers() {
         active: true,
         last_login_at: new Date().toISOString(),
         created_at: new Date().toISOString(),
-        tenant_id: props.tenant.id
+        tenant_id: props.tenant.id,
       },
       {
         id: 2,
@@ -141,8 +150,8 @@ async function loadUsers() {
         active: true,
         last_login_at: new Date(Date.now() - 86400000).toISOString(),
         created_at: new Date().toISOString(),
-        tenant_id: props.tenant.id
-      }
+        tenant_id: props.tenant.id,
+      },
     ]
   } catch (error) {
     toast.error('Failed to load users')
@@ -154,7 +163,11 @@ async function loadUsers() {
 function formatDate(dateString: string | undefined): string {
   if (!dateString) return 'Never'
   const date = new Date(dateString)
-  return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  return (
+    date.toLocaleDateString() +
+    ' ' +
+    date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+  )
 }
 
 async function toggleUserStatus(user: User) {

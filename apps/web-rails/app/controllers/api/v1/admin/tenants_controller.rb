@@ -4,8 +4,8 @@ module Api
   module V1
     module Admin
       class TenantsController < BaseController
-        before_action :set_tenant, only: [:show, :update, :destroy]
-        before_action :ensure_admin, only: [:index, :create, :destroy]
+        before_action :set_tenant, only: [ :show, :update, :destroy ]
+        before_action :ensure_admin, only: [ :index, :create, :destroy ]
 
         # GET /api/v1/admin/tenants
         def index
@@ -39,14 +39,14 @@ module Api
             @tenant.api_keys.create!(
               public_key: "pub_#{@tenant.slug}_#{SecureRandom.hex(8)}",
               secret_digest: BCrypt::Password.create(SecureRandom.hex(16)),
-              status: 'active'
+              status: "active"
             )
 
             # Create default widget config
             @tenant.create_widget_config!(
-              bubble_text: 'Ask AI',
-              position: 'right',
-              primary_color: '#3b82f6'
+              bubble_text: "Ask AI",
+              position: "right",
+              primary_color: "#3b82f6"
             )
 
             render json: tenant_json(@tenant), status: :created
@@ -76,9 +76,9 @@ module Api
           existing_tenant = Tenant.find_by(slug: slug)
 
           if existing_tenant && existing_tenant.id != params[:id].to_i
-            render json: { available: false, message: 'Slug is already taken' }
+            render json: { available: false, message: "Slug is already taken" }
           else
-            render json: { available: true, message: 'Slug is available' }
+            render json: { available: true, message: "Slug is available" }
           end
         end
 
@@ -88,9 +88,9 @@ module Api
           if current_user.admin?
             @tenant = Tenant.find(params[:id])
           else
-            @tenant = current_user.tenant
-            unless @tenant&.id == params[:id].to_i
-              render json: { error: 'Forbidden' }, status: :forbidden
+            @tenant = current_user.tenants.find_by(id: params[:id])
+            unless @tenant
+              render json: { error: "Forbidden" }, status: :forbidden
             end
           end
         end
@@ -117,7 +117,7 @@ module Api
             api_keys_count: tenant.api_keys.count,
             kb_sources_count: tenant.kb_sources.count,
             conversations_count: tenant.conversations.count,
-            widget_config: tenant.widget_config&.as_json(only: [:bubble_text, :position, :primary_color, :secondary_color, :theme])
+            widget_config: tenant.widget_config&.as_json(only: [ :bubble_text, :position, :primary_color, :secondary_color, :theme ])
           }
         end
       end

@@ -7,7 +7,7 @@ import type {
   Conversation,
   AnalyticsData,
   ApiResponse,
-  PaginatedResponse
+  PaginatedResponse,
 } from '@/types'
 
 class ApiClient {
@@ -22,7 +22,10 @@ class ApiClient {
       baseURL = import.meta.env.VITE_API_BASE_URL
     }
     // Priority 2: For localhost development
-    else if (window.location.hostname.includes('localhost') || window.location.hostname.includes('localdomain')) {
+    else if (
+      window.location.hostname.includes('localhost') ||
+      window.location.hostname.includes('localdomain')
+    ) {
       baseURL = `http://${window.location.hostname}:3000/api/v1`
     }
     // Priority 3: For production getaskaway.com subdomains
@@ -39,7 +42,7 @@ class ApiClient {
       hostname: window.location.hostname,
       viteApiBaseUrl: import.meta.env.VITE_API_BASE_URL,
       resolvedBaseUrl: baseURL,
-      isDev: import.meta.env.DEV
+      isDev: import.meta.env.DEV,
     })
 
     this.client = axios.create({
@@ -50,7 +53,7 @@ class ApiClient {
     })
 
     // Add auth token to requests
-    this.client.interceptors.request.use((config) => {
+    this.client.interceptors.request.use(config => {
       const token = localStorage.getItem('auth_token')
       if (token) {
         config.headers.Authorization = `Bearer ${token}`
@@ -60,8 +63,8 @@ class ApiClient {
 
     // Handle auth errors
     this.client.interceptors.response.use(
-      (response) => response,
-      (error) => {
+      response => response,
+      error => {
         if (error.response?.status === 401) {
           localStorage.removeItem('auth_token')
           window.location.href = '/login'
@@ -73,13 +76,17 @@ class ApiClient {
 
   // Auth endpoints
   async loginWithAuth0(auth0Token: string, auth0User: any): Promise<{ user: User; token: string }> {
-    const response = await this.client.post('/auth/login', {
-      user_info: auth0User
-    }, {
-      headers: {
-        Authorization: `Bearer ${auth0Token}`
+    const response = await this.client.post(
+      '/auth/login',
+      {
+        user_info: auth0User,
+      },
+      {
+        headers: {
+          Authorization: `Bearer ${auth0Token}`,
+        },
       }
-    })
+    )
     return response.data
   }
 
@@ -98,7 +105,7 @@ class ApiClient {
     // Transform the response to match expected format
     return {
       data: response.data.tenants,
-      pagination: response.data.pagination
+      pagination: response.data.pagination,
     }
   }
 
@@ -138,7 +145,9 @@ class ApiClient {
   }
 
   async regenerateApiKey(tenantId: number, keyId: number): Promise<ApiKey> {
-    const response = await this.client.post(`/admin/tenants/${tenantId}/api_keys/${keyId}/regenerate`)
+    const response = await this.client.post(
+      `/admin/tenants/${tenantId}/api_keys/${keyId}/regenerate`
+    )
     return response.data
   }
 
@@ -153,7 +162,9 @@ class ApiClient {
   }
 
   async createKBSource(tenantId: number, sourceData: Partial<KBSource>): Promise<KBSource> {
-    const response = await this.client.post(`/admin/tenants/${tenantId}/kb_sources`, { kb_source: sourceData })
+    const response = await this.client.post(`/admin/tenants/${tenantId}/kb_sources`, {
+      kb_source: sourceData,
+    })
     return response.data
   }
 
@@ -166,19 +177,27 @@ class ApiClient {
   }
 
   // Conversations endpoints
-  async getConversations(tenantId: number, page = 1, perPage = 10): Promise<PaginatedResponse<Conversation>> {
-    const response = await this.client.get(`/admin/tenants/${tenantId}/conversations?page=${page}&per_page=${perPage}`)
+  async getConversations(
+    tenantId: number,
+    page = 1,
+    perPage = 10
+  ): Promise<PaginatedResponse<Conversation>> {
+    const response = await this.client.get(
+      `/admin/tenants/${tenantId}/conversations?page=${page}&per_page=${perPage}`
+    )
     return response.data
   }
 
   async getConversation(tenantId: number, conversationId: number): Promise<Conversation> {
-    const response = await this.client.get(`/admin/tenants/${tenantId}/conversations/${conversationId}`)
+    const response = await this.client.get(
+      `/admin/tenants/${tenantId}/conversations/${conversationId}`
+    )
     return response.data
   }
 
   async exportConversations(tenantId: number): Promise<Blob> {
     const response = await this.client.get(`/admin/tenants/${tenantId}/conversations/export`, {
-      responseType: 'blob'
+      responseType: 'blob',
     })
     return response.data
   }
@@ -210,12 +229,17 @@ class ApiClient {
   }
 
   // Enhanced tenant analytics with date range support
-  async getTenantAnalytics(tenantId: number, dateRange?: { from_date?: string; to_date?: string }): Promise<any> {
+  async getTenantAnalytics(
+    tenantId: number,
+    dateRange?: { from_date?: string; to_date?: string }
+  ): Promise<any> {
     const params = new URLSearchParams()
     if (dateRange?.from_date) params.append('from_date', dateRange.from_date)
     if (dateRange?.to_date) params.append('to_date', dateRange.to_date)
 
-    const response = await this.client.get(`/admin/tenants/${tenantId}/analytics/dashboard?${params.toString()}`)
+    const response = await this.client.get(
+      `/admin/tenants/${tenantId}/analytics/dashboard?${params.toString()}`
+    )
     return response.data
   }
 }

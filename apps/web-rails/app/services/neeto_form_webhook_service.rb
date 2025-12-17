@@ -24,9 +24,9 @@ class NeetoFormWebhookService
     # Fall back to email-based lookup (backward compatibility)
     if webhook_data[:email].present?
       user = User.find_by(email: webhook_data[:email])
-      if user&.tenant
+      if user&.tenants&.first
         Rails.logger.info "NeetoForm webhook: Resolved tenant by email #{webhook_data[:email]}"
-        return user.tenant
+        return user.tenants.first
       else
         Rails.logger.warn "NeetoForm webhook: No tenant found for email #{webhook_data[:email]}"
       end
@@ -39,7 +39,7 @@ class NeetoFormWebhookService
   def process
     begin
       answers = @webhook_data[:answers]
-      return { success: false, errors: ['No answers found in webhook data'] } if answers.blank?
+      return { success: false, errors: [ "No answers found in webhook data" ] } if answers.blank?
 
       # Process URLs
       process_urls(answers[:text_input]) if answers[:text_input]
@@ -64,7 +64,7 @@ class NeetoFormWebhookService
       {
         success: false,
         kb_sources_created: @kb_sources_created,
-        errors: [e.message]
+        errors: [ e.message ]
       }
     end
   end
@@ -74,18 +74,18 @@ class NeetoFormWebhookService
   def process_urls(url_data)
     return unless url_data && url_data[:value].present?
 
-    urls = url_data[:value].split(',').map(&:strip).reject(&:blank?)
+    urls = url_data[:value].split(",").map(&:strip).reject(&:blank?)
 
     urls.each do |url|
       next unless valid_url?(url)
 
       begin
         kb_source = @tenant.kb_sources.create!(
-          kind: 'url',
+          kind: "url",
           url: url,
-          status: 'pending',
+          status: "pending",
           metadata: {
-            source: 'neetoform',
+            source: "neetoform",
             submission_id: @webhook_data[:id],
             submitted_at: @webhook_data[:submitted_at],
             field_name: url_data[:field]
@@ -114,9 +114,9 @@ class NeetoFormWebhookService
         kb_source = @tenant.kb_sources.create!(
           kind: file_type,
           url: file[:url], # Store the NeetoForm file URL
-          status: 'pending',
+          status: "pending",
           metadata: {
-            source: 'neetoform',
+            source: "neetoform",
             submission_id: @webhook_data[:id],
             submitted_at: @webhook_data[:submitted_at],
             field_name: file_data[:field],
@@ -139,10 +139,10 @@ class NeetoFormWebhookService
 
     begin
       kb_source = @tenant.kb_sources.create!(
-        kind: 'markdown',
-        status: 'pending',
+        kind: "markdown",
+        status: "pending",
         metadata: {
-          source: 'neetoform',
+          source: "neetoform",
           submission_id: @webhook_data[:id],
           submitted_at: @webhook_data[:submitted_at],
           field_name: text_data[:field],
@@ -160,18 +160,18 @@ class NeetoFormWebhookService
   def process_other_text_fields(answers)
     # Look for any other text fields that might contain content
     answers.each do |key, value|
-      next if [:text_input, :file_upload2, :text_content, :unique_id].include?(key)
-      next unless value.is_a?(Hash) && value[:type] == 'text_input' && value[:value].present?
+      next if [ :text_input, :file_upload2, :text_content, :unique_id ].include?(key)
+      next unless value.is_a?(Hash) && value[:type] == "text_input" && value[:value].present?
 
       # Skip if it looks like a URL field
       next if value[:value].match?(/^https?:\/\//)
 
       begin
         kb_source = @tenant.kb_sources.create!(
-          kind: 'markdown',
-          status: 'pending',
+          kind: "markdown",
+          status: "pending",
           metadata: {
-            source: 'neetoform',
+            source: "neetoform",
             submission_id: @webhook_data[:id],
             submitted_at: @webhook_data[:submitted_at],
             field_name: value[:field],
@@ -190,15 +190,15 @@ class NeetoFormWebhookService
   def determine_file_type(filename)
     extension = File.extname(filename).downcase
     case extension
-    when '.pdf'
-      'pdf'
-    when '.md', '.markdown'
-      'markdown'
-    when '.txt'
-      'markdown'
+    when ".pdf"
+      "pdf"
+    when ".md", ".markdown"
+      "markdown"
+    when ".txt"
+      "markdown"
     else
       # Default to markdown for unknown text files
-      'markdown'
+      "markdown"
     end
   end
 

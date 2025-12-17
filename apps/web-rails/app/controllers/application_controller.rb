@@ -5,7 +5,7 @@ class ApplicationController < ActionController::API
   def current_tenant
     return @current_tenant if defined?(@current_tenant)
 
-    tenant_slug = request.env['tenant.slug']
+    tenant_slug = request.env["tenant.slug"]
     return nil unless tenant_slug.present?
 
     @current_tenant = Tenant.find_by(slug: tenant_slug)
@@ -16,12 +16,12 @@ class ApplicationController < ActionController::API
   end
 
   def tenant_resolved?
-    request.env['tenant.resolved'] == true
+    request.env["tenant.resolved"] == true
   end
 
   def require_tenant
     unless current_tenant
-      render json: { error: 'Tenant not found' }, status: :not_found
+      render json: { error: "Tenant not found" }, status: :not_found
     end
   end
 end

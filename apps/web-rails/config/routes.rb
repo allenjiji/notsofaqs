@@ -26,6 +26,9 @@ Rails.application.routes.draw do
             get "widget_config", to: "widget_configs#show"
             patch "widget_config", to: "widget_configs#update"
 
+            # Waitlist endpoints (public)
+            post "waitlist/subscribe", to: "waitlist#subscribe"
+
       # Auth endpoints
       post "auth/login", to: "auth#login"
       get "auth/callback", to: "auth#callback"

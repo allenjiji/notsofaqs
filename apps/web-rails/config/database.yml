@@ -22,25 +22,29 @@ default: &default
 
 development:
   <<: *default
-  url: <%= ENV.fetch("DATABASE_URL", "postgresql://postgres:postgres@localhost:5432/web_rails_development") %>
-
-  # The specified database role being used to connect to PostgreSQL.
-  # To create additional roles in PostgreSQL see `$ createuser --help`.
-  # When left blank, PostgreSQL will use the default role. This is
-  # the same name as the operating system user running Rails.
-  #username: web_rails
-
-  # The password associated with the PostgreSQL role (username).
-  #password:
-
-  # Connect on a TCP socket. Omitted by default since the client uses a
-  # domain socket that doesn't need configuration. Windows does not have
-  # domain sockets, so uncomment these lines.
-  #host: localhost
-
-  # The TCP port the server listens on. Defaults to 5432.
-  # If your server runs on a different port number, change accordingly.
-  #port: 5432
+  # Use DATABASE_URL if provided, otherwise use individual connection parameters
+  <% if ENV["DATABASE_URL"] %>
+  url: <%= ENV["DATABASE_URL"] %>
+  <% else %>
+  # Local PostgreSQL connection (without Docker)
+  # These defaults work with typical macOS PostgreSQL installations
+  host: localhost
+  port: 5432
+  database: web_rails_development
+  
+  # Username: defaults to your system username (common on macOS)
+  # If your PostgreSQL uses a different user, set DB_USERNAME env var
+  # Omit this key entirely to use your system username
+  <% if ENV["DB_USERNAME"] && !ENV["DB_USERNAME"].empty? %>
+  username: <%= ENV["DB_USERNAME"] %>
+  <% end %>
+  
+  # Password: leave blank if your local PostgreSQL doesn't require a password
+  # Set DB_PASSWORD environment variable only if your PostgreSQL requires it
+  <% if ENV["DB_PASSWORD"] && !ENV["DB_PASSWORD"].empty? %>
+  password: <%= ENV["DB_PASSWORD"] %>
+  <% end %>
+  <% end %>
 
   # Schema search path. The server defaults to $user,public
   #schema_search_path: myapp,sharedapp,public

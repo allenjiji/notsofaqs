@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_08_185357) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_29_125010) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -211,7 +211,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_08_185357) do
     t.string "authtoken"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
     t.index ["slug"], name: "index_tenants_on_slug", unique: true
+    t.index ["user_id"], name: "index_tenants_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -230,6 +232,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_08_185357) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["role"], name: "index_users_on_role"
     t.index ["tenant_id"], name: "index_users_on_tenant_id"
+  end
+
+  create_table "waitlist", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "user_agent"
+    t.string "ip_address"
+    t.text "browser_details"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_waitlist_on_created_at"
+    t.index ["email"], name: "index_waitlist_on_email"
   end
 
   create_table "widget_configs", force: :cascade do |t|
@@ -254,6 +267,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_08_185357) do
   add_foreign_key "solid_queue_ready_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_recurring_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
   add_foreign_key "solid_queue_scheduled_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade
+  add_foreign_key "tenants", "users"
   add_foreign_key "users", "tenants"
   add_foreign_key "widget_configs", "tenants"
 end

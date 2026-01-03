@@ -89,7 +89,7 @@
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             <div class="text-center">
               <div class="text-3xl lg:text-4xl font-medium mb-2 text-md-primary">Q&A</div>
-              <div class="text-sm font-normal text-md-on-surface-variant">Over Chat</div>
+              <div class="text-sm font-normal text-md-on-surface-variant">over Chat</div>
             </div>
             <div class="text-center">
               <div class="text-3xl lg:text-4xl font-medium mb-2 text-md-primary">Direct</div>

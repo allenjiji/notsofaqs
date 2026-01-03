@@ -9,21 +9,21 @@
           </div>
 
           <nav class="hidden md:flex items-center gap-8">
-            <a href="#how-it-works" class="md-btn-text text-sm">How It Works</a>
-            <a href="#use-cases" class="md-btn-text text-sm">Use Cases</a>
-            <a href="#benefits" class="md-btn-text text-sm">Benefits</a>
-            <a href="#waitlist" class="md-btn-text text-sm">Join Waitlist</a>
+            <a href="#how-it-works" class="md-btn-text text-sm" data-clarity-track="navigation">How It Works</a>
+            <a href="#use-cases" class="md-btn-text text-sm" data-clarity-track="navigation">Use Cases</a>
+            <a href="#benefits" class="md-btn-text text-sm" data-clarity-track="navigation">Benefits</a>
+            <a href="#waitlist" class="md-btn-text text-sm" data-clarity-track="cta">Join Waitlist</a>
           </nav>
 
           <div class="flex items-center gap-3">
-            <a href="#waitlist" class="md-btn-filled text-sm">Join Waitlist</a>
+            <a href="#waitlist" class="md-btn-filled text-sm" data-clarity-track="cta">Join Waitlist</a>
           </div>
         </div>
       </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="bg-md-background relative overflow-hidden">
+    <section id="hero" class="bg-md-background relative overflow-hidden">
       <!-- Organic Blur Shapes -->
       <div class="md-blur-shape w-96 h-96 bg-md-primary -top-32 -right-32 opacity-20"></div>
       <div class="md-blur-shape w-80 h-80 bg-md-tertiary top-1/3 -left-24 opacity-15"></div>
@@ -52,10 +52,10 @@
             </p>
 
             <div class="flex flex-col sm:flex-row gap-4">
-              <a href="#waitlist" class="md-btn-filled text-base py-4 px-8 text-center">
+              <a href="#waitlist" class="md-btn-filled text-base py-4 px-8 text-center" data-clarity-track="cta" data-clarity-location="hero">
                 Join Waitlist
               </a>
-              <a href="#how-it-works" class="md-btn-outlined text-base py-4 px-8 text-center">
+              <a href="#how-it-works" class="md-btn-outlined text-base py-4 px-8 text-center" data-clarity-track="navigation">
                 How It Works
               </a>
             </div>
@@ -122,7 +122,7 @@
   
           <div class="grid md:grid-cols-3 gap-8 lg:gap-12">
             <!-- Any Website -->
-            <div class="group p-8 rounded-md-2xl bg-md-surface-container-low border-none hover:bg-[#dbd4e0] transition-colors duration-300">
+            <div class="group p-8 rounded-md-2xl bg-md-surface-container-low border-none hover:bg-[#dbd4e0] transition-colors duration-300" data-clarity-use-case="any-website">
               <div class="w-16 h-16 bg-md-on-surface/5 rounded-2xl flex items-center justify-center mx-auto mb-6 text-md-primary group-hover:scale-110 transition-transform duration-300">
                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
@@ -135,7 +135,7 @@
             </div>
   
             <!-- Institutions -->
-            <div class="group p-8 rounded-md-2xl bg-md-surface-container-low border-none hover:bg-[#dbd4e0] transition-colors duration-300">
+            <div class="group p-8 rounded-md-2xl bg-md-surface-container-low border-none hover:bg-[#dbd4e0] transition-colors duration-300" data-clarity-use-case="institutions">
               <div class="w-16 h-16 bg-md-on-surface/5 rounded-2xl flex items-center justify-center mx-auto mb-6 text-md-primary group-hover:scale-110 transition-transform duration-300">
                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -148,7 +148,7 @@
             </div>
   
             <!-- Restaurants -->
-            <div class="group p-8 rounded-md-2xl bg-md-surface-container-low border-none hover:bg-[#dbd4e0] transition-colors duration-300">
+            <div class="group p-8 rounded-md-2xl bg-md-surface-container-low border-none hover:bg-[#dbd4e0] transition-colors duration-300" data-clarity-use-case="restaurants">
                <div class="w-16 h-16 bg-md-on-surface/5 rounded-2xl flex items-center justify-center mx-auto mb-6 text-md-primary group-hover:scale-110 transition-transform duration-300">
                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -233,7 +233,7 @@
                 <p class="text-lg opacity-90 mb-6">
                   Everything you need to understand your customers.
                 </p>
-                <a href="#waitlist" class="inline-flex items-center bg-md-on-primary text-md-primary rounded-full px-6 py-3 font-medium transition-all duration-md-standard ease-md-standard hover:bg-md-on-primary/90 active:scale-95">
+                <a href="#waitlist" class="inline-flex items-center bg-md-on-primary text-md-primary rounded-full px-6 py-3 font-medium transition-all duration-md-standard ease-md-standard hover:bg-md-on-primary/90 active:scale-95" data-clarity-track="cta" data-clarity-location="benefits">
                   Join Waitlist
                 </a>
               </div>
@@ -295,7 +295,7 @@
             <p class="text-lg mb-8 opacity-90">Join the first cohort of users.</p>
           </div>
 
-          <form @submit.prevent="submitWaitlist" class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto">
+          <form @submit.prevent="submitWaitlist" class="flex flex-col sm:flex-row gap-4 max-w-2xl mx-auto" data-clarity-track="form">
             <input
               id="email"
               v-model="waitlistEmail"
@@ -304,6 +304,7 @@
               placeholder="Enter your email"
               class="flex-1 bg-md-on-primary/20 backdrop-blur-sm text-md-on-primary rounded-full px-6 py-4 h-14 font-normal border border-md-on-primary/30 focus:outline-none focus:border-md-on-primary focus:bg-md-on-primary/30 transition-all duration-md-fast placeholder:text-md-on-primary/60"
               :disabled="isSubmitting"
+              data-clarity-track="email_input"
             />
             <button
               type="submit"
@@ -348,7 +349,24 @@
 </template>
 
 <script>
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
+import {
+  trackPageView,
+  trackCTAClick,
+  trackNavigation,
+  trackEmailInteraction,
+  trackUseCaseView,
+  trackWaitlistSubmitAttempt,
+  trackWaitlistSignupSuccess,
+  trackWaitlistSignupFailed,
+  trackSectionView,
+  trackScrollDepth,
+  setupSectionTracking,
+  setupScrollTracking,
+  setupUseCaseTracking,
+  setupNavigationTracking,
+  setupEmailInputTracking,
+} from './lib/clarity'
 
 export default {
   name: 'App',
@@ -357,9 +375,20 @@ export default {
     const isSubmitting = ref(false)
     const waitlistMessage = ref('')
     const waitlistSuccess = ref(false)
+    const trackedSections = ref(new Set())
+    
+    let sectionObserver = null
+    let useCaseObserver = null
+    let cleanupFunctions = []
 
     const submitWaitlist = async () => {
       if (!waitlistEmail.value.trim() || isSubmitting.value) return
+
+      // Track form submission attempt
+      trackWaitlistSubmitAttempt(
+        waitlistEmail.value.trim().length,
+        !!waitlistEmail.value.trim()
+      )
 
       isSubmitting.value = true
       waitlistMessage.value = ''
@@ -382,15 +411,57 @@ export default {
 
         waitlistSuccess.value = true
         waitlistMessage.value = 'Successfully joined the waitlist! We\'ll notify you when askaway is ready.'
+        
+        // Track successful conversion
+        trackWaitlistSignupSuccess(waitlistEmail.value.trim())
+
         waitlistEmail.value = ''
       } catch (error) {
         console.error('Error joining waitlist:', error)
         waitlistSuccess.value = false
         waitlistMessage.value = 'Something went wrong. Please try again later.'
+        
+        // Track failed conversion
+        trackWaitlistSignupFailed(error?.message || 'unknown_error')
       } finally {
         isSubmitting.value = false
       }
     }
+
+    onMounted(() => {
+      // Track page view
+      trackPageView('landing_page')
+
+      // Setup section tracking
+      sectionObserver = setupSectionTracking(trackedSections.value, trackSectionView)
+
+      // Setup scroll depth tracking
+      const cleanupScroll = setupScrollTracking(trackScrollDepth)
+      cleanupFunctions.push(cleanupScroll)
+
+      // Setup navigation tracking
+      const cleanupNavigation = setupNavigationTracking(trackNavigation, trackCTAClick)
+      cleanupFunctions.push(cleanupNavigation)
+
+      // Setup email input tracking
+      const cleanupEmail = setupEmailInputTracking(trackEmailInteraction)
+      cleanupFunctions.push(cleanupEmail)
+
+      // Setup use case tracking
+      useCaseObserver = setupUseCaseTracking(trackUseCaseView)
+    })
+
+    onUnmounted(() => {
+      // Cleanup all observers and event listeners
+      if (sectionObserver) {
+        sectionObserver.disconnect()
+      }
+      if (useCaseObserver) {
+        useCaseObserver.disconnect()
+      }
+      cleanupFunctions.forEach((cleanup) => cleanup())
+      cleanupFunctions = []
+    })
 
     return {
       waitlistEmail,
@@ -399,34 +470,6 @@ export default {
       waitlistSuccess,
       submitWaitlist,
     }
-  },
-  mounted() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        e.preventDefault()
-        const href = this.getAttribute('href')
-        
-        // Special handling for "How It Works"
-        if (href === '#how-it-works') {
-          const target = document.querySelector('#how-it-works')
-          if (target) {
-            target.scrollIntoView({
-              behavior: 'smooth',
-              block: 'start',
-            })
-            return
-          }
-        }
-        
-        const target = document.querySelector(href)
-        if (target) {
-          target.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start',
-          })
-        }
-      })
-    })
   },
 }
 </script>

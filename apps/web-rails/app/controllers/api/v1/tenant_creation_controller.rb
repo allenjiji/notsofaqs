@@ -38,20 +38,6 @@ module Api
 
         if tenant.save
 
-          # Create default API key
-          tenant.api_keys.create!(
-            public_key: "pub_#{tenant.slug}_#{SecureRandom.hex(8)}",
-            secret_digest: BCrypt::Password.create(SecureRandom.hex(16)),
-            status: "active"
-          )
-
-          # Create default widget config
-          tenant.create_widget_config!(
-            bubble_text: "Ask AI",
-            position: "right",
-            primary_color: tenant.primary_color
-          )
-
           render json: {
             tenant: {
               id: tenant.id,

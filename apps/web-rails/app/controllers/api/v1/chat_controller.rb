@@ -1,6 +1,6 @@
 class Api::V1::ChatController < ApplicationController
-  # For widget/hosted chat, validate public key + origin whitelist
-  before_action :identify_tenant_by_pubkey
+  # For hosted chat, validate origin/subdomain
+  before_action :identify_tenant_by_subdomain
   before_action :find_or_create_conversation
 
   def query
@@ -102,41 +102,21 @@ class Api::V1::ChatController < ApplicationController
 
   private
 
-  def identify_tenant_by_pubkey
-    pub = request.headers["X-NONFAQS-PUBKEY"] || params[:pubkey]
+  def identify_tenant_by_subdomain
+    # Resolve tenant from subdomain for hosted chat
+    tenant_slug = request.env["tenant.slug"]
 
-    # Try to find API key by public key
-    api_key = ApiKey.find_by(public_key: pub)
+    if tenant_slug.present?
+      @tenant = Tenant.find_by(slug: tenant_slug, status: "active")
 
-    if api_key
-      @tenant = api_key.tenant
-    else
-      # Fallback: resolve tenant from subdomain for hosted chat
-      tenant_slug = request.env["tenant.slug"]
-
-      if tenant_slug.present?
-        @tenant = Tenant.find_by(slug: tenant_slug, status: "active")
-
-        if @tenant.nil?
-          render json: { error: "Tenant not found or inactive" }, status: :not_found
-          return
-        end
-
-        # Verify tenant has at least one active API key
-        unless @tenant.api_keys.where(status: "active").exists?
-          render json: { error: "Tenant has no active API keys" }, status: :forbidden
-          nil
-        end
-      else
-        render json: { error: "No tenant or API key provided" }, status: :unauthorized
-        nil
+      if @tenant.nil?
+        render json: { error: "Tenant not found or inactive" }, status: :not_found
+        return
       end
+    else
+      render json: { error: "No tenant provided" }, status: :unauthorized
+      nil
     end
-
-    # Optional: enforce domain whitelist in production
-    # origin = request.headers["Origin"]
-    # allowed = Array(@tenant.domain_whitelist).any? { |d| origin&.include?(d) }
-    # render json: { error: "Origin not allowed" }, status: :forbidden unless allowed
   end
 
   def find_or_create_conversation
@@ -145,7 +125,6 @@ class Api::V1::ChatController < ApplicationController
 
     @conversation = @tenant.conversations.find_or_create_by(user_session_id: session_id) do |conv|
       conv.source = "hosted_chat"
-      conv.pubkey_used = request.headers["X-NONFAQS-PUBKEY"] || params[:pubkey]
     end
   end
 end

@@ -22,10 +22,6 @@ Rails.application.routes.draw do
             post "chat/query", to: "chat#query"
             get "chat/conversation", to: "chat#conversation"
 
-            # Widget config endpoints (public)
-            get "widget_config", to: "widget_configs#show"
-            patch "widget_config", to: "widget_configs#update"
-
             # Waitlist endpoints (public)
             post "waitlist/subscribe", to: "waitlist#subscribe"
 
@@ -49,9 +45,6 @@ Rails.application.routes.draw do
             post :reingest
           end
         end
-        get "widget_config", to: "widget_config#show"
-        patch "widget_config", to: "widget_config#update"
-        get "widget_config/installation", to: "widget_config#installation"
         get "conversations", to: "conversations#index"
         get "conversations/:id", to: "conversations#show"
         get "sessions", to: "sessions#index"
@@ -69,11 +62,6 @@ Rails.application.routes.draw do
         resources :tenants, only: [ :index, :show, :create, :update, :destroy ] do
           member do
             get :validate_slug
-          end
-          resources :api_keys, only: [ :index, :show, :create, :update, :destroy ] do
-            member do
-              post :regenerate
-            end
           end
           resources :conversations, only: [ :index, :show, :create, :update, :destroy ] do
             collection do

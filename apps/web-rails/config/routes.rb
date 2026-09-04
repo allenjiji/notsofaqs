@@ -175,18 +175,13 @@ Rails.application.routes.draw do
       request.host.match?(/^getaskaway\.com$/)
     end
   } do
-    root "frontend#landing"
-
-    # Tenant creation flow
+    # The apex landing page now lives in the getaskaway-landing repo, served by
+    # GitHub Pages. Only the tenant creation flow is still Rails on this host.
     get "create-app", to: "frontend#tenant_creation"
     get "callback", to: "frontend#tenant_creation"
   end
 
-  # Landing page routes
-  get "landing", to: "frontend#landing"
-
   # Static asset serving for frontend applications
-  get "landing-page/assets/*path", to: "frontend#serve_asset", constraints: { path: /.*/ }
   get "admin-dashboard/assets/*path", to: "frontend#serve_asset", constraints: { path: /.*/ }
   get "tenant-dashboard/assets/*path", to: "frontend#serve_asset", constraints: { path: /.*/ }
   get "hosted-chat/assets/*path", to: "frontend#serve_asset", constraints: { path: /.*/ }

@@ -39,13 +39,6 @@ npm ci --production=false
 npm run build
 echo "✅ Hosted Chat built successfully"
 
-# Build Landing Page
-echo "📦 Building Landing Page..."
-cd "$PROJECT_ROOT/apps/landing-page"
-npm ci --production=false
-npm run build
-echo "✅ Landing Page built successfully"
-
 # Build Tenant Creation
 echo "📦 Building Tenant Creation..."
 cd "$PROJECT_ROOT/apps/tenant-creation"
@@ -60,7 +53,6 @@ echo "📁 Copying all built assets to Rails public directory..."
 rm -rf "$RAILS_DIR/public/admin-dashboard"
 rm -rf "$RAILS_DIR/public/tenant-dashboard"
 rm -rf "$RAILS_DIR/public/hosted-chat"
-rm -rf "$RAILS_DIR/public/landing-page"
 rm -rf "$RAILS_DIR/public/tenant-creation"
 
 # Copy Admin Dashboard
@@ -77,11 +69,6 @@ cp -r "$PROJECT_ROOT/apps/tenant-dashboard/dist"/* "$RAILS_DIR/public/tenant-das
 echo "📁 Copying Hosted Chat..."
 mkdir -p "$RAILS_DIR/public/hosted-chat"
 cp -r "$PROJECT_ROOT/apps/hosted-chat/dist"/* "$RAILS_DIR/public/hosted-chat/"
-
-# Copy Landing Page
-echo "📁 Copying Landing Page..."
-mkdir -p "$RAILS_DIR/public/landing-page"
-cp -r "$PROJECT_ROOT/apps/landing-page/dist"/* "$RAILS_DIR/public/landing-page/"
 
 # Copy Tenant Creation
 echo "📁 Copying Tenant Creation..."

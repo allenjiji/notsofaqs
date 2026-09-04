@@ -18,7 +18,7 @@ if [ ! -d "../apps" ] && [ ! -d "apps" ] && [ ! -d "../../apps" ]; then
   echo "📦 Checking if assets exist in public directory..."
 
   # Check if assets exist
-  if [ -d "public/admin-dashboard" ] && [ -d "public/tenant-dashboard" ] && [ -d "public/hosted-chat" ] && [ -d "public/landing-page" ] && [ -d "public/tenant-creation" ]; then
+  if [ -d "public/admin-dashboard" ] && [ -d "public/tenant-dashboard" ] && [ -d "public/hosted-chat" ] && [ -d "public/tenant-creation" ]; then
     echo "✅ Frontend assets found in public directory"
     echo "✅ Skipping frontend build process"
     exit 0
@@ -103,19 +103,6 @@ echo "📁 Copying Hosted Chat to Rails public directory..."
 mkdir -p "$RAILS_DIR/public/hosted-chat"
 cp -r dist/* "$RAILS_DIR/public/hosted-chat/"
 echo "📁 Hosted Chat copied to Rails public directory"
-
-# Build Landing Page
-echo "📦 Building Landing Page..."
-cd "$PROJECT_ROOT/apps/landing-page"
-npm ci --production=false
-NODE_ENV=production npm run build
-echo "✅ Landing Page built successfully"
-
-# Copy Landing Page to Rails public directory
-echo "📁 Copying Landing Page to Rails public directory..."
-mkdir -p "$RAILS_DIR/public/landing-page"
-cp -r dist/* "$RAILS_DIR/public/landing-page/"
-echo "📁 Landing Page copied to Rails public directory"
 
 # Build Tenant Creation
 echo "📦 Building Tenant Creation..."

@@ -16,10 +16,6 @@ class FrontendController < ApplicationController
     serve_frontend("hosted-chat")
   end
 
-  def landing
-    serve_frontend("landing-page")
-  end
-
   def tenant_creation
     serve_frontend("tenant-creation")
   end
@@ -27,7 +23,7 @@ class FrontendController < ApplicationController
   def serve_asset
     # Extract app name and asset path from the request
     path_parts = request.path.split("/")
-    app_name = path_parts[1] # e.g., 'landing-page'
+    app_name = path_parts[1] # e.g., 'admin-dashboard'
     asset_path = path_parts[3..-1].join("/") # e.g., 'index-BkrMarmH.css'
 
     asset_file = Rails.root.join("public", app_name, "assets", asset_path)
@@ -162,7 +158,7 @@ class FrontendController < ApplicationController
     filename = request.path[1..-1] # Remove leading slash
 
     # Try to find the asset in any of the frontend app directories
-    frontend_apps = [ "landing-page", "admin-dashboard", "tenant-dashboard", "hosted-chat" ]
+    frontend_apps = [ "admin-dashboard", "tenant-dashboard", "hosted-chat" ]
 
     frontend_apps.each do |app_name|
       asset_file = Rails.root.join("public", app_name, filename)

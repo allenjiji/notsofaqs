@@ -70,30 +70,7 @@ ENV VITE_AUTH0_AUDIENCE=$AUTH0_AUDIENCE
 RUN NODE_ENV=production npm run build
 
 # =============================================================================
-# Stage 4: Build Landing Page
-# =============================================================================
-FROM node:20-slim AS landing-page-builder
-
-WORKDIR /build
-COPY apps/landing-page/package*.json ./
-RUN npm ci --production=false
-
-COPY apps/landing-page ./
-
-# Set Auth0 environment variables for the build
-ARG AUTH0_DOMAIN
-ARG AUTH0_CLIENT_ID
-ARG AUTH0_AUDIENCE
-ARG VITE_API_URL
-ENV VITE_AUTH0_DOMAIN=$AUTH0_DOMAIN
-ENV VITE_AUTH0_CLIENT_ID=$AUTH0_CLIENT_ID
-ENV VITE_AUTH0_AUDIENCE=$AUTH0_AUDIENCE
-ENV VITE_API_URL=$VITE_API_URL
-
-RUN NODE_ENV=production npm run build
-
-# =============================================================================
-# Stage 5: Build Tenant Creation
+# Stage 4: Build Tenant Creation
 # =============================================================================
 FROM node:20-slim AS tenant-creation-builder
 
@@ -141,7 +118,6 @@ COPY apps/web-rails ./
 COPY --from=admin-dashboard-builder /build/dist ./public/admin-dashboard
 COPY --from=tenant-dashboard-builder /build/dist ./public/tenant-dashboard
 COPY --from=hosted-chat-builder /build/dist ./public/hosted-chat
-COPY --from=landing-page-builder /build/dist ./public/landing-page
 COPY --from=tenant-creation-builder /build/dist ./public/tenant-creation
 
 # Precompile bootsnap for faster boot times

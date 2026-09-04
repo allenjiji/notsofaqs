@@ -28,7 +28,6 @@ Once the logs settle, your apps are live:
 
 | Application | URL |
 | :--- | :--- |
-| **Landing Page** | [http://localhost:3000](http://localhost:3000) |
 | **Hosted Chat (Demo)** | [http://demo.localhost.localdomain:3000/ask](http://demo.localhost.localdomain:3000/ask) |
 | **Tenant Dashboard** | [http://demo.localhost.localdomain:3000/manage](http://demo.localhost.localdomain:3000/manage) |
 | **Admin Dashboard** | [http://admin.localhost.localdomain:3000](http://admin.localhost.localdomain:3000) |

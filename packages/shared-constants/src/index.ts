@@ -6,7 +6,9 @@ export const BASE_DOMAIN_PROD = 'getaskaway.com'
 export const RESERVED_SUBDOMAINS = [
   'admin',
   'www',
-  'api'
+  'api',
+  // localchat, the free on-device tool, is served from local.getaskaway.com
+  'local'
 ] as const
 
 /**

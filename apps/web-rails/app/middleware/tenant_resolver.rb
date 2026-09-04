@@ -42,8 +42,9 @@ class TenantResolver
   end
 
   def extract_from_subdomain(host)
-    # Define reserved subdomains locally to avoid loading issues
-    reserved_subdomains = [ "admin", "www", "api" ]
+    # Define reserved subdomains locally to avoid loading issues.
+    # Keep in sync with AppConstants::RESERVED_SUBDOMAINS and the shared-constants package.
+    reserved_subdomains = [ "admin", "www", "api", "local" ]
 
     # Handle localhost subdomains (development)
     if host.include?(".localhost")

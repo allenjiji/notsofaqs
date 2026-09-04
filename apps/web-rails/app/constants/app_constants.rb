@@ -10,7 +10,9 @@ module AppConstants
   RESERVED_SUBDOMAINS = [
     "admin",
     "www",
-    "api"
+    "api",
+    # localchat, the free on-device tool, is served from local.getaskaway.com
+    "local"
   ].freeze
 
   # Base domains for different environments

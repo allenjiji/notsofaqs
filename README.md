@@ -1,29 +1,44 @@
-# AskAway
+# NotSoFAQs
 
-Ask a question in plain language and get an answer built from your own
-documents, with the passages it came from shown alongside it — and an explicit
-"I don't know" when your documents don't contain the answer.
+An FAQ page answers the questions you thought of in advance. The ones people
+actually ask are more specific, and the answer is usually buried two paragraphs
+into a policy document.
+
+NotSoFAQs answers those — from your own documents, showing the passages the
+answer came from, and saying plainly that it doesn't know when the documents
+don't cover it.
+
+Works on a public site or over internal tooling docs: anywhere the answer
+exists in writing but nobody can find it.
 
 > **Status: local demo.** This is not deployed. Everything below runs on your
 > machine with `docker compose up`. The screenshots were captured from that
 > local stack. There are no users, no uptime figures and no production metrics
 > to report, and none are claimed.
 
+> **On the name.** This was called **AskAway** for most of its life. The
+> user-facing parts now say NotSoFAQs, but the old name is still woven through
+> the infrastructure — Docker container names (`askaway-rails`, `askaway-api`),
+> the `getaskaway.com` domain in the route constraints, and the `askaway_*`
+> database identifiers. Those were left alone deliberately: renaming working
+> infrastructure to tidy up a label is a good way to break something for no
+> benefit. If you see AskAway in the code, it is the same project.
+
 ---
 
 ## The problem
 
-A support FAQ page answers the question it was written for. It does not answer
-"I ordered at 4pm on Friday, when does it actually ship?" — because that answer
-lives across two paragraphs of a shipping policy, and the person asking does not
-know which page to read.
+"I ordered at 4pm on Friday, when does it actually ship?" is not on any FAQ
+page. The answer exists — it is split across a cutoff time in one paragraph and
+a weekend rule in another — but the person asking does not know which page to
+read, and would not read it if they did.
 
 A general chatbot will answer that question confidently and sometimes wrongly,
-which is worse than not answering: a support answer that invents a refund window
-creates a dispute.
+which is worse than not answering. In support, an invented refund window does
+not just disappoint someone; it creates a dispute you then have to resolve.
 
-AskAway answers from a specific set of documents, shows which passages it used,
-and declines when the documents don't cover the question.
+So the three things that matter are: answer from the documents, show which
+passages the answer came from, and refuse when the documents do not cover it.
 
 ## What makes this RAG and not a chat UI
 
@@ -50,7 +65,7 @@ or customer data appears anywhere in this repository.
 
 **The question box**
 
-![The AskAway chat page: a single wide input reading "Ask anything about the product", with a rotating example question below it](docs/assets/01-ask-anything.jpg)
+![The NotSoFAQs chat page: a single wide input reading "Ask anything about the product", with a rotating example question below it](docs/assets/01-ask-anything.jpg)
 
 *One input. The tenant is resolved from the subdomain, so the page already knows
 which document set it is answering from.*
@@ -168,8 +183,8 @@ Full detail, including the trade-offs behind each number:
 credits.
 
 ```bash
-git clone https://github.com/allenjiji/notsofaqs.git askaway
-cd askaway
+git clone https://github.com/allenjiji/notsofaqs.git
+cd notsofaqs
 
 cp .env.example .env
 # Fill in the values marked REQUIRED. Generate the secrets with:

@@ -17,7 +17,7 @@
   </defs>
 
   <rect width="980" height="660" fill="#f8fafc"/>
-  <text x="32" y="38" class="title" font-size="17">AskAway — retrieval-augmented question answering</text>
+  <text x="32" y="38" class="title" font-size="17">NotSoFAQs — retrieval-augmented question answering</text>
   <text x="32" y="58" class="sub">A question is answered only from the asking tenant's own documents, with the passages it used returned alongside.</text>
 
   <!-- browser -->

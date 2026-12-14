@@ -6,7 +6,7 @@ from .core.config import settings
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="AskAway AI", version="0.1.0")
+    app = FastAPI(title="NotSoFAQs AI", version="0.1.0")
 
     # Only origins named in ALLOWED_ORIGINS may call this service from a
     # browser, and the list is normally empty because requests arrive from the

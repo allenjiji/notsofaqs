@@ -1,8 +1,10 @@
-# AskAway - AI Agent Context Guide
+# NotSoFAQs - AI Agent Context Guide
 
 ## Project Overview
 
-AskAway is a comprehensive RAG (Retrieval-Augmented Generation) platform that provides intelligent FAQ responses for multi-tenant organizations. The platform consists of multiple applications working together to deliver AI-powered customer support solutions.
+NotSoFAQs is a multi-tenant retrieval-augmented question answering platform. Tenants supply documents; visitors ask questions and get answers built only from those documents, with the passages used shown alongside.
+
+The project was called AskAway earlier in its life, and that name still appears in infrastructure: container names, the getaskaway.com domain in route constraints, and the askaway_* database identifiers.
 
 ## Architecture Overview
 

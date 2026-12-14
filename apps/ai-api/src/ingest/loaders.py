@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 # Sent when falling back to a plain HTTP fetch. Honest about what it is rather
 # than impersonating a desktop browser.
-USER_AGENT = "AskAwayBot/1.0 (+knowledge-base ingestion)"
+USER_AGENT = "NotSoFAQsBot/1.0 (+knowledge-base ingestion)"
 
 
 class DocumentTooLargeError(ValueError):

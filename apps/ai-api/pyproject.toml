@@ -1,7 +1,7 @@
 [project]
 name = "askaway-ai"
 version = "0.1.0"
-description = "Retrieval-augmented question answering service for AskAway"
+description = "Retrieval-augmented question answering service for NotSoFAQs"
 authors = [
     {name = "Allen Jiji"}
 ]

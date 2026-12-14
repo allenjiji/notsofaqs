@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" width="980" height="660" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; rx:10; }
+      .trust { fill:#fef9f5; stroke:#f0b27a; stroke-width:1.5; stroke-dasharray:6 4; rx:12; }
+      .title { font-size:14px; font-weight:700; fill:#0f172a; }
+      .sub { font-size:11.5px; fill:#475569; }
+      .tiny { font-size:10.5px; fill:#64748b; }
+      .edge { stroke:#64748b; stroke-width:1.6; fill:none; marker-end:url(#arrow); }
+      .edgelabel { font-size:10.5px; fill:#475569; font-weight:600; }
+      .zonelabel { font-size:11px; font-weight:700; fill:#b4722e; letter-spacing:0.04em; }
+      .hdr { font-size:11px; font-weight:700; fill:#64748b; letter-spacing:0.08em; }
+    </style>
+  </defs>
+
+  <rect width="980" height="660" fill="#f8fafc"/>
+  <text x="32" y="38" class="title" font-size="17">AskAway — retrieval-augmented question answering</text>
+  <text x="32" y="58" class="sub">A question is answered only from the asking tenant's own documents, with the passages it used returned alongside.</text>
+
+  <!-- browser -->
+  <rect class="box" x="32" y="92" width="200" height="86"/>
+  <text x="48" y="118" class="title">Browser</text>
+  <text x="48" y="138" class="sub">Hosted chat page</text>
+  <text x="48" y="155" class="sub">Dashboards</text>
+  <text x="48" y="171" class="tiny">answers sanitised (DOMPurify)</text>
+
+  <!-- gateway -->
+  <rect class="box" x="300" y="92" width="238" height="150"/>
+  <text x="316" y="118" class="title">Rails 8 API gateway</text>
+  <text x="316" y="135" class="tiny">:3000 · public</text>
+  <text x="316" y="160" class="sub">• Auth0 / JWT sessions</text>
+  <text x="316" y="179" class="sub">• tenant from subdomain</text>
+  <text x="316" y="198" class="sub">• conversation history</text>
+  <text x="316" y="217" class="sub">• SSRF-guarded fetches</text>
+  <text x="316" y="234" class="tiny">serves the compiled Vue apps</text>
+
+  <!-- trust boundary -->
+  <rect class="trust" x="588" y="76" width="360" height="300"/>
+  <text x="604" y="98" class="zonelabel">PRIVATE — NOT INTERNET REACHABLE</text>
+
+  <!-- ai service -->
+  <rect class="box" x="606" y="110" width="324" height="150"/>
+  <text x="622" y="136" class="title">FastAPI AI service</text>
+  <text x="622" y="153" class="tiny">:8000 · shared-secret auth, fails closed</text>
+  <text x="622" y="178" class="sub">• chunk 800 / overlap 120 → embed</text>
+  <text x="622" y="197" class="sub">• retrieve top 4 by cosine similarity</text>
+  <text x="622" y="216" class="sub">• prompt with context as delimited data</text>
+  <text x="622" y="235" class="sub">• citations · refusal · no tools</text>
+
+  <!-- qdrant -->
+  <rect class="box" x="606" y="286" width="154" height="74"/>
+  <text x="622" y="310" class="title">Qdrant</text>
+  <text x="622" y="328" class="sub">one collection</text>
+  <text x="622" y="344" class="sub">per tenant</text>
+
+  <!-- openai -->
+  <rect class="box" x="776" y="286" width="154" height="74"/>
+  <text x="792" y="310" class="title">OpenAI</text>
+  <text x="792" y="328" class="sub">embeddings +</text>
+  <text x="792" y="344" class="sub">gpt-4o-mini</text>
+
+  <!-- postgres -->
+  <rect class="box" x="300" y="286" width="238" height="74"/>
+  <text x="316" y="310" class="title">PostgreSQL</text>
+  <text x="316" y="328" class="sub">tenants · users · kb_sources</text>
+  <text x="316" y="344" class="sub">conversations · messages · jobs</text>
+
+  <!-- edges -->
+  <path class="edge" d="M 232 128 L 296 128"/>
+  <text x="238" y="120" class="edgelabel">HTTPS</text>
+
+  <path class="edge" d="M 538 150 L 602 150"/>
+  <text x="520" y="142" class="edgelabel">X-Internal-Api-Key</text>
+
+  <path class="edge" d="M 419 242 L 419 282"/>
+  <path class="edge" d="M 668 260 L 668 282"/>
+  <path class="edge" d="M 858 260 L 858 282"/>
+
+  <!-- flow strip -->
+  <text x="32" y="430" class="hdr">ANSWERING A QUESTION</text>
+  <line x1="32" y1="442" x2="948" y2="442" stroke="#e2e8f0" stroke-width="1"/>
+
+  <g transform="translate(32,462)">
+    <rect class="box" x="0" y="0" width="136" height="58"/>
+    <text x="14" y="24" class="sub" font-weight="700">1 · Question</text>
+    <text x="14" y="42" class="tiny">length-bounded</text>
+
+    <rect class="box" x="160" y="0" width="136" height="58"/>
+    <text x="174" y="24" class="sub" font-weight="700">2 · Embed</text>
+    <text x="174" y="42" class="tiny">same model as index</text>
+
+    <rect class="box" x="320" y="0" width="136" height="58"/>
+    <text x="334" y="24" class="sub" font-weight="700">3 · Retrieve</text>
+    <text x="334" y="42" class="tiny">top 4, this tenant only</text>
+
+    <rect class="box" x="480" y="0" width="136" height="58"/>
+    <text x="494" y="24" class="sub" font-weight="700">4 · Prompt</text>
+    <text x="494" y="42" class="tiny">&lt;context&gt; as data</text>
+
+    <rect class="box" x="640" y="0" width="136" height="58"/>
+    <text x="654" y="24" class="sub" font-weight="700">5 · Generate</text>
+    <text x="654" y="42" class="tiny">temperature 0</text>
+
+    <rect class="box" x="800" y="0" width="136" height="58"/>
+    <text x="814" y="24" class="sub" font-weight="700">6 · Answer</text>
+    <text x="814" y="42" class="tiny">+ citations, or refusal</text>
+
+    <path class="edge" d="M 136 29 L 156 29"/>
+    <path class="edge" d="M 296 29 L 316 29"/>
+    <path class="edge" d="M 456 29 L 476 29"/>
+    <path class="edge" d="M 616 29 L 636 29"/>
+    <path class="edge" d="M 776 29 L 796 29"/>
+  </g>
+
+  <text x="32" y="570" class="hdr">WHAT KEEPS AN ANSWER HONEST</text>
+  <line x1="32" y1="582" x2="948" y2="582" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="32" y="604" class="sub">• Retrieval is scoped to one tenant's collection, so another tenant's text cannot enter the prompt.</text>
+  <text x="32" y="622" class="sub">• Document text sits inside a delimited block and the model has no tools, so a poisoned document yields bad text, never a bad action.</text>
+  <text x="32" y="640" class="sub">• When no passage supports an answer the pipeline refuses and returns zero citations, rather than guessing.</text>
+</svg>

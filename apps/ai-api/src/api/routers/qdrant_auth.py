@@ -1,74 +1,48 @@
-from fastapi import APIRouter, HTTPException, Depends, Header
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-import os
-from typing import Optional
+"""Operational endpoints for inspecting the vector store.
+
+The previous `/qdrant-auth` endpoint returned the raw Qdrant API key to its
+caller so a browser could talk to Qdrant directly. That turns one admin session
+into permanent, unscoped database credentials that cannot be revoked without
+rotating the key for every service. It has been removed: the status endpoint
+below reports what an operator actually needs, and the key stays server-side.
+"""
+
+import logging
+
+import httpx
+from fastapi import APIRouter, Depends
+
 from ...core.config import settings
+from ..deps import require_admin_key
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter()
-security = HTTPBearer()
 
-# Admin API Key for Qdrant access
-ADMIN_API_KEY = settings.ADMIN_API_KEY
-
-def verify_admin_api_key(x_api_key: str = Header(None)):
-    """Verify admin API key for Qdrant access"""
-    if not ADMIN_API_KEY:
-        raise HTTPException(status_code=500, detail="Admin API key not configured")
-
-    if not x_api_key:
-        raise HTTPException(status_code=401, detail="API key required")
-
-    if x_api_key != ADMIN_API_KEY:
-        raise HTTPException(status_code=403, detail="Invalid API key")
-
-    return {"authenticated": True}
-
-@router.get("/qdrant-auth")
-async def get_qdrant_access_token(auth: dict = Depends(verify_admin_api_key)):
-    """Generate a Qdrant access token for authenticated admin users"""
-
-    qdrant_api_key = settings.QDRANT_API_KEY
-
-    if not qdrant_api_key:
-        raise HTTPException(status_code=500, detail="Qdrant API key not configured")
-
-    return {
-        "access_token": qdrant_api_key,
-        "qdrant_url": settings.QDRANT_URL,
-        "message": "Qdrant access token generated successfully"
-    }
 
 @router.get("/qdrant-status")
-async def get_qdrant_status(auth: dict = Depends(verify_admin_api_key)):
-    """Get Qdrant service status for admin users"""
+async def qdrant_status(_auth: dict = Depends(require_admin_key)) -> dict:
+    """Report vector store reachability and per-collection point counts."""
+    headers = {}
+    if settings.QDRANT_API_KEY:
+        headers["api-key"] = settings.QDRANT_API_KEY
+
     try:
-        import httpx
+        async with httpx.AsyncClient(timeout=settings.HTTP_TIMEOUT_SECONDS) as client:
+            response = await client.get(
+                f"{settings.QDRANT_URL}/collections", headers=headers
+            )
 
-        qdrant_url = settings.QDRANT_URL
-        qdrant_api_key = settings.QDRANT_API_KEY
+        if response.status_code != 200:
+            logger.error("Qdrant /collections returned HTTP %s", response.status_code)
+            return {"status": "error", "error": "vector store returned an error"}
 
-        async with httpx.AsyncClient() as client:
-            headers = {}
-            if qdrant_api_key:
-                headers["api-key"] = qdrant_api_key
-
-            response = await client.get(f"{qdrant_url}/collections", headers=headers)
-
-            if response.status_code == 200:
-                collections = response.json()
-                return {
-                    "status": "healthy",
-                    "collections": collections.get("result", {}).get("collections", []),
-                    "total_collections": len(collections.get("result", {}).get("collections", []))
-                }
-            else:
-                return {
-                    "status": "error",
-                    "error": f"Qdrant returned status {response.status_code}"
-                }
-
-    except Exception as e:
+        collections = response.json().get("result", {}).get("collections", [])
         return {
-            "status": "error",
-            "error": str(e)
+            "status": "healthy",
+            "collections": [c.get("name") for c in collections],
+            "total_collections": len(collections),
         }
+    except httpx.HTTPError as exc:
+        logger.error("Qdrant status check failed: %s", type(exc).__name__)
+        return {"status": "error", "error": "vector store is unreachable"}

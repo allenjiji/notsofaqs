@@ -40,23 +40,6 @@ export const useWidgetStore = defineStore('widget', () => {
     }
   }
 
-  async function updateConfig(runtime: RuntimeConfig, newConfig: Partial<WidgetConfig>) {
-    if (!config.value) return
-
-    loading.value = true
-    error.value = null
-
-    try {
-      const apiService = createApiService(runtime)
-      const updatedConfig = await apiService.widgetConfig.updateConfig(runtime.tenant, newConfig)
-      config.value = updatedConfig
-    } catch (err) {
-      error.value = err instanceof Error ? err.message : 'Failed to update widget configuration'
-      console.error('Widget config update error:', err)
-    } finally {
-      loading.value = false
-    }
-  }
 
   function clearError() {
     error.value = null
@@ -82,7 +65,6 @@ export const useWidgetStore = defineStore('widget', () => {
 
     // Actions
     loadConfig,
-    updateConfig,
     clearError,
     resetConfig,
   }

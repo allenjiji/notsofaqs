@@ -7,12 +7,8 @@ Rails.application.routes.draw do
       # Health check endpoint
       get :health, to: "health#show"
 
-      # Public endpoints (no authentication required)
-      resources :kb_sources, only: [ :index, :create, :destroy ] do
-        member do
-          post :reingest
-        end
-      end
+            # NOTE: knowledge-base management is intentionally NOT exposed publicly.
+            # Authenticated equivalents live under :tenant_dashboard and :admin below.
 
             # Tenant endpoints (public)
             get "tenants/:id/validate", to: "tenants#validate"
@@ -22,9 +18,9 @@ Rails.application.routes.draw do
             post "chat/query", to: "chat#query"
             get "chat/conversation", to: "chat#conversation"
 
-            # Widget config endpoints (public)
+            # Widget config: public READ only (the chat UI needs tenant branding).
+            # Writes go through the authenticated :tenant_dashboard namespace.
             get "widget_config", to: "widget_configs#show"
-            patch "widget_config", to: "widget_configs#update"
 
             # Waitlist endpoints (public)
             post "waitlist/subscribe", to: "waitlist#subscribe"
@@ -83,7 +79,6 @@ Rails.application.routes.draw do
           get "analytics/dashboard", to: "analytics#dashboard"
           get "analytics/conversations", to: "analytics#conversations"
           get "analytics/messages", to: "analytics#messages"
-          get "qdrant-auth", to: "qdrant#auth"
           get "qdrant-status", to: "qdrant#status"
         end
       end

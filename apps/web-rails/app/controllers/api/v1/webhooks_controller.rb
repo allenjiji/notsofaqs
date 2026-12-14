@@ -51,30 +51,36 @@ class Api::V1::WebhooksController < ApplicationController
 
   private
 
+  # Verifies the HMAC-SHA256 signature on an inbound form webhook.
+  #
+  # `return false` does NOT halt a before_action - only rendering does. The
+  # previous version returned false on a missing secret without rendering, so a
+  # deployment with NEETOFORM_WEBHOOK_SECRET unset silently accepted every
+  # unsigned webhook, and webhooks create knowledge-base entries.
   def verify_webhook_signature
-    # Implements NeetoForm webhook signature verification using a shared secret from ENV.
-    # Looks for signature in both "X-neeto-webhook-signature" and "X-neeto-hook-secret-sha-256" headers.
+    secret = ENV["NEETOFORM_WEBHOOK_SECRET"]
 
-    secret = ENV.fetch("NEETOFORM_WEBHOOK_SECRET")
-    return false if secret.blank?
-
-    # Support both signature headers as per NeetoForm docs/example
-    provided_signature = request.headers["X-NEETO-WEBHOOK-SIGNATURE"] ||
-                         request.headers["X-NEETO-HOOK-SECRET-SHA-256"]
-
-    if provided_signature.present? && provided_signature.start_with?("sha256=")
-      provided_signature = provided_signature.split("sha256=").last
+    if secret.blank?
+      Rails.logger.error "NEETOFORM_WEBHOOK_SECRET is not configured; rejecting webhook"
+      render json: { error: "Webhook verification is not configured" }, status: :service_unavailable
+      return
     end
 
-    raw_body = request.raw_post
-    computed_digest = OpenSSL::HMAC.hexdigest("SHA256", secret, raw_body)
+    # NeetoForm has used both header spellings.
+    provided = request.headers["X-NEETO-WEBHOOK-SIGNATURE"] ||
+               request.headers["X-NEETO-HOOK-SECRET-SHA-256"]
+    provided = provided.to_s.delete_prefix("sha256=")
 
-    if provided_signature.blank? || !ActiveSupport::SecurityUtils.secure_compare(computed_digest, provided_signature)
-      Rails.logger.warn "Invalid NeetoForm webhook signature"
+    expected = OpenSSL::HMAC.hexdigest("SHA256", secret, request.raw_post)
+
+    # secure_compare raises on length mismatch, so guard on length first rather
+    # than letting an attacker distinguish "wrong length" from "wrong digest".
+    unless provided.bytesize == expected.bytesize &&
+           ActiveSupport::SecurityUtils.secure_compare(expected, provided)
+      Rails.logger.warn "Rejected webhook with invalid signature"
       render json: { error: "Invalid webhook signature" }, status: :unauthorized
-      return false
+      nil
     end
-    true
   end
 
   def extract_tenant_id(webhook_data)

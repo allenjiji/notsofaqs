@@ -25,17 +25,10 @@ export const API_ENDPOINTS = {
   },
   WIDGET_CONFIG: {
     SHOW: '/widget_config',
-    UPDATE: '/widget_config',
   },
   TENANT: {
     VALIDATE: '/tenants/:id/validate',
     SHOW: '/tenants/:id',
-  },
-  KB_SOURCES: {
-    INDEX: '/kb_sources',
-    CREATE: '/kb_sources',
-    DESTROY: '/kb_sources/:id',
-    INGEST: '/kb_sources/:id/ingest',
   },
 } as const
 

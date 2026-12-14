@@ -133,7 +133,7 @@
                 <!-- Answer -->
                 <div class="answer-section">
                   <div class="answer-content">
-                    <div class="prose prose-slate max-w-none prose-sm" v-html="qaPair.answer"></div>
+                    <div class="prose prose-slate max-w-none prose-sm" v-html="sanitizeHtmlWithLinks(qaPair.answer)"></div>
                   </div>
                 </div>
               </div>
@@ -149,6 +149,7 @@
 import { ref, onMounted, computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { api } from '@/lib/api'
+import { sanitizeHtmlWithLinks } from '@/lib/sanitize'
 
 interface Session {
   id: string

@@ -1,10 +1,20 @@
 # frozen_string_literal: true
 
 module AppConstants
-  # Admin emails that have full platform access
-  ADMIN_EMAILS = [
-    "allunaduvilaveettil@gmail.com"
-  ].freeze
+  # Emails granted full platform access, supplied as a comma-separated
+  # ADMIN_EMAILS environment variable.
+  #
+  # Deliberately not hard-coded: a committed address is both personal data in a
+  # public repository and a published answer to "which account should I try to
+  # impersonate?". An empty list means nobody gets admin, which is the correct
+  # default for a fresh checkout.
+  def self.admin_emails
+    @admin_emails ||= ENV.fetch("ADMIN_EMAILS", "")
+                         .split(",")
+                         .map { |email| email.strip.downcase }
+                         .reject(&:empty?)
+                         .freeze
+  end
 
   # Subdomains that are reserved and cannot be used by tenants
   RESERVED_SUBDOMAINS = [
@@ -36,6 +46,8 @@ module AppConstants
 
   # Helper method to check if an email is an admin email
   def self.admin_email?(email)
-    ADMIN_EMAILS.include?(email)
+    return false if email.blank?
+
+    admin_emails.include?(email.to_s.strip.downcase)
   end
 end

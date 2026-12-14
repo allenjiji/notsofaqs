@@ -157,33 +157,16 @@ async function handleLogout() {
 }
 
 async function openQdrantDashboard() {
-  try {
-    // Get Qdrant access token from AI API
-    const response = await fetch('/api/v1/admin/qdrant-auth', {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${authStore.token}`,
-        'Content-Type': 'application/json',
-      },
-    })
+  // The vector store console is opened by URL only. This used to first request
+  // the Qdrant API key from the server and then never use it, which exposed a
+  // long-lived credential to the browser for no benefit.
+  const qdrantUrl = import.meta.env.VITE_QDRANT_URL
 
-    if (!response.ok) {
-      throw new Error('Failed to get Qdrant access token')
-    }
-
-    const data = await response.json()
-    const qdrantUrl =
-      data.qdrant_url ||
-      import.meta.env.VITE_QDRANT_URL ||
-      'https://qdrant-production-295a.up.railway.app'
-
-    // Open Qdrant dashboard in new tab
-    window.open(`${qdrantUrl}/dashboard`, '_blank')
-
-    toast.success('Opening Qdrant Dashboard...')
-  } catch (error) {
-    console.error('Error opening Qdrant dashboard:', error)
-    toast.error('Failed to open Qdrant Dashboard')
+  if (!qdrantUrl) {
+    toast.error('Vector store URL is not configured')
+    return
   }
+
+  window.open(`${qdrantUrl}/dashboard`, '_blank', 'noopener,noreferrer')
 }
 </script>

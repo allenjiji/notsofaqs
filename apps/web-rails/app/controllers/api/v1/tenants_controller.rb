@@ -161,29 +161,4 @@ class Api::V1::TenantsController < ApplicationController
   rescue ActiveRecord::RecordNotFound
     render json: { error: "Tenant not found" }, status: :not_found
   end
-
-  def authenticate_user!
-    render json: { error: "Unauthorized" }, status: :unauthorized unless current_user
-  end
-
-  def current_user
-    @current_user ||= User.find(jwt_payload["sub"]) if jwt_payload
-  rescue ActiveRecord::RecordNotFound
-    nil
-  end
-
-  def jwt_payload
-    @jwt_payload ||= begin
-      token = request.headers["Authorization"]&.split(" ")&.last
-      return nil unless token
-
-      JWT.decode(token, jwt_secret).first
-    rescue JWT::DecodeError, JWT::ExpiredSignature
-      nil
-    end
-  end
-
-  def jwt_secret
-    ENV["JWT_SECRET_KEY"] || Rails.application.secret_key_base
-  end
 end

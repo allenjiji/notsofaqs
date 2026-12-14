@@ -7,28 +7,26 @@ module Api
       # skip_before_action :require_tenant, only: [:login, :register, :refresh]
 
       # POST /api/v1/auth/login
+      #
+      # Identity comes from the verified Auth0 access token and nothing else.
+      # A `user_info` body parameter is accepted by older clients but ignored:
+      # honouring it would let any caller assert an arbitrary email, and since
+      # role assignment keys off email, assert themselves into the admin role.
       def login
-        # Get Auth0 token from Authorization header
         auth0_token = request.headers["Authorization"]&.split(" ")&.last
 
-        unless auth0_token
+        if auth0_token.blank?
           render json: { error: "Authorization token required" }, status: :unauthorized
           return
         end
 
-        # Try to get user info from request body first (from frontend)
-        user_info = params[:user_info]
-
-        # If not in body, try to get from Auth0 token
-        if user_info.blank?
-          user_info = Auth0Service.get_user_info(auth0_token)
-        end
+        user_info = Auth0Service.get_user_info(auth0_token)
 
         unless user_info
-          render json: { error: "Failed to get user info from token" }, status: :unauthorized
+          render json: { error: "Invalid or expired token" }, status: :unauthorized
           return
         end
-        # Find or create user
+
         user = User.from_auth0(user_info)
 
         unless user&.active?
@@ -48,17 +46,25 @@ module Api
       end
 
       # GET /api/v1/auth/callback
+      #
+      # Same rule as #login: the bearer token is the only accepted proof of
+      # identity. The previous implementation read `user_info` straight from the
+      # request, which made this an unauthenticated account-creation endpoint.
       def callback
-        # Handle Auth0 callback - this would typically be called by Auth0 after successful authentication
-        # The user info would be passed as query parameters or in the request body
-        user_info = params[:user_info] || JSON.parse(request.body.read)["user_info"]
+        auth0_token = request.headers["Authorization"]&.split(" ")&.last
 
-        unless user_info
-          render json: { error: "User info required" }, status: :bad_request
+        if auth0_token.blank?
+          render json: { error: "Authorization token required" }, status: :unauthorized
           return
         end
 
-        # Find or create user
+        user_info = Auth0Service.get_user_info(auth0_token)
+
+        unless user_info
+          render json: { error: "Invalid or expired token" }, status: :unauthorized
+          return
+        end
+
         user = User.from_auth0(user_info)
 
         unless user&.active?
@@ -132,22 +138,7 @@ module Api
 
       private
 
-      def current_user
-        @current_user ||= User.find(jwt_payload["sub"]) if jwt_payload
-      rescue ActiveRecord::RecordNotFound
-        nil
-      end
 
-      def jwt_payload
-        @jwt_payload ||= begin
-          token = request.headers["Authorization"]&.split(" ")&.last
-          return nil unless token
-
-          JWT.decode(token, jwt_secret).first
-        rescue JWT::DecodeError, JWT::ExpiredSignature
-          nil
-        end
-      end
 
       def generate_jwt_token(user)
         payload = {
@@ -163,9 +154,6 @@ module Api
         JWT.encode(payload, jwt_secret)
       end
 
-      def jwt_secret
-        ENV["JWT_SECRET_KEY"] || Rails.application.secret_key_base
-      end
 
       def user_json(user)
         {

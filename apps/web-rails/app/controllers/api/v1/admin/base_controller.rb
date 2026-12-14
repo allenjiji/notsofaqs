@@ -9,15 +9,7 @@ module Api
 
         private
 
-        def current_user
-          @current_user ||= User.find(jwt_payload["sub"]) if jwt_payload
-        rescue ActiveRecord::RecordNotFound
-          nil
-        end
 
-        def authenticate_user!
-          render json: { error: "Unauthorized" }, status: :unauthorized unless current_user
-        end
 
         def ensure_admin_or_tenant_user
           unless current_user&.admin? || current_user&.tenant_user?
@@ -35,19 +27,6 @@ module Api
           return current_tenant if current_user&.admin?
           return current_user.tenants.first if current_user&.tenant_user?
           nil
-        end
-
-        def jwt_payload
-          @jwt_payload ||= JWT.decode(
-            request.headers["Authorization"]&.split(" ")&.last,
-            jwt_secret
-          ).first
-        rescue JWT::DecodeError, JWT::ExpiredSignature
-          nil
-        end
-
-        def jwt_secret
-          ENV["JWT_SECRET_KEY"] || Rails.application.secret_key_base
         end
       end
     end

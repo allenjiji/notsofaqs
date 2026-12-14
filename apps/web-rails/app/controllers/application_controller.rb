@@ -1,4 +1,6 @@
 class ApplicationController < ActionController::API
+  include JwtAuthentication
+
   # Tenant context helper methods
   protected
 

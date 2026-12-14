@@ -139,12 +139,6 @@ export class WidgetConfigApiService {
   /**
    * Update widget configuration for a tenant
    */
-  async updateConfig(tenantId: string, config: Partial<WidgetConfig>): Promise<WidgetConfig> {
-    const data = await this.client.put<WidgetConfig>(`/widget_config?tenant_id=${tenantId}`, {
-      widget_config: config,
-    })
-    return WidgetConfigSchema.parse(data)
-  }
 }
 
 /**

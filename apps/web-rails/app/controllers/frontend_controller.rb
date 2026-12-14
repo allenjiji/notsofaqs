@@ -1,204 +1,145 @@
 # frozen_string_literal: true
 
-# Controller to serve frontend applications based on subdomain and path
+# Serves the compiled single-page frontends out of public/, chosen by subdomain.
+#
+# Every asset action takes a path segment from the URL and turns it into a
+# filesystem lookup, so each one resolves the candidate path and confirms it is
+# still inside the directory it is supposed to be inside before sending it.
 class FrontendController < ApplicationController
-  # No CSRF protection needed for serving static frontend content
+  # Apps whose builds may be served. An app name that is not in this list is
+  # never touched, so a crafted first path segment cannot reach other
+  # directories under public/.
+  SERVABLE_APPS = %w[
+    landing-page
+    admin-dashboard
+    tenant-dashboard
+    hosted-chat
+    tenant-creation
+  ].freeze
 
-  def admin_dashboard
-    serve_frontend("admin-dashboard")
-  end
+  CONTENT_TYPES = {
+    ".css" => "text/css",
+    ".js" => "application/javascript",
+    ".mjs" => "application/javascript",
+    ".json" => "application/json",
+    ".map" => "application/json",
+    ".png" => "image/png",
+    ".jpg" => "image/jpeg",
+    ".jpeg" => "image/jpeg",
+    ".gif" => "image/gif",
+    ".svg" => "image/svg+xml",
+    ".ico" => "image/x-icon",
+    ".webp" => "image/webp",
+    ".woff" => "font/woff",
+    ".woff2" => "font/woff2",
+    ".ttf" => "font/ttf",
+    ".txt" => "text/plain"
+  }.freeze
 
-  def tenant_dashboard
-    serve_frontend("tenant-dashboard")
-  end
+  # Static files served from whichever app build happens to carry them.
+  STATIC_FILES = %w[vite.svg favicon.ico robots.txt].freeze
 
-  def hosted_chat
-    serve_frontend("hosted-chat")
-  end
+  def admin_dashboard = serve_frontend("admin-dashboard")
+  def tenant_dashboard = serve_frontend("tenant-dashboard")
+  def hosted_chat = serve_frontend("hosted-chat")
+  def landing = serve_frontend("landing-page")
+  def tenant_creation = serve_frontend("tenant-creation")
 
-  def landing
-    serve_frontend("landing-page")
-  end
-
-  def tenant_creation
-    serve_frontend("tenant-creation")
-  end
-
+  # GET /<app-name>/assets/*path
   def serve_asset
-    # Extract app name and asset path from the request
-    path_parts = request.path.split("/")
-    app_name = path_parts[1] # e.g., 'landing-page'
-    asset_path = path_parts[3..-1].join("/") # e.g., 'index-BkrMarmH.css'
-
-    asset_file = Rails.root.join("public", app_name, "assets", asset_path)
-
-    if File.exist?(asset_file)
-      # Determine content type based on file extension
-      content_type = case File.extname(asset_file)
-      when ".css"
-        "text/css"
-      when ".js"
-        "application/javascript"
-      when ".png"
-        "image/png"
-      when ".jpg", ".jpeg"
-        "image/jpeg"
-      when ".svg"
-        "image/svg+xml"
-      else
-        "application/octet-stream"
-      end
-
-      send_file asset_file, type: content_type, disposition: "inline"
-    else
-      render plain: "Asset not found", status: :not_found
-    end
+    app_name = request.path.split("/")[1]
+    serve_app_asset(app_name, asset_path_after("assets"))
   end
 
+  # GET /assets/*path and GET /ask/assets/*path on a tenant subdomain
   def serve_hosted_chat_asset
-    # Serve hosted chat assets from subdomain requests
-    path_parts = request.path.split("/")
-    # For /assets/index-ByrqcNeG.js, we want path_parts[2..-1] to get 'index-ByrqcNeG.js'
-    # For /ask/assets/index-ByrqcNeG.js, we want path_parts[3..-1] to get 'index-ByrqcNeG.js'
-    if path_parts[1] == "ask" && path_parts[2] == "assets"
-      asset_path = path_parts[3..-1].join("/") # Skip 'ask/assets'
-    else
-      asset_path = path_parts[2..-1].join("/") # Skip 'assets'
-    end
-
-    asset_file = Rails.root.join("public", "hosted-chat", "assets", asset_path)
-
-    if File.exist?(asset_file)
-      # Determine content type based on file extension
-      content_type = case File.extname(asset_file)
-      when ".css"
-        "text/css"
-      when ".js"
-        "application/javascript"
-      when ".png"
-        "image/png"
-      when ".jpg", ".jpeg"
-        "image/jpeg"
-      when ".svg"
-        "image/svg+xml"
-      else
-        "application/octet-stream"
-      end
-
-      send_file asset_file, type: content_type, disposition: "inline"
-    else
-      render plain: "Asset not found", status: :not_found
-    end
+    serve_app_asset("hosted-chat", asset_path_after("assets"))
   end
 
+  # GET /assets/*path and GET /manage/assets/*path on a tenant subdomain
   def serve_tenant_dashboard_asset
-    # Serve tenant dashboard assets from subdomain requests
-    path_parts = request.path.split("/")
-    # For /assets/index-ByrqcNeG.js, we want path_parts[2..-1] to get 'index-ByrqcNeG.js'
-    # For /manage/assets/index-ByrqcNeG.js, we want path_parts[3..-1] to get 'index-ByrqcNeG.js'
-    if path_parts[1] == "manage" && path_parts[2] == "assets"
-      asset_path = path_parts[3..-1].join("/") # Skip 'manage/assets'
-    else
-      asset_path = path_parts[2..-1].join("/") # Skip 'assets'
-    end
-
-    asset_file = Rails.root.join("public", "tenant-dashboard", "assets", asset_path)
-
-    if File.exist?(asset_file)
-      # Determine content type based on file extension
-      content_type = case File.extname(asset_file)
-      when ".css"
-        "text/css"
-      when ".js"
-        "application/javascript"
-      when ".png"
-        "image/png"
-      when ".jpg", ".jpeg"
-        "image/jpeg"
-      when ".svg"
-        "image/svg+xml"
-      else
-        "application/octet-stream"
-      end
-
-      send_file asset_file, type: content_type, disposition: "inline"
-    else
-      render plain: "Asset not found", status: :not_found
-    end
+    serve_app_asset("tenant-dashboard", asset_path_after("assets"))
   end
 
+  # GET /assets/*path on the admin subdomain
   def serve_admin_dashboard_asset
-    # Serve admin dashboard assets from admin subdomain requests
-    path_parts = request.path.split("/")
-    asset_path = path_parts[2..-1].join("/") # e.g., 'index-BVPVUphK.js'
-
-    asset_file = Rails.root.join("public", "admin-dashboard", "assets", asset_path)
-
-    if File.exist?(asset_file)
-      # Determine content type based on file extension
-      content_type = case File.extname(asset_file)
-      when ".css"
-        "text/css"
-      when ".js"
-        "application/javascript"
-      when ".png"
-        "image/png"
-      when ".jpg", ".jpeg"
-        "image/jpeg"
-      when ".svg"
-        "image/svg+xml"
-      else
-        "application/octet-stream"
-      end
-
-      send_file asset_file, type: content_type, disposition: "inline"
-    else
-      render plain: "Asset not found", status: :not_found
-    end
+    serve_app_asset("admin-dashboard", asset_path_after("assets"))
   end
 
+  # GET /favicon.ico and friends
   def serve_static_asset
-    # Serve static assets like favicons, robots.txt, etc.
-    filename = request.path[1..-1] # Remove leading slash
+    filename = File.basename(request.path)
 
-    # Try to find the asset in any of the frontend app directories
-    frontend_apps = [ "landing-page", "admin-dashboard", "tenant-dashboard", "hosted-chat" ]
-
-    frontend_apps.each do |app_name|
-      asset_file = Rails.root.join("public", app_name, filename)
-      if File.exist?(asset_file)
-        # Determine content type based on file extension
-        content_type = case File.extname(asset_file)
-        when ".svg"
-          "image/svg+xml"
-        when ".ico"
-          "image/x-icon"
-        when ".txt"
-          "text/plain"
-        when ".png"
-          "image/png"
-        when ".jpg", ".jpeg"
-          "image/jpeg"
-        else
-          "application/octet-stream"
-        end
-
-        return send_file asset_file, type: content_type, disposition: "inline"
-      end
+    unless STATIC_FILES.include?(filename)
+      return render plain: "Asset not found", status: :not_found
     end
 
-    # If not found in any frontend app, return 404
+    SERVABLE_APPS.each do |app_name|
+      candidate = Rails.root.join("public", app_name, filename)
+      return send_asset(candidate) if File.file?(candidate)
+    end
+
     render plain: "Asset not found", status: :not_found
   end
 
   private
 
-  def serve_frontend(app_name)
-    frontend_path = Rails.root.join("public", app_name, "index.html")
+  # Everything after the final "assets" segment of the request path.
+  #
+  # The segment can sit at different depths (/assets/x, /ask/assets/x,
+  # /manage/assets/x, /hosted-chat/assets/x), so anchor on the segment itself
+  # rather than on a fixed index.
+  def asset_path_after(marker)
+    segments = request.path.split("/").reject(&:empty?)
+    index = segments.rindex(marker)
+    return nil unless index
 
-    if File.exist?(frontend_path)
-      # Serve the file directly using send_file
-      send_file frontend_path, type: "text/html", disposition: "inline"
+    segments[(index + 1)..].to_a.join("/")
+  end
+
+  def serve_app_asset(app_name, asset_path)
+    unless SERVABLE_APPS.include?(app_name) && asset_path.present?
+      return render plain: "Asset not found", status: :not_found
+    end
+
+    root = Rails.root.join("public", app_name, "assets")
+    file = safe_join(root, asset_path)
+
+    return render plain: "Asset not found", status: :not_found unless file
+
+    send_asset(file)
+  end
+
+  # Resolve `relative_path` under `root`, or nil if it escapes.
+  #
+  # Rack normalises most traversal attempts before routing, but this does not
+  # rely on that: the resolved real path is compared against the resolved root,
+  # which also covers symlinks pointing out of the tree.
+  def safe_join(root, relative_path)
+    return nil if relative_path.include?("\0")
+
+    root_real = File.realpath(root)
+    candidate = File.expand_path(File.join(root_real, relative_path))
+
+    return nil unless candidate.start_with?("#{root_real}#{File::SEPARATOR}")
+    return nil unless File.file?(candidate)
+    return nil unless File.realpath(candidate).start_with?("#{root_real}#{File::SEPARATOR}")
+
+    candidate
+  rescue Errno::ENOENT, Errno::ENAMETOOLONG
+    nil
+  end
+
+  def send_asset(file)
+    content_type = CONTENT_TYPES.fetch(File.extname(file).downcase, "application/octet-stream")
+    send_file file, type: content_type, disposition: "inline"
+  end
+
+  def serve_frontend(app_name)
+    index = Rails.root.join("public", app_name, "index.html")
+
+    if File.file?(index)
+      send_file index, type: "text/html", disposition: "inline"
     else
       render plain: "#{app_name.humanize} is being built.", status: :service_unavailable
     end

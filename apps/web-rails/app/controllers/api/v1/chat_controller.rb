@@ -3,28 +3,39 @@ class Api::V1::ChatController < ApplicationController
   before_action :identify_tenant_by_pubkey
   before_action :find_or_create_conversation
 
-  def query
-    question = params.require(:question)
-    tenant_id = @tenant.slug
+  MAX_QUESTION_LENGTH = 2000
 
-    # Save user message
+  def query
+    question = params.require(:question).to_s.strip
+
+    if question.empty?
+      return render json: { error: "Question must not be blank" }, status: :unprocessable_entity
+    end
+
+    if question.length > MAX_QUESTION_LENGTH
+      return render json: {
+        error: "Question must be at most #{MAX_QUESTION_LENGTH} characters"
+      }, status: :unprocessable_entity
+    end
+
+    # Only the timestamp is retained. The IP address and user agent used to be
+    # written here under the "citations" key: that is end-user personal data,
+    # stored indefinitely, in a column whose name gives no hint it is there,
+    # and it is not needed to answer a question.
     user_message = @conversation.messages.create!(
       role: "user",
       content: question,
-      citations: {
-        user_agent: request.user_agent,
-        ip_address: request.remote_ip,
-        timestamp: Time.current.iso8601
-      }
+      citations: { timestamp: Time.current.iso8601 }
     )
 
-    # Call FastAPI /query
-    ai_base = ENV["AI_BASE_URL"]
-    resp = Faraday.post("#{ai_base}/query") do |req|
-      req.headers["Content-Type"] = "application/json"
-      req.body = { tenant_id: tenant_id, question: question }.to_json
-      # Optional: internal service auth header (HMAC)
-      # req.headers["X-Internal-Auth"] = ENV["INTERNAL_TOKEN"]
+    begin
+      resp = AiClient.query(tenant_id: @tenant.slug, question: question)
+    rescue AiClient::ConfigurationError => e
+      Rails.logger.error "AI service misconfigured: #{e.message}"
+      return render json: { error: "Service unavailable" }, status: :service_unavailable
+    rescue AiClient::RequestError => e
+      Rails.logger.error "AI service request failed: #{e.message}"
+      return render json: { error: "Service unavailable" }, status: :bad_gateway
     end
 
     if resp.success?
@@ -65,7 +76,6 @@ class Api::V1::ChatController < ApplicationController
 
       render json: {
         error: "AI query failed",
-        status: resp.status,
         conversation_id: @conversation.id,
         message_id: error_message.id,
         user_message_id: user_message.id

@@ -41,12 +41,21 @@ services:
       QDRANT_URL: ${QDRANT_URL}
       QDRANT_API_KEY: ${QDRANT_API_KEY}
       ADMIN_API_KEY: ${ADMIN_API_KEY}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
       COLLECTION_PREFIX: ${COLLECTION_PREFIX}
     ports: ["8000:8000"]
     volumes:
       - ./apps/ai-api/src:/app/src
+      # Mounted so `docker compose exec ai poetry run pytest` runs the suite
+      # from the working tree rather than whatever was baked into the image.
+      - ./apps/ai-api/tests:/app/tests
+      - ./apps/ai-api/evals:/app/evals
+    # Dev dependencies are installed on start so that
+    # `docker compose exec ai poetry run pytest` works against a fresh
+    # container. The production image installs main dependencies only.
     command: >
-      poetry run uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+      sh -c "poetry install --no-root --with dev &&
+             poetry run uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload"
     depends_on:
       qdrant:
         condition: service_healthy
@@ -58,7 +67,9 @@ services:
     restart: unless-stopped
 
   rails:
-    build: ./apps/web-rails
+    build:
+      context: .
+      dockerfile: Dockerfile
     container_name: askaway-rails
     env_file:
       - .env
@@ -80,6 +91,9 @@ services:
       QDRANT_ENABLE_WEB_UI: ${QDRANT_ENABLE_WEB_UI}
       QDRANT_URL: ${QDRANT_URL}
       ADMIN_API_KEY: ${ADMIN_API_KEY}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+      ADMIN_EMAILS: ${ADMIN_EMAILS}
+      NEETOFORM_WEBHOOK_SECRET: ${NEETOFORM_WEBHOOK_SECRET}
       # Frontend API Configuration - removed to allow hostname detection
     ports: ["3000:3000"]
     volumes:
@@ -87,7 +101,6 @@ services:
       - ./apps/admin-dashboard:/app/frontend-src/admin-dashboard
       - ./apps/tenant-dashboard:/app/frontend-src/tenant-dashboard
       - ./apps/hosted-chat:/app/frontend-src/hosted-chat
-      - ./apps/landing-page:/app/frontend-src/landing-page
     working_dir: /app
     command: bash -lc "bundle install && bin/rails s -b 0.0.0.0"
     depends_on:

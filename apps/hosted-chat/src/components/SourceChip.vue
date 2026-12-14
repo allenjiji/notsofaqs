@@ -1,14 +1,19 @@
 <template>
-  <a
-    :href="citation.source"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="inline-flex items-center px-2 py-1 text-xs font-medium rounded-full border transition-colors hover:shadow-sm"
+  <!--
+    A source is only a link when it actually is one. Uploaded documents carry a
+    human-readable title rather than a URL, and rendering that as an href
+    produces a broken relative link.
+  -->
+  <component
+    :is="isLink ? 'a' : 'span'"
+    v-bind="linkAttrs"
+    class="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium rounded-full border transition-colors"
     :class="chipClasses"
+    :title="tooltip"
   >
-    <span class="mr-1">[{{ citation.n }}]</span>
-    <span class="truncate max-w-32">{{ citation.title || 'Source' }}</span>
-  </a>
+    <span class="font-semibold">[{{ citation.n }}]</span>
+    <span class="truncate max-w-80">{{ citation.title || citation.source || 'Source' }}</span>
+  </component>
 </template>
 
 <script setup lang="ts">
@@ -19,15 +24,29 @@ interface Props {
   citation: Citation
 }
 
-const _props = defineProps<Props>()
+const props = defineProps<Props>()
 
-const chipClasses = computed(() => {
-  return [
-    'border-gray-200',
-    'text-gray-600',
-    'bg-gray-50',
-    'hover:bg-gray-100',
-    'hover:border-gray-300',
-  ]
+const isLink = computed(() => /^https?:\/\//i.test(props.citation.source || ''))
+
+const linkAttrs = computed(() =>
+  isLink.value
+    ? { href: props.citation.source, target: '_blank', rel: 'noopener noreferrer' }
+    : {}
+)
+
+// Sources the answer actually referenced are emphasised. Retrieval returns the
+// top k passages whether the answer used them all or not, so showing them
+// identically would overstate how grounded the answer is.
+const chipClasses = computed(() =>
+  props.citation.cited === false
+    ? ['border-gray-200', 'text-gray-400', 'bg-white']
+    : ['border-indigo-200', 'text-indigo-700', 'bg-indigo-50', 'hover:bg-indigo-100']
+)
+
+const tooltip = computed(() => {
+  const parts: string[] = []
+  if (props.citation.snippet) parts.push(props.citation.snippet)
+  if (props.citation.cited === false) parts.push('(retrieved but not cited in the answer)')
+  return parts.join('\n\n')
 })
 </script>

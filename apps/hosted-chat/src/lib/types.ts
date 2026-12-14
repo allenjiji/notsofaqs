@@ -10,12 +10,18 @@ export interface Citation {
   source: string
   title?: string
   snippet?: string
+  /** Raw similarity score from the vector store, not a calibrated probability. */
+  score?: number
+  /** True when the answer referenced this source with an [n] marker. */
+  cited?: boolean
 }
 
 export interface QueryResponse {
   answer_html: string
   citations: Citation[]
   confidence: number
+  /** False when the pipeline could not ground an answer in the documents. */
+  grounded?: boolean
 }
 
 // Zod schema for runtime validation

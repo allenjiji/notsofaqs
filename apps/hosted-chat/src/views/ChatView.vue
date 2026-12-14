@@ -81,7 +81,20 @@
             <!-- Answer -->
             <div class="answer-section">
               <div class="answer-content">
-                <div class="prose prose-slate max-w-none" v-html="qaPair.answer"></div>
+                <div class="prose prose-slate max-w-none" v-html="sanitizeHtmlWithLinks(qaPair.answer)"></div>
+              </div>
+
+              <!-- Where the answer came from. Absent when the pipeline had no
+                   supporting evidence, which is itself the signal. -->
+              <div v-if="qaPair.sources.length" class="sources-section">
+                <p class="sources-label">Sources</p>
+                <div class="sources-list">
+                  <SourceChip
+                    v-for="citation in qaPair.sources"
+                    :key="citation.n"
+                    :citation="citation"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -97,7 +110,20 @@
             <!-- Answer -->
             <div class="answer-section">
               <div class="answer-content">
-                <div class="prose prose-slate max-w-none" v-html="qaPair.answer"></div>
+                <div class="prose prose-slate max-w-none" v-html="sanitizeHtmlWithLinks(qaPair.answer)"></div>
+              </div>
+
+              <!-- Where the answer came from. Absent when the pipeline had no
+                   supporting evidence, which is itself the signal. -->
+              <div v-if="qaPair.sources.length" class="sources-section">
+                <p class="sources-label">Sources</p>
+                <div class="sources-list">
+                  <SourceChip
+                    v-for="citation in qaPair.sources"
+                    :key="citation.n"
+                    :citation="citation"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -129,6 +155,9 @@
 
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
+import { sanitizeHtmlWithLinks } from '@/lib/sanitize'
+import SourceChip from '@/components/SourceChip.vue'
+import type { Citation } from '@/lib/types'
 import { useChatStore } from '@/stores/chat'
 import { useWidgetStore } from '@/stores/widget'
 import { useTenantStore } from '@/stores/tenant'
@@ -170,6 +199,7 @@ const qaPairs = computed(() => {
     id: string
     question: string
     answer: string
+    sources: Citation[]
   }> = []
 
   const messages = chatStore.messages
@@ -187,6 +217,9 @@ const qaPairs = computed(() => {
           id: `${message.id}-${nextMessage.id}`,
           question: message.content,
           answer: nextMessage.content,
+          // Citations are the point of the product, so they travel with the
+          // answer rather than being dropped during pairing.
+          sources: (nextMessage.citations as Citation[]) ?? [],
         })
         i += 2 // Skip both user and assistant messages
       } else {
@@ -332,5 +365,26 @@ onMounted(async () => {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.sources-section {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(229 231 235);
+}
+
+.sources-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(107 114 128);
+  margin-bottom: 0.5rem;
+}
+
+.sources-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 </style>

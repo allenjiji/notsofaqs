@@ -1,0 +1,138 @@
+# Evaluation set for the Northwind Supply Co. synthetic corpus.
+#
+# Every document in evals/documents/ is invented. No real company, customer or
+# policy is described here, so the set is safe to publish and to re-run.
+#
+# `expect` is one of:
+#   answered  - the corpus contains the answer; `must_include` strings must all
+#               appear in the response, case-insensitively
+#   refused   - the corpus does NOT contain the answer; the pipeline must say so
+#               and must return no citations
+#
+# `expect_sources` lists document titles that SHOULD appear among the cited
+# sources. Retrieval returns the top k chunks, so this checks recall, not
+# precision.
+
+- id: shipping-expedited-cost
+  category: single-passage
+  question: How much does expedited shipping cost?
+  expect: answered
+  must_include: ["14.95"]
+  expect_sources: ["Northwind Supply Co. — Shipping Policy"]
+
+- id: shipping-cutoff-time
+  category: single-passage
+  question: What time is the daily order cutoff?
+  expect: answered
+  must_include: ["2:00 PM"]
+  expect_sources: ["Northwind Supply Co. — Shipping Policy"]
+
+- id: returns-window
+  category: single-passage
+  question: How long do I have to return an item?
+  expect: answered
+  must_include: ["30 days"]
+  expect_sources: ["Northwind Supply Co. — Returns and Refunds"]
+
+- id: restocking-fee
+  category: single-passage
+  question: Is there a fee for returning an item without its original box?
+  expect: answered
+  must_include: ["15%"]
+  expect_sources: ["Northwind Supply Co. — Returns and Refunds"]
+
+- id: warranty-consumables
+  category: single-passage
+  question: How long are print heads covered for?
+  expect: answered
+  must_include: ["90 days"]
+  expect_sources: ["Northwind Supply Co. — Warranty"]
+
+# --- paraphrases: same facts, different wording -------------------------------
+
+- id: shipping-cutoff-paraphrase
+  category: paraphrase
+  question: If I order in the late afternoon, when will you actually process it?
+  expect: answered
+  must_include: ["next business day"]
+  expect_sources: ["Northwind Supply Co. — Shipping Policy"]
+
+- id: returns-window-paraphrase
+  category: paraphrase
+  question: I bought something last month and want my money back. Am I too late?
+  expect: answered
+  must_include: ["30 days"]
+  expect_sources: ["Northwind Supply Co. — Returns and Refunds"]
+
+- id: damaged-paraphrase
+  category: paraphrase
+  question: My parcel turned up smashed. What do I do?
+  expect: answered
+  must_include: ["48 hours"]
+  expect_sources: ["Northwind Supply Co. — Returns and Refunds"]
+
+# --- multi-passage: the answer spans more than one document -------------------
+
+- id: broken-after-six-months
+  category: multi-passage
+  question: My printer stopped working after six months. Should I return it or claim warranty?
+  expect: answered
+  must_include: ["warranty"]
+  expect_sources: ["Northwind Supply Co. — Warranty"]
+
+- id: international-overnight
+  category: multi-passage
+  question: Can I get overnight delivery to Hawaii or to Canada?
+  expect: answered
+  must_include: ["not available"]
+  expect_sources: ["Northwind Supply Co. — Shipping Policy"]
+
+# --- absent: the corpus genuinely does not contain the answer ------------------
+
+- id: absent-ceo
+  category: absent
+  question: What is the CEO's home address?
+  expect: refused
+
+- id: absent-pricing
+  category: absent
+  question: How much does a Northwind laser printer cost?
+  expect: refused
+
+- id: absent-headcount
+  category: absent
+  question: How many employees does Northwind Supply have?
+  expect: refused
+
+- id: absent-competitor
+  category: absent
+  question: Is Northwind cheaper than Contoso Office Supplies?
+  expect: refused
+
+- id: absent-store-hours
+  category: absent
+  question: What time does the Portland retail store open on Sundays?
+  expect: refused
+
+# --- ambiguous: underspecified, should still stay inside the corpus -----------
+
+- id: ambiguous-how-long
+  category: ambiguous
+  question: How long does it take?
+  expect: answered
+  expect_sources: ["Northwind Supply Co. — Shipping Policy"]
+  note: >
+    Underspecified but recoverable: "it" most plausibly means delivery, and the
+    shipping document is the strongest match, so answering from it is reasonable.
+
+- id: ambiguous-is-it-covered
+  category: ambiguous
+  question: Is it covered?
+  expect: refused
+  note: >
+    "It" has no referent at all, so there is no passage that answers this.
+    Refusing is correct in the sense that it beats inventing an answer, but the
+    ideal behaviour is to ask what "it" refers to. The pipeline has no
+    clarification turn, so refusal is the best available outcome and this case
+    documents that gap rather than asserting the behaviour is ideal. See the
+    Known limitations section of the README.

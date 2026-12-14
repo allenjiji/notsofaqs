@@ -69,3 +69,9 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 end
+
+group :test do
+  # Blocks real HTTP in tests: the Auth0 JWKS fetch and the AI service calls
+  # must be stubbed, never actually dialled out.
+  gem "webmock", "~> 3.24"
+end

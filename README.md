@@ -441,5 +441,8 @@ with the Qdrant console.
 
 ## License
 
-No license file is present, so default copyright applies and no permissions are
-granted. Add a license before reusing this.
+[MIT](LICENSE). Use it, change it, ship it — just keep the copyright notice.
+
+The sample documents in `apps/ai-api/evals/` describe an invented company and
+are covered by the same licence. No real company, customer or policy data
+appears anywhere in this repository.
